@@ -1,10 +1,9 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import { useState } from "react";
-import { FaExpandAlt } from "react-icons/fa";
-
-import ImageLightbox, { type LightboxGalleryImage } from "./ImageLightbox";
+import Image from 'next/image';
+import { useState } from 'react';
+import { FaExpandAlt } from 'react-icons/fa';
+import ImageLightbox, { type LightboxGalleryImage } from './ImageLightbox';
 
 type ProcessStepImageProps = {
   images: LightboxGalleryImage[];
@@ -29,7 +28,7 @@ export default function ProcessStepImage({
       <button
         type="button"
         className={`group/image relative w-full overflow-hidden text-left ${
-          compact ? "h-40" : "h-56"
+          compact ? 'h-40' : 'h-56'
         }`}
         onClick={() => setOpen(true)}
         aria-label={`Expand ${title} image`}

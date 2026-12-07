@@ -1,15 +1,14 @@
-import Image from "next/image";
-import Link from "next/link";
-import { type ReactNode } from "react";
-import { type IconType } from "react-icons";
+import Image from 'next/image';
+import Link from 'next/link';
+import { type ReactNode } from 'react';
+import { type IconType } from 'react-icons';
 import {
   FaCheckCircle,
   FaFacebookF,
   FaMapMarkedAlt,
   FaPaintRoller,
   FaWhatsapp,
-} from "react-icons/fa";
-
+} from 'react-icons/fa';
 import {
   businessEmail,
   businessHours,
@@ -17,18 +16,18 @@ import {
   googleRatingValue,
   googleReviewCount,
   googleReviewsHref,
-} from "../siteConfig";
-import { areaLinks, companyLinks, serviceLinks } from "./navigationData";
+} from '../siteConfig';
+import { areaLinks, companyLinks, serviceLinks } from './navigationData';
 
 const socialLinks = [
   {
-    href: "https://www.facebook.com/p/Gold-Lion-Painting-Inc-100094745400171/",
-    label: "Facebook",
+    href: 'https://www.facebook.com/p/Gold-Lion-Painting-Inc-100094745400171/',
+    label: 'Facebook',
     icon: FaFacebookF,
   },
   {
-    href: "https://wa.me/19414625894",
-    label: "Whatsapp",
+    href: 'https://wa.me/19414625894',
+    label: 'Whatsapp',
     icon: FaWhatsapp,
   },
 ];
@@ -54,7 +53,7 @@ export default function SiteFooter() {
           </Link>
           <a
             href="tel:9414625894"
-            className="font-display block text-lg font-bold text-[#dddddd] transition hover:text-[#e4ad42]"
+            className="block font-display text-lg font-bold text-[#dddddd] transition hover:text-[#e4ad42]"
           >
             (941) 462-5894
           </a>
@@ -88,7 +87,7 @@ export default function SiteFooter() {
             rel="noreferrer"
             className="mx-auto block max-w-[180px] text-center lg:mx-0 lg:text-left"
           >
-            <span className="font-heading block text-3xl font-black text-[#e4ad42]">
+            <span className="block font-heading text-3xl font-black text-[#e4ad42]">
               {googleRatingValue}
             </span>
             <span className="block text-sm">
@@ -155,7 +154,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h2 className="font-display text-center text-lg font-bold text-[#e4ad42] lg:text-left">
+      <h2 className="text-center font-display text-lg font-bold text-[#e4ad42] lg:text-left">
         {title}
       </h2>
       <div className="mx-auto mt-3 h-px w-24 bg-[#dddddd]/70 lg:mx-0" />

@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { type ReactNode, useState } from "react";
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { type ReactNode, useState } from 'react';
 import {
   FaBars,
   FaCalendarAlt,
@@ -11,15 +11,14 @@ import {
   FaFacebookF,
   FaTimes,
   FaWhatsapp,
-} from "react-icons/fa";
-
+} from 'react-icons/fa';
+import { businessName } from '../siteConfig';
 import {
   areaLinks,
   companyLinks,
   contactLinks,
   serviceLinks,
-} from "./navigationData";
-import { businessName } from "../siteConfig";
+} from './navigationData';
 
 function DesktopDropdown({
   active,
@@ -34,8 +33,8 @@ function DesktopDropdown({
     <li className="group relative">
       <button
         type="button"
-        className={`font-heading flex items-center gap-2 text-sm font-black whitespace-nowrap transition group-focus-within:text-[#e4ad42] hover:text-[#e4ad42] ${
-          active ? "text-[#e4ad42]" : "text-[#dddddd]"
+        className={`flex items-center gap-2 font-heading text-sm font-black whitespace-nowrap transition group-focus-within:text-[#e4ad42] hover:text-[#e4ad42] ${
+          active ? 'text-[#e4ad42]' : 'text-[#dddddd]'
         }`}
       >
         {label}
@@ -59,7 +58,7 @@ function DesktopDropdown({
 export default function Topbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const isHomeActive = pathname === "/";
+  const isHomeActive = pathname === '/';
   const isServiceActive = serviceLinks.some((link) => pathname === link.href);
   const isAreaActive = areaLinks.some((link) => pathname === link.href);
   const isCompanyActive = companyLinks.some((link) => pathname === link.href);
@@ -116,7 +115,7 @@ export default function Topbar() {
               <Link
                 href="/"
                 className={`font-heading text-sm font-black transition hover:text-[#e4ad42] ${
-                  isHomeActive ? "text-[#e4ad42]" : "text-[#dddddd]"
+                  isHomeActive ? 'text-[#e4ad42]' : 'text-[#dddddd]'
                 }`}
               >
                 Home
@@ -167,7 +166,7 @@ export default function Topbar() {
             </Link>
             <a
               href="tel:9414625894"
-              className="font-heading shrink-0 text-base font-black whitespace-nowrap text-[#dddddd] transition hover:text-[#e4ad42] xl:text-lg"
+              className="shrink-0 font-heading text-base font-black whitespace-nowrap text-[#dddddd] transition hover:text-[#e4ad42] xl:text-lg"
             >
               (941) 462-5894
             </a>
@@ -177,7 +176,7 @@ export default function Topbar() {
             type="button"
             className="inline-flex items-center justify-center rounded-full border border-[#e4ad42]/45 p-3 text-[#dddddd] transition hover:bg-[#1f2124] lg:hidden"
             aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMobileOpen((value) => !value)}
           >
             {mobileOpen ? <FaTimes size={18} /> : <FaBars size={18} />}
@@ -198,19 +197,19 @@ export default function Topbar() {
               <MobileLink
                 href="/about-us"
                 label="About Us"
-                active={pathname === "/about-us"}
+                active={pathname === '/about-us'}
                 onClick={() => setMobileOpen(false)}
               />
               <MobileLink
                 href="/blog"
                 label="Blog"
-                active={pathname.startsWith("/blog")}
+                active={pathname.startsWith('/blog')}
                 onClick={() => setMobileOpen(false)}
               />
               <MobileLink
                 href="/warranty-service"
                 label="Warranty"
-                active={pathname === "/warranty-service"}
+                active={pathname === '/warranty-service'}
                 onClick={() => setMobileOpen(false)}
               />
             </MobileSection>
@@ -219,13 +218,13 @@ export default function Topbar() {
               <MobileLink
                 href="/contact-us"
                 label="Contact Us"
-                active={pathname === "/contact-us"}
+                active={pathname === '/contact-us'}
                 onClick={() => setMobileOpen(false)}
               />
               <MobileLink
                 href="/color-consultation"
                 label="Color Consultation"
-                active={pathname === "/color-consultation"}
+                active={pathname === '/color-consultation'}
                 onClick={() => setMobileOpen(false)}
               />
               <MobileLink
@@ -305,8 +304,8 @@ function MobileLink({
       onClick={onClick}
       className={`border bg-[#1f2124] px-4 py-3 text-sm font-semibold transition hover:border-[#e4ad42] hover:text-[#e4ad42] ${
         active
-          ? "border-[#e4ad42] text-[#e4ad42]"
-          : "border-white/10 text-[#dddddd]"
+          ? 'border-[#e4ad42] text-[#e4ad42]'
+          : 'border-white/10 text-[#dddddd]'
       }`}
     >
       {label}

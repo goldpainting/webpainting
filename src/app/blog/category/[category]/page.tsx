@@ -1,15 +1,14 @@
-import Image from "next/image";
-import { type Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { FaArrowRight, FaCalendarAlt, FaClock } from "react-icons/fa";
-
+import { type Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { FaArrowRight, FaCalendarAlt, FaClock } from 'react-icons/fa';
+import { siteUrl } from '../../../siteConfig';
 import {
   blogCategories,
   getBlogCategory,
   getBlogPostsByCategory,
-} from "../../blogData";
-import { siteUrl } from "../../../siteConfig";
+} from '../../blogData';
 
 type BlogCategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -74,11 +73,11 @@ export default async function BlogCategoryPage({
         <div className="blog-panel-enter mx-auto max-w-6xl">
           <Link
             href="/blog"
-            className="font-heading inline-flex rounded-full bg-[#e4ad42] px-4 py-2 text-sm font-black text-[#0c0d0e] transition hover:bg-white"
+            className="inline-flex rounded-full bg-[#e4ad42] px-4 py-2 font-heading text-sm font-black text-[#0c0d0e] transition hover:bg-white"
           >
             Painting Blog
           </Link>
-          <h1 className="font-heading mt-6 max-w-4xl text-3xl leading-tight font-black sm:text-5xl md:text-6xl">
+          <h1 className="mt-6 max-w-4xl font-heading text-3xl leading-tight font-black sm:text-5xl md:text-6xl">
             {category.label}
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-[#dddddd]">
@@ -111,8 +110,8 @@ export default async function BlogCategoryPage({
                   href={`/blog/category/${item.slug}`}
                   className={`group flex items-center justify-between gap-3 border px-4 py-3 text-sm font-bold transition hover:border-[#e4ad42] hover:text-[#e4ad42] ${
                     item.slug === category.slug
-                      ? "border-[#e4ad42] bg-[#1f2124] text-[#e4ad42]"
-                      : "border-white/10 bg-[#1f2124] text-[#dddddd]"
+                      ? 'border-[#e4ad42] bg-[#1f2124] text-[#e4ad42]'
+                      : 'border-white/10 bg-[#1f2124] text-[#dddddd]'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -157,13 +156,13 @@ export default async function BlogCategoryPage({
                         <p className="font-heading text-sm font-black text-[#7a120f] uppercase">
                           {post.category}
                         </p>
-                        <h2 className="font-heading mt-3 text-2xl leading-tight font-black text-[#0c0d0e]">
+                        <h2 className="mt-3 font-heading text-2xl leading-tight font-black text-[#0c0d0e]">
                           {post.title}
                         </h2>
                         <p className="mt-4 leading-7 text-[#1f2124]">
                           {post.excerpt}
                         </p>
-                        <span className="font-heading mt-6 inline-flex items-center gap-2 text-sm font-black text-[#0c0d0e] uppercase">
+                        <span className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-black text-[#0c0d0e] uppercase">
                           Read Blog
                           <FaArrowRight aria-hidden="true" />
                         </span>

@@ -1,16 +1,14 @@
 import '~/styles/globals.css';
 import 'react-google-reviews/dist/index.css';
-
 import { type Metadata, type Viewport } from 'next';
-
 import { Heebo, Inter, Montserrat, Geist } from 'next/font/google';
+import { cn } from '~/lib/utils';
 import FloatingChatbot from './components/FloatingChatbot';
 import { ScrollRevealDirection } from './components/ScrollRevealDirection';
 import SiteFooter from './components/SiteFooter';
 import Topbar from './components/Topbar';
 import { buildLocalBusinessSchema } from './schema';
 import { siteUrl } from './siteConfig';
-import { cn } from '~/lib/utils';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -115,7 +113,10 @@ export default function RootLayout({
           id="gold-lion-painting-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessSchema).replace(/</g, '\\u003c'),
+            __html: JSON.stringify(localBusinessSchema).replace(
+              /</g,
+              '\\u003c'
+            ),
           }}
         />
         <Topbar />

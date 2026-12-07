@@ -1,33 +1,28 @@
-import { type Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import {
-  FaEnvelope,
-  FaInfoCircle,
-  FaPhone,
-} from "react-icons/fa";
-
-import EstimateRequestForm from "../components/EstimateRequestForm";
-import { siteUrl } from "../siteConfig";
+import { type Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { FaEnvelope, FaInfoCircle, FaPhone } from 'react-icons/fa';
+import EstimateRequestForm from '../components/EstimateRequestForm';
+import { siteUrl } from '../siteConfig';
 
 export const metadata: Metadata = {
-  title: "Warranty Service | Gold Lion Painting Inc",
+  title: 'Warranty Service | Gold Lion Painting Inc',
   description:
-    "Review warranty coverage, limitations, and support details for qualifying Gold Lion Painting Inc residential painting projects.",
+    'Review warranty coverage, limitations, and support details for qualifying Gold Lion Painting Inc residential painting projects.',
   alternates: {
-    canonical: "/warranty-service",
+    canonical: '/warranty-service',
   },
   openGraph: {
-    title: "Warranty Service | Gold Lion Painting Inc",
+    title: 'Warranty Service | Gold Lion Painting Inc',
     description:
-      "Review warranty coverage, limitations, and support details for qualifying Gold Lion Painting Inc residential painting projects.",
+      'Review warranty coverage, limitations, and support details for qualifying Gold Lion Painting Inc residential painting projects.',
     url: `${siteUrl}/warranty-service`,
     images: [
       {
-        url: "/warranty service nueva imagen.jpeg",
+        url: '/warranty service nueva imagen.jpeg',
         width: 1152,
         height: 768,
-        alt: "Gold Lion Painting 5-year limited warranty graphic",
+        alt: 'Gold Lion Painting 5-year limited warranty graphic',
       },
     ],
   },
@@ -35,35 +30,35 @@ export const metadata: Metadata = {
 
 const coverageHighlights = [
   {
-    title: "5-year workmanship term",
+    title: '5-year workmanship term',
     description:
-      "Coverage is centered on workmanship-related peeling, blistering, or chipping tied to our application process.",
+      'Coverage is centered on workmanship-related peeling, blistering, or chipping tied to our application process.',
   },
   {
-    title: "Clear claim process",
+    title: 'Clear claim process',
     description:
-      "If an eligible issue appears, we review the project details, inspect the area, and outline the appropriate next step.",
+      'If an eligible issue appears, we review the project details, inspect the area, and outline the appropriate next step.',
   },
   {
-    title: "Documented project support",
+    title: 'Documented project support',
     description:
-      "Your contract, final payment confirmation, and site access help us resolve warranty questions efficiently.",
+      'Your contract, final payment confirmation, and site access help us resolve warranty questions efficiently.',
   },
 ];
 
 const claimSteps = [
-  "Keep a copy of the original contract for the project.",
-  "Provide proof that the project has been paid in full.",
-  "Allow access for inspection and any approved repair work.",
-  "Be prepared to cover material costs associated with warranty-related repairs.",
+  'Keep a copy of the original contract for the project.',
+  'Provide proof that the project has been paid in full.',
+  'Allow access for inspection and any approved repair work.',
+  'Be prepared to cover material costs associated with warranty-related repairs.',
 ];
 
 const exclusions = [
-  "Projects where materials were not supplied by Gold Lion Painting Inc.",
-  "Work that was not fully completed by our company.",
-  "Varnished or stained surfaces, galvanized metals, and other excluded substrates.",
-  "Natural fading, manufacturer defects, knot or rust bleed, and structural cracking.",
-  "Damage tied to moisture, movement, abuse, chemical exposure, fire, flooding, or severe weather.",
+  'Projects where materials were not supplied by Gold Lion Painting Inc.',
+  'Work that was not fully completed by our company.',
+  'Varnished or stained surfaces, galvanized metals, and other excluded substrates.',
+  'Natural fading, manufacturer defects, knot or rust bleed, and structural cracking.',
+  'Damage tied to moisture, movement, abuse, chemical exposure, fire, flooding, or severe weather.',
 ];
 
 export default function WarrantyServicePage() {
@@ -76,7 +71,7 @@ export default function WarrantyServicePage() {
             <p className="mb-4 inline-flex rounded-full border border-[#e4ad42]/45 bg-[#1f2124] px-4 py-2 text-xs font-black tracking-[0.16em] text-[#e4ad42] uppercase shadow-sm sm:tracking-[0.24em]">
               Warranty Service
             </p>
-            <h1 className="font-heading max-w-4xl text-3xl leading-tight font-black text-white sm:text-5xl md:text-6xl">
+            <h1 className="max-w-4xl font-heading text-3xl leading-tight font-black text-white sm:text-5xl md:text-6xl">
               Warranty support that is clear, professional, and easy to
               understand.
             </h1>
@@ -108,7 +103,7 @@ export default function WarrantyServicePage() {
             <p className="text-sm font-black tracking-[0.18em] text-[#a97a36] uppercase">
               Need Assistance?
             </p>
-            <h2 className="font-heading mt-2 text-3xl font-black text-[#0c0d0e]">
+            <h2 className="mt-2 font-heading text-3xl font-black text-[#0c0d0e]">
               Talk with our team about coverage or service.
             </h2>
             <p className="mt-3 text-sm leading-6 text-[#1f2124]">
@@ -209,7 +204,7 @@ export default function WarrantyServicePage() {
               <p className="text-sm font-black tracking-[0.18em] text-[#a97a36] uppercase">
                 Official Terms
               </p>
-              <h2 className="font-heading mt-2 text-3xl font-black text-[#0c0d0e] sm:text-4xl">
+              <h2 className="mt-2 font-heading text-3xl font-black text-[#0c0d0e] sm:text-4xl">
                 Gold Lion Painting Inc. 5-Year Limited Warranty
               </h2>
 
@@ -358,7 +353,7 @@ export default function WarrantyServicePage() {
               <p className="text-sm font-black tracking-[0.18em] text-[#e4ad42] uppercase">
                 Estimate Support
               </p>
-              <h2 className="font-heading mt-2 text-3xl font-black text-white">
+              <h2 className="mt-2 font-heading text-3xl font-black text-white">
                 Planning a new project too?
               </h2>
               <p className="mt-3 text-sm leading-6 text-[#dddddd]">

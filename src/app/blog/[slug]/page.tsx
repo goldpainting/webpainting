@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import { type Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { type ReactNode } from 'react';
@@ -13,7 +13,8 @@ import {
   FaPaintRoller,
   FaPhone,
 } from 'react-icons/fa';
-
+import FaqSchema from '../../components/FaqSchema';
+import { siteUrl } from '../../siteConfig';
 import {
   type BlogFaq,
   type BlogPost,
@@ -21,8 +22,6 @@ import {
   getBlogFaqs,
   getBlogPost,
 } from '../blogData';
-import FaqSchema from '../../components/FaqSchema';
-import { siteUrl } from '../../siteConfig';
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -858,9 +857,9 @@ function KitchenCabinetPaintColors2026Article() {
           Earth tones, khaki, and greige
         </h2>
         <p>
-          This is the center of the 2026 palette. Khaki, greige, taupe, mushroom,
-          and soft clay tones give a kitchen depth without committing to a
-          statement color. They are also the most forgiving option when the
+          This is the center of the 2026 palette. Khaki, greige, taupe,
+          mushroom, and soft clay tones give a kitchen depth without committing
+          to a statement color. They are also the most forgiving option when the
           countertops and flooring have busy or warm-toned patterns, because
           they sit between the extremes rather than competing.
         </p>
@@ -912,7 +911,10 @@ function KitchenCabinetPaintColors2026Article() {
               text: 'Warm LED lighting pushes every color warmer, which flatters creams and greens and can muddy cool grays. Brass and bronze hardware suit warm palettes; matte black and nickel suit deeper, cooler ones.',
             },
           ].map((item) => (
-            <article key={item.title} className="border-l-4 border-[#e4ad42] pl-4">
+            <article
+              key={item.title}
+              className="border-l-4 border-[#e4ad42] pl-4"
+            >
               <h3 className="font-heading text-xl font-black text-[#e4ad42]">
                 {item.title}
               </h3>

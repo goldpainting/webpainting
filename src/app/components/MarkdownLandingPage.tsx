@@ -1,14 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
-
+import { FaArrowRight, FaCheckCircle, FaPaintRoller } from 'react-icons/fa';
 import { revealDirection } from '~/lib/utils';
-import {
-  FaArrowRight,
-  FaCheckCircle,
-  FaPaintRoller,
-} from 'react-icons/fa';
-
 import {
   extractMarkdownFaqs,
   getMarkdownDescription,
@@ -283,7 +277,7 @@ function ContentBlock({ block }: { block: MarkdownBlock }) {
         {block.items.map((item) => (
           <li
             key={item}
-            className="flex items-start gap-3 border-l-4 border-[#e4ad42] bg-[#f7f7f7] p-4 text-sm font-semibold leading-6 sm:text-base"
+            className="flex items-start gap-3 border-l-4 border-[#e4ad42] bg-[#f7f7f7] p-4 text-sm leading-6 font-semibold sm:text-base"
           >
             <FaCheckCircle
               aria-hidden="true"
@@ -406,7 +400,7 @@ function SectionImageFigure({
       <div
         className={`relative ${
           priorityLayout
-            ? 'aspect-[4/3] lg:h-full lg:min-h-[520px] lg:aspect-auto'
+            ? 'aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[520px]'
             : 'aspect-[4/3] lg:aspect-[16/10]'
         }`}
       >

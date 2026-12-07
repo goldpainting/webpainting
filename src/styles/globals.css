@@ -1,13 +1,13 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
   --font-sans:
     var(--font-inter), ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-heading: var(--font-heebo), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --color-ink-rich: #0c0d0e;
@@ -214,7 +214,11 @@ iframe {
        out of sync, and only inside this block, so a browser without
        scroll-driven animations keeps the original clipping. The carousel
        genuinely scrolls and opts out through the attribute it already carries. */
-    main [class~="overflow-hidden"]:not([data-no-scroll-reveal], [data-no-scroll-reveal] *) {
+    main
+      [class~='overflow-hidden']:not(
+        [data-no-scroll-reveal],
+        [data-no-scroll-reveal] *
+      ) {
       overflow: clip;
     }
 
@@ -226,7 +230,49 @@ iframe {
 
        `:where()` holds this at the specificity of `main` alone, which leaves
        every rule below free to redirect it without an arms race. */
-    main :where(h1, h2, h3, h4, p, ul, ol, blockquote, table, form, img, picture, video, iframe, article, figure, details, div:not(:has(h1, h2, h3, h4, p, img, iframe, article, figure, video, form, ul, ol, table, div, details)), .scroll-reveal, .reveal-up, [data-reveal]) {
+    main
+      :where(
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        ul,
+        ol,
+        blockquote,
+        table,
+        form,
+        img,
+        picture,
+        video,
+        iframe,
+        article,
+        figure,
+        details,
+        div:not(
+          :has(
+            h1,
+            h2,
+            h3,
+            h4,
+            p,
+            img,
+            iframe,
+            article,
+            figure,
+            video,
+            form,
+            ul,
+            ol,
+            table,
+            div,
+            details
+          )
+        ),
+        .scroll-reveal,
+        .reveal-up,
+        [data-reveal]
+      ) {
       animation: revealIn both;
       /* Firefox needs an explicit duration before it will apply the animation,
          even though the timeline, not the clock, drives the progress. */
@@ -253,12 +299,90 @@ iframe {
        when it never does. The real rule is the block's position on screen, which
        a stylesheet cannot ask about; ScrollRevealDirection measures it and
        overrides these two values. */
-    main :where(h1, h2, h3, h4, p, ul, ol, blockquote, table, form, img, picture, video, iframe, article, figure, details, div:not(:has(h1, h2, h3, h4, p, img, iframe, article, figure, video, form, ul, ol, table, div, details))):nth-child(odd) {
+    main
+      :where(
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        ul,
+        ol,
+        blockquote,
+        table,
+        form,
+        img,
+        picture,
+        video,
+        iframe,
+        article,
+        figure,
+        details,
+        div:not(
+          :has(
+            h1,
+            h2,
+            h3,
+            h4,
+            p,
+            img,
+            iframe,
+            article,
+            figure,
+            video,
+            form,
+            ul,
+            ol,
+            table,
+            div,
+            details
+          )
+        )
+      ):nth-child(odd) {
       --reveal-x: -72px;
       --reveal-y: 16px;
     }
 
-    main :where(h1, h2, h3, h4, p, ul, ol, blockquote, table, form, img, picture, video, iframe, article, figure, details, div:not(:has(h1, h2, h3, h4, p, img, iframe, article, figure, video, form, ul, ol, table, div, details))):nth-child(even) {
+    main
+      :where(
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        ul,
+        ol,
+        blockquote,
+        table,
+        form,
+        img,
+        picture,
+        video,
+        iframe,
+        article,
+        figure,
+        details,
+        div:not(
+          :has(
+            h1,
+            h2,
+            h3,
+            h4,
+            p,
+            img,
+            iframe,
+            article,
+            figure,
+            video,
+            form,
+            ul,
+            ol,
+            table,
+            div,
+            details
+          )
+        )
+      ):nth-child(even) {
       --reveal-x: 72px;
       --reveal-y: 16px;
     }
@@ -266,26 +390,26 @@ iframe {
     /* A server-rendered marker is a deliberate choice about one element, so it
        outranks the positional rules above: it ties with them on specificity
        and wins by order. */
-    main [data-reveal="up"] {
+    main [data-reveal='up'] {
       --reveal-x: 0px;
       --reveal-y: 44px;
     }
 
-    main [data-reveal="left"] {
+    main [data-reveal='left'] {
       --reveal-x: -72px;
       --reveal-y: 16px;
     }
 
-    main [data-reveal="right"] {
+    main [data-reveal='right'] {
       --reveal-x: 72px;
       --reveal-y: 16px;
     }
 
-    main [data-reveal="scale"] {
+    main [data-reveal='scale'] {
       animation-name: revealScale;
     }
 
-    main [data-reveal="wipe"] {
+    main [data-reveal='wipe'] {
       animation-name: revealWipe;
     }
 
@@ -294,13 +418,45 @@ iframe {
        opacity curves on the same pixels. */
     main
       :is(
-        h1, h2, h3, h4, p, ul, ol, blockquote, table, form, img, picture, video,
-        iframe, article, figure, details, .scroll-reveal, .reveal-up,
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        ul,
+        ol,
+        blockquote,
+        table,
+        form,
+        img,
+        picture,
+        video,
+        iframe,
+        article,
+        figure,
+        details,
+        .scroll-reveal,
+        .reveal-up,
         [data-reveal]
       )
       :is(
-        h1, h2, h3, h4, p, ul, ol, blockquote, table, form, img, picture, video,
-        iframe, details, summary, div
+        h1,
+        h2,
+        h3,
+        h4,
+        p,
+        ul,
+        ol,
+        blockquote,
+        table,
+        form,
+        img,
+        picture,
+        video,
+        iframe,
+        details,
+        summary,
+        div
       ) {
       animation-name: none;
     }
@@ -318,7 +474,46 @@ iframe {
        72px slide reads as a lurch at that width. Declared after the rules it
        replaces, which it ties with on specificity. */
     @media (width < 48rem) {
-      main :where(h1, h2, h3, h4, p, ul, ol, blockquote, table, form, img, picture, video, iframe, article, figure, details, div:not(:has(h1, h2, h3, h4, p, img, iframe, article, figure, video, form, ul, ol, table, div, details))):nth-child(n),
+      main
+        :where(
+          h1,
+          h2,
+          h3,
+          h4,
+          p,
+          ul,
+          ol,
+          blockquote,
+          table,
+          form,
+          img,
+          picture,
+          video,
+          iframe,
+          article,
+          figure,
+          details,
+          div:not(
+            :has(
+              h1,
+              h2,
+              h3,
+              h4,
+              p,
+              img,
+              iframe,
+              article,
+              figure,
+              video,
+              form,
+              ul,
+              ol,
+              table,
+              div,
+              details
+            )
+          )
+        ):nth-child(n),
       main [data-reveal] {
         --reveal-x: 0px;
         --reveal-y: 44px;
@@ -549,7 +744,7 @@ iframe {
 }
 
 .shimmer-panel::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -20% auto auto -35%;
   width: 40%;
@@ -609,13 +804,13 @@ iframe {
 }
 
 .process-toggle::before {
-  content: "+";
+  content: '+';
   display: inline-block;
   min-width: 1rem;
 }
 
 .process-accordion[open] .process-toggle::before {
-  content: "-";
+  content: '-';
 }
 
 @media (prefers-reduced-motion: reduce) {

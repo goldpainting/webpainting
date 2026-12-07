@@ -1,11 +1,11 @@
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-const revealCycle = ["left", "up", "right"] as const;
+const revealCycle = ['left', 'up', 'right'] as const;
 
 /**
  * Picks where a grid item travels from out of its position in the grid, so the

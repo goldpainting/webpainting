@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { type ReactNode, useState } from 'react';
 import { FaPlus } from 'react-icons/fa';
-
 import { type MarkdownFaq } from '../content/markdownContent';
 
 export default function MarkdownFaqAccordion({

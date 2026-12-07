@@ -10,13 +10,13 @@ type FaqSchemaProps = {
 
 export default function FaqSchema({ faqs, id }: FaqSchemaProps) {
   const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
     mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
+      '@type': 'Question',
       name: faq.q,
       acceptedAnswer: {
-        "@type": "Answer",
+        '@type': 'Answer',
         text: faq.a,
       },
     })),
@@ -27,7 +27,7 @@ export default function FaqSchema({ faqs, id }: FaqSchemaProps) {
       id={id}
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        __html: JSON.stringify(schema).replace(/</g, '\\u003c'),
       }}
     />
   );

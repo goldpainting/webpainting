@@ -1,5 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
+import Link from 'next/link';
 import {
   FaArrowRight,
   FaCheckCircle,
@@ -7,37 +7,36 @@ import {
   FaMapMarkedAlt,
   FaPaintRoller,
   FaStar,
-} from "react-icons/fa";
-
-import { revealDirection } from "~/lib/utils";
-import FaqSchema from "./FaqSchema";
-import GoogleReviewsCarousel from "./GoogleReviewsCarousel";
-import { type AreaLandingData } from "./areaLandingData";
-import { serviceLinks } from "./navigationData";
-import { googleRatingValue, googleReviewCount } from "../siteConfig";
+} from 'react-icons/fa';
+import { revealDirection } from '~/lib/utils';
+import { googleRatingValue, googleReviewCount } from '../siteConfig';
+import { type AreaLandingData } from './areaLandingData';
+import FaqSchema from './FaqSchema';
+import GoogleReviewsCarousel from './GoogleReviewsCarousel';
+import { serviceLinks } from './navigationData';
 
 type AreaLandingPageProps = {
   area: AreaLandingData;
 };
 
 const trustPoints = [
-  "Experienced painters with 10+ years in the trade",
-  "Fully insured residential painting company",
-  "5-year workmanship warranty on qualifying jobs",
+  'Experienced painters with 10+ years in the trade',
+  'Fully insured residential painting company',
+  '5-year workmanship warranty on qualifying jobs',
 ];
 
 function getServiceHref(label: string) {
   const normalized = label.toLowerCase();
 
-  if (normalized.includes("exterior")) {
-    return "/exterior-painting";
+  if (normalized.includes('exterior')) {
+    return '/exterior-painting';
   }
 
-  if (normalized.includes("cabinet")) {
-    return "/cabinet-painting";
+  if (normalized.includes('cabinet')) {
+    return '/cabinet-painting';
   }
 
-  return "/interior-painting";
+  return '/interior-painting';
 }
 
 export default function AreaLandingPage({ area }: AreaLandingPageProps) {
@@ -61,7 +60,7 @@ export default function AreaLandingPage({ area }: AreaLandingPageProps) {
             <p className="font-display text-xs font-black tracking-[0.18em] text-[#e4ad42] uppercase">
               {area.county} Residential Painting
             </p>
-            <h1 className="hero-enter-headline font-heading mt-2 max-w-3xl text-3xl leading-[1.02] font-black sm:text-4xl lg:text-5xl">
+            <h1 className="hero-enter-headline mt-2 max-w-3xl font-heading text-3xl leading-[1.02] font-black sm:text-4xl lg:text-5xl">
               {area.heroTitle}
             </h1>
             <h2 className="mt-3 max-w-2xl text-lg font-black text-[#e4ad42] sm:text-xl">
@@ -118,7 +117,7 @@ export default function AreaLandingPage({ area }: AreaLandingPageProps) {
             matches local exposure, property expectations, and clean execution
             standards.
           </p>
-          <p className="font-heading mt-5 text-2xl font-black text-[#0c0d0e]">
+          <p className="mt-5 font-heading text-2xl font-black text-[#0c0d0e]">
             {googleRatingValue} Google Rating From {googleReviewCount} Reviews
           </p>
         </div>
@@ -132,14 +131,14 @@ export default function AreaLandingPage({ area }: AreaLandingPageProps) {
             <p className="font-display text-sm font-black tracking-[0.16em] text-[#e4ad42] uppercase">
               Local Strategy
             </p>
-            <h2 className="font-heading mt-3 text-4xl leading-tight font-black text-[#0c0d0e]">
+            <h2 className="mt-3 font-heading text-4xl leading-tight font-black text-[#0c0d0e]">
               Painting Built Around {area.city} Conditions
             </h2>
             <p className="mt-5 text-lg leading-8 text-[#1f2124]">
               {area.highlight}
             </p>
             <p className="mt-5 rounded-xl border-l-4 border-[#e4ad42] bg-[#f7f7f7] px-5 py-4 text-base leading-7 text-[#1f2124]">
-              Compare the right scope for your home with our{" "}
+              Compare the right scope for your home with our{' '}
               {serviceLinks.map((link, index) => (
                 <span key={link.href}>
                   <Link
@@ -149,12 +148,12 @@ export default function AreaLandingPage({ area }: AreaLandingPageProps) {
                     {link.label}
                   </Link>
                   {index < serviceLinks.length - 2
-                    ? ", "
+                    ? ', '
                     : index === serviceLinks.length - 2
-                      ? " and "
-                      : ""}
+                      ? ' and '
+                      : ''}
                 </span>
-              ))}{" "}
+              ))}{' '}
               pages.
             </p>
             <Link
@@ -196,7 +195,7 @@ export default function AreaLandingPage({ area }: AreaLandingPageProps) {
                   height={500}
                   className="h-64 w-full rounded-xl object-cover"
                 />
-                <h3 className="font-heading mt-4 text-2xl font-black text-[#0c0d0e]">
+                <h3 className="mt-4 font-heading text-2xl font-black text-[#0c0d0e]">
                   {item.label}
                 </h3>
                 <p className="mt-3 text-sm leading-6">{item.alt}</p>
@@ -243,10 +242,10 @@ export default function AreaLandingPage({ area }: AreaLandingPageProps) {
 
           <div className="grid gap-5 sm:grid-cols-2">
             {[
-              "Evaluation of exposure, surface condition, access, and finish expectations.",
-              "Cleaning, sanding, masking, repairs, caulking, and protection before finish work.",
-              "Primer and coating selection based on material, moisture, UV, and daily use.",
-              "Final inspection for coverage, lines, cleanup, and homeowner walkthrough.",
+              'Evaluation of exposure, surface condition, access, and finish expectations.',
+              'Cleaning, sanding, masking, repairs, caulking, and protection before finish work.',
+              'Primer and coating selection based on material, moisture, UV, and daily use.',
+              'Final inspection for coverage, lines, cleanup, and homeowner walkthrough.',
             ].map((factor) => (
               <article
                 key={factor}
@@ -290,7 +289,7 @@ export default function AreaLandingPage({ area }: AreaLandingPageProps) {
                     </li>
                   ))}
                 </ul>
-                <span className="font-heading mt-6 inline-flex items-center gap-2 text-sm font-black text-[#0c0d0e] uppercase">
+                <span className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-black text-[#0c0d0e] uppercase">
                   View service
                   <FaChevronRight aria-hidden="true" />
                 </span>
@@ -338,7 +337,7 @@ export default function AreaLandingPage({ area }: AreaLandingPageProps) {
                   aria-hidden="true"
                   className="text-3xl text-[#e4ad42]"
                 />
-                <h3 className="font-heading mt-5 text-2xl font-black text-white">
+                <h3 className="mt-5 font-heading text-2xl font-black text-white">
                   {link.label}
                 </h3>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-black text-[#e4ad42] uppercase">

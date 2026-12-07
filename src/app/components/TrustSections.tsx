@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaExternalLinkAlt, FaFileContract, FaStar } from 'react-icons/fa';
-
 import {
   bbbProfileHref,
   businessName,

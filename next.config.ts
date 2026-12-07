@@ -1,6 +1,6 @@
-import type { NextConfig } from "next";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { NextConfig } from 'next';
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
@@ -17,7 +17,7 @@ const config: NextConfig = {
     turbopackRustReactCompiler: true,
     turbopackGc: true,
     turbopackLazyDynamicImports: true,
-    agentUpgrade: "latest",
+    agentUpgrade: 'latest',
     // Next.js 16.3 turned `useTypeScriptCli` on by default, which makes
     // `next build` shell out to the `tsc` binary owned by the `typescript`
     // package. This project aliases `typescript` to
@@ -37,33 +37,33 @@ const config: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/interior-painting-upgrade",
-        destination: "/interior-painting",
+        source: '/interior-painting-upgrade',
+        destination: '/interior-painting',
         permanent: true,
       },
       {
-        source: "/exterior-painting-upgrade",
-        destination: "/exterior-painting",
+        source: '/exterior-painting-upgrade',
+        destination: '/exterior-painting',
         permanent: true,
       },
       {
-        source: "/cabinet-painting-mejor",
-        destination: "/cabinet-painting",
+        source: '/cabinet-painting-mejor',
+        destination: '/cabinet-painting',
         permanent: true,
       },
       {
-        source: "/painters-sarasota-fl",
-        destination: "/sarasota",
+        source: '/painters-sarasota-fl',
+        destination: '/sarasota',
         permanent: true,
       },
       {
-        source: "/cabinet-refinishing-painting",
-        destination: "/cabinet-painting",
+        source: '/cabinet-refinishing-painting',
+        destination: '/cabinet-painting',
         permanent: true,
       },
       {
-        source: "/residential-painting",
-        destination: "/",
+        source: '/residential-painting',
+        destination: '/',
         permanent: true,
       },
     ];
@@ -71,16 +71,16 @@ const config: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: "https",
-        hostname: "images.leadconnectorhq.com",
+        protocol: 'https',
+        hostname: 'images.leadconnectorhq.com',
       },
       {
-        protocol: "https",
-        hostname: "lionpaintingservicesfl.com",
+        protocol: 'https',
+        hostname: 'lionpaintingservicesfl.com',
       },
       {
-        protocol: "https",
-        hostname: "assets.cdn.filesafe.space",
+        protocol: 'https',
+        hostname: 'assets.cdn.filesafe.space',
       },
     ],
   },

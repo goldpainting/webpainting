@@ -1,10 +1,9 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import { useState } from "react";
-import { FaExpandAlt } from "react-icons/fa";
-
-import ImageLightbox from "./ImageLightbox";
+import Image from 'next/image';
+import { useState } from 'react';
+import { FaExpandAlt } from 'react-icons/fa';
+import ImageLightbox from './ImageLightbox';
 
 export type ServiceGalleryImage = {
   src: string;

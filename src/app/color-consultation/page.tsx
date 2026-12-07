@@ -1,28 +1,27 @@
-import Image from "next/image";
-import Link from "next/link";
-import { type Metadata } from "next";
-
-import ColorConsultationForm from "../components/ColorConsultationForm";
-import { siteUrl } from "../siteConfig";
+import { type Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import ColorConsultationForm from '../components/ColorConsultationForm';
+import { siteUrl } from '../siteConfig';
 
 export const metadata: Metadata = {
-  title: "Color Consultation | Gold Lion Painting Inc",
+  title: 'Color Consultation | Gold Lion Painting Inc',
   description:
-    "Luxury color consultation in Manatee County for homeowners who want cohesive palettes, confident finish selections, and designer-inspired guidance.",
+    'Luxury color consultation in Manatee County for homeowners who want cohesive palettes, confident finish selections, and designer-inspired guidance.',
   alternates: {
-    canonical: "/color-consultation",
+    canonical: '/color-consultation',
   },
   openGraph: {
-    title: "Color Consultation | Gold Lion Painting Inc",
+    title: 'Color Consultation | Gold Lion Painting Inc',
     description:
-      "Luxury color consultation in Manatee County for homeowners who want cohesive palettes, confident finish selections, and designer-inspired guidance.",
+      'Luxury color consultation in Manatee County for homeowners who want cohesive palettes, confident finish selections, and designer-inspired guidance.',
     url: `${siteUrl}/color-consultation`,
     images: [
       {
-        url: "/consultation/color-consultation-team.jpeg",
+        url: '/consultation/color-consultation-team.jpeg',
         width: 1024,
         height: 1536,
-        alt: "Gold Lion Painting color consultation with homeowners",
+        alt: 'Gold Lion Painting color consultation with homeowners',
       },
     ],
   },
@@ -30,55 +29,55 @@ export const metadata: Metadata = {
 
 const consultationBenefits = [
   {
-    title: "Curated color direction",
+    title: 'Curated color direction',
     description:
-      "We help narrow the palette so walls, trim, cabinetry, furnishings, and light all feel connected instead of pieced together.",
+      'We help narrow the palette so walls, trim, cabinetry, furnishings, and light all feel connected instead of pieced together.',
   },
   {
-    title: "Luxury-minded decision support",
+    title: 'Luxury-minded decision support',
     description:
-      "Finish balance, contrast, undertones, and room-to-room flow are reviewed with a cleaner, more elevated end result in mind.",
+      'Finish balance, contrast, undertones, and room-to-room flow are reviewed with a cleaner, more elevated end result in mind.',
   },
   {
-    title: "Confidence before paint starts",
+    title: 'Confidence before paint starts',
     description:
-      "A consultation helps avoid expensive second-guessing and gives the painting plan a stronger visual direction from the beginning.",
+      'A consultation helps avoid expensive second-guessing and gives the painting plan a stronger visual direction from the beginning.',
   },
 ];
 
 const includedItems = [
-  "One or two room color palette guidance",
-  "Trim and accent coordination",
-  "Lighting and undertone recommendations",
-  "Suggestions for modern, warm, or luxury finishes",
-  "A clearer direction for walls, cabinetry, and connected spaces",
-  "Follow-up path for painting estimates and scheduling",
+  'One or two room color palette guidance',
+  'Trim and accent coordination',
+  'Lighting and undertone recommendations',
+  'Suggestions for modern, warm, or luxury finishes',
+  'A clearer direction for walls, cabinetry, and connected spaces',
+  'Follow-up path for painting estimates and scheduling',
 ];
 
 const stylingDirections = [
   {
-    name: "Soft Coastal Luxe",
-    palette: "Cream, linen, sand, muted blue-gray, brushed brass",
+    name: 'Soft Coastal Luxe',
+    palette: 'Cream, linen, sand, muted blue-gray, brushed brass',
     description:
-      "A polished Florida palette with soft light bounce, relaxed warmth, and enough contrast to still feel tailored.",
-    image: "/consultation/color-consultation-team.jpeg",
-    alt: "Gold Lion Painting color consultation with clients around a coffee table",
+      'A polished Florida palette with soft light bounce, relaxed warmth, and enough contrast to still feel tailored.',
+    image: '/consultation/color-consultation-team.jpeg',
+    alt: 'Gold Lion Painting color consultation with clients around a coffee table',
   },
   {
-    name: "Modern Warm Contrast",
-    palette: "Mushroom, charcoal, almond, warm white, muted bronze",
+    name: 'Modern Warm Contrast',
+    palette: 'Mushroom, charcoal, almond, warm white, muted bronze',
     description:
-      "For homes that want a richer designer look without feeling dark or heavy, especially in living rooms and dining spaces.",
-    image: "/parrish/Lluxury-interior-painting.jpg",
-    alt: "Luxury interior room with smooth gray wall paint and dark wood ceiling",
+      'For homes that want a richer designer look without feeling dark or heavy, especially in living rooms and dining spaces.',
+    image: '/parrish/Lluxury-interior-painting.jpg',
+    alt: 'Luxury interior room with smooth gray wall paint and dark wood ceiling',
   },
   {
-    name: "Crisp Contemporary Calm",
-    palette: "Soft white, pale greige, dove blue, satin black, champagne metal",
+    name: 'Crisp Contemporary Calm',
+    palette: 'Soft white, pale greige, dove blue, satin black, champagne metal',
     description:
-      "A lighter, airy direction that keeps the home feeling refined and current while still giving the palette character.",
-    image: "/services/house-interior-painting-manatee-county.jpg",
-    alt: "Bright painted interior room in Manatee County",
+      'A lighter, airy direction that keeps the home feeling refined and current while still giving the palette character.',
+    image: '/services/house-interior-painting-manatee-county.jpg',
+    alt: 'Bright painted interior room in Manatee County',
   },
 ];
 
@@ -93,7 +92,7 @@ export default function ColorConsultationPage() {
             <p className="inline-flex rounded-full border border-[#e4ad42]/50 bg-[#1f2124] px-4 py-2 text-xs font-black tracking-[0.16em] text-[#e4ad42] uppercase shadow-[0_12px_24px_rgba(0,0,0,0.24)] sm:tracking-[0.24em]">
               Luxury Color Consultation
             </p>
-            <h1 className="font-heading mt-5 max-w-4xl text-3xl leading-tight font-black text-white sm:text-5xl md:text-6xl">
+            <h1 className="mt-5 max-w-4xl font-heading text-3xl leading-tight font-black text-white sm:text-5xl md:text-6xl">
               Custom color consultation for homeowners who want a cleaner, more
               elevated finish story.
             </h1>
@@ -178,7 +177,7 @@ export default function ColorConsultationPage() {
             <p className="text-sm font-black tracking-[0.18em] text-[#a97a36] uppercase">
               Book Now
             </p>
-            <h2 className="font-heading mt-2 text-3xl font-black text-[#0c0d0e]">
+            <h2 className="mt-2 font-heading text-3xl font-black text-[#0c0d0e]">
               Request a custom consultation
             </h2>
             <p className="mt-3 text-sm leading-6 text-[#1f2124]">
@@ -225,7 +224,7 @@ export default function ColorConsultationPage() {
             <p className="text-sm font-black tracking-[0.22em] text-[#a97a36] uppercase">
               Styling Directions
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-black text-[#0c0d0e] sm:text-4xl">
+            <h2 className="mt-3 font-heading text-3xl font-black text-[#0c0d0e] sm:text-4xl">
               A more luxurious palette starts with a stronger room story.
             </h2>
             <p className="mt-4 text-lg leading-8 text-[#1f2124]">
@@ -276,7 +275,7 @@ export default function ColorConsultationPage() {
             <p className="text-sm font-black tracking-[0.22em] text-[#e4ad42] uppercase">
               What Is Included
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-black text-white sm:text-4xl">
+            <h2 className="mt-3 font-heading text-3xl font-black text-white sm:text-4xl">
               One or two rooms planned with more confidence and cohesion.
             </h2>
             <p className="mt-4 text-lg leading-8 text-[#dddddd]">
@@ -316,7 +315,7 @@ export default function ColorConsultationPage() {
             <p className="text-sm font-black tracking-[0.22em] text-[#a97a36] uppercase">
               Why It Helps
             </p>
-            <h2 className="font-heading mt-3 text-3xl font-black text-[#0c0d0e] sm:text-4xl">
+            <h2 className="mt-3 font-heading text-3xl font-black text-[#0c0d0e] sm:text-4xl">
               Better color decisions usually lead to better finished rooms.
             </h2>
             <p className="mt-5 text-lg leading-8 text-[#1f2124]">
@@ -337,7 +336,7 @@ export default function ColorConsultationPage() {
             <p className="text-sm font-black tracking-[0.18em] text-[#e4ad42] uppercase">
               Next Step
             </p>
-            <h3 className="font-heading mt-2 text-3xl font-black text-white">
+            <h3 className="mt-2 font-heading text-3xl font-black text-white">
               Ready to define your palette?
             </h3>
             <p className="mt-3 text-sm leading-6 text-[#dddddd]">

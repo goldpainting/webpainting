@@ -1,4 +1,4 @@
-import { deletedOldRouteResponse } from "../oldRouteResponse";
+import { deletedOldRouteResponse } from '../oldRouteResponse';
 
 export function GET() {
   return deletedOldRouteResponse();

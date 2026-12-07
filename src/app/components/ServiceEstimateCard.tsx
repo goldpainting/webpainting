@@ -1,6 +1,5 @@
-import Link from "next/link";
-
-import EstimateRequestForm from "./EstimateRequestForm";
+import Link from 'next/link';
+import EstimateRequestForm from './EstimateRequestForm';
 
 type ServiceEstimateCardProps = {
   title: string;
@@ -44,14 +43,14 @@ export default function ServiceEstimateCard({
         source={`${title} service estimate form`}
       />
       <div className="mt-5 rounded-2xl border border-[#e0cfb4] bg-[#f4ecdf] p-4 text-sm leading-6 text-[#6a5d4f]">
-        Prefer to talk directly? Call{" "}
+        Prefer to talk directly? Call{' '}
         <a
           href="tel:9414625894"
           className="font-semibold text-[#8f6220] underline underline-offset-4"
         >
           941-462-5894
-        </a>{" "}
-        or visit{" "}
+        </a>{' '}
+        or visit{' '}
         <Link
           href="/contact-us"
           className="font-semibold text-[#8f6220] underline underline-offset-4"

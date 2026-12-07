@@ -1,5 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
+import Link from 'next/link';
 import {
   FaArrowRight,
   FaCheckCircle,
@@ -7,19 +7,18 @@ import {
   FaPaintRoller,
   FaPhoneAlt,
   FaStar,
-} from "react-icons/fa";
-
-import { revealDirection } from "~/lib/utils";
-import FaqSchema from "./FaqSchema";
-import { serviceLinks } from "./navigationData";
-import ServiceImageGallery, {
-  type ServiceGalleryImage,
-} from "./ServiceImageGallery";
+} from 'react-icons/fa';
+import { revealDirection } from '~/lib/utils';
 import {
   googleRatingValue,
   googleReviewCount,
   googleReviewsHref,
-} from "../siteConfig";
+} from '../siteConfig';
+import FaqSchema from './FaqSchema';
+import { serviceLinks } from './navigationData';
+import ServiceImageGallery, {
+  type ServiceGalleryImage,
+} from './ServiceImageGallery';
 
 type ServiceLandingPageProps = {
   schemaId: string;
@@ -63,10 +62,10 @@ type ServiceLandingPageProps = {
 };
 
 const proof = [
-  "5-Year Workmanship Warranty",
-  "Fully Insured",
-  "Clean, Organized Job Sites",
-  "High-End Residential Focus",
+  '5-Year Workmanship Warranty',
+  'Fully Insured',
+  'Clean, Organized Job Sites',
+  'High-End Residential Focus',
 ];
 
 export default function ServiceLandingPage({
@@ -117,7 +116,7 @@ export default function ServiceLandingPage({
             <p className="font-display text-xs font-black tracking-[0.18em] text-[#e4ad42] uppercase">
               {eyebrow}
             </p>
-            <h1 className="hero-enter-headline font-heading mt-2 max-w-3xl text-3xl leading-[1.02] font-black sm:text-4xl lg:text-5xl">
+            <h1 className="hero-enter-headline mt-2 max-w-3xl font-heading text-3xl leading-[1.02] font-black sm:text-4xl lg:text-5xl">
               {title}
             </h1>
             <h2 className="mt-3 max-w-2xl text-lg font-black text-[#e4ad42] sm:text-xl">
@@ -179,7 +178,7 @@ export default function ServiceLandingPage({
             href={googleReviewsHref}
             target="_blank"
             rel="noreferrer"
-            className="font-heading mt-5 inline-flex text-xl font-black text-[#0c0d0e] transition hover:text-[#e4ad42] sm:text-2xl"
+            className="mt-5 inline-flex font-heading text-xl font-black text-[#0c0d0e] transition hover:text-[#e4ad42] sm:text-2xl"
           >
             {googleRatingValue} Google Rating From {googleReviewCount} Reviews
           </a>
@@ -190,7 +189,7 @@ export default function ServiceLandingPage({
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div className="scroll-reveal">
             <SectionKicker text="Professional Service" />
-            <h2 className="font-heading mt-3 text-3xl leading-tight font-black sm:text-4xl lg:text-5xl">
+            <h2 className="mt-3 font-heading text-3xl leading-tight font-black sm:text-4xl lg:text-5xl">
               A Better Painting Result Starts Before Paint Touches the Surface
             </h2>
             <div className="mt-8 grid gap-6">
@@ -236,7 +235,7 @@ export default function ServiceLandingPage({
         <div className="mx-auto max-w-6xl">
           <div className="scroll-reveal max-w-3xl">
             <SectionKicker text="Process" />
-            <h2 className="font-heading mt-3 text-3xl leading-tight font-black text-white sm:text-4xl lg:text-5xl">
+            <h2 className="mt-3 font-heading text-3xl leading-tight font-black text-white sm:text-4xl lg:text-5xl">
               Our Structured Painting Process
             </h2>
             <p className="mt-5 text-lg leading-8">
@@ -252,9 +251,9 @@ export default function ServiceLandingPage({
                 className="group border-t-4 border-[#e4ad42] bg-white p-6 text-[#0c0d0e] shadow-[1px_1px_12px_rgba(0,0,0,0.4)] transition duration-300 hover:-translate-y-2"
               >
                 <span className="font-heading text-5xl font-black text-[#e4ad42]">
-                  {String(index + 1).padStart(2, "0")}
+                  {String(index + 1).padStart(2, '0')}
                 </span>
-                <h3 className="font-heading mt-5 text-2xl font-black">
+                <h3 className="mt-5 font-heading text-2xl font-black">
                   {step.title}
                 </h3>
                 <p className="mt-3 leading-7 text-[#1f2124]">{step.text}</p>
@@ -268,7 +267,7 @@ export default function ServiceLandingPage({
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2">
           <div className="scroll-reveal bg-[#f3f3f3] p-5 sm:p-7">
             <SectionKicker text="Problems We Prevent" />
-            <h2 className="font-heading mt-3 text-3xl font-black sm:text-4xl">
+            <h2 className="mt-3 font-heading text-3xl font-black sm:text-4xl">
               {failureTitle}
             </h2>
             <p className="mt-5 text-lg leading-8 text-[#1f2124]">
@@ -289,7 +288,7 @@ export default function ServiceLandingPage({
 
           <div className="scroll-reveal bg-[#e4ad42] p-5 sm:p-7">
             <SectionKicker text="Finish Standard" dark />
-            <h2 className="font-heading mt-3 text-3xl font-black sm:text-4xl">
+            <h2 className="mt-3 font-heading text-3xl font-black sm:text-4xl">
               {standardsTitle}
             </h2>
             <p className="mt-5 text-lg leading-8 text-[#1f2124]">
@@ -317,14 +316,14 @@ export default function ServiceLandingPage({
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div className="scroll-reveal">
             <SectionKicker
-              text={imageGallery ? "Project Gallery" : "Image Placeholders"}
+              text={imageGallery ? 'Project Gallery' : 'Image Placeholders'}
             />
-            <h2 className="font-heading mt-3 text-3xl leading-tight font-black sm:text-4xl lg:text-5xl">
-              {imageGalleryTitle ?? "Photo Blocks Ready For Your Final Images"}
+            <h2 className="mt-3 font-heading text-3xl leading-tight font-black sm:text-4xl lg:text-5xl">
+              {imageGalleryTitle ?? 'Photo Blocks Ready For Your Final Images'}
             </h2>
             <p className="mt-5 text-lg leading-8 text-[#dddddd]">
               {imageGalleryDescription ??
-                "Dejé estos cuadros preparados para que luego me digas qué imagen exacta quieres colocar en cada bloque."}
+                'Dejé estos cuadros preparados para que luego me digas qué imagen exacta quieres colocar en cada bloque.'}
             </p>
           </div>
           {imageGallery ? (
@@ -356,7 +355,7 @@ export default function ServiceLandingPage({
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_0.9fr]">
           <div className="scroll-reveal">
             <SectionKicker text="Built For Local Homes" />
-            <h2 className="font-heading mt-3 text-3xl leading-tight font-black sm:text-4xl lg:text-5xl">
+            <h2 className="mt-3 font-heading text-3xl leading-tight font-black sm:text-4xl lg:text-5xl">
               {environmentTitle}
             </h2>
             <p className="mt-5 text-lg leading-8 text-[#1f2124]">
@@ -460,7 +459,7 @@ export default function ServiceLandingPage({
                   aria-hidden="true"
                   className="text-3xl text-[#0c0d0e]"
                 />
-                <h3 className="font-heading mt-5 text-2xl font-black text-[#0c0d0e]">
+                <h3 className="mt-5 font-heading text-2xl font-black text-[#0c0d0e]">
                   {service.label}
                 </h3>
                 <span className="mt-5 inline-flex items-center gap-2 font-bold">
@@ -515,7 +514,7 @@ function SectionKicker({
   return (
     <p
       className={`font-display text-sm font-black tracking-[0.16em] uppercase ${
-        dark ? "text-[#0c0d0e]" : "text-[#e4ad42]"
+        dark ? 'text-[#0c0d0e]' : 'text-[#e4ad42]'
       }`}
     >
       {text}

@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
 const SIDE_TRAVEL = 72;
 const SIDE_DRIFT = 16;
 const RISE = 44;
 const SIDE_BREAKPOINT = 768;
-const STYLE_ID = "scroll-reveal-direction";
+const STYLE_ID = 'scroll-reveal-direction';
 
 /**
  * A block wider than this share of the viewport straddles both halves, so it
@@ -25,7 +25,7 @@ function selectorFor(element: Element) {
   const steps: string[] = [];
   let node: Element | null = element;
 
-  while (node && node.localName !== "main") {
+  while (node && node.localName !== 'main') {
     const parent: HTMLElement | null = node.parentElement;
     if (!parent) return null;
     const index = Array.prototype.indexOf.call(parent.children, node) + 1;
@@ -33,7 +33,7 @@ function selectorFor(element: Element) {
     node = parent;
   }
 
-  return node ? `main>${steps.join(">")}` : null;
+  return node ? `main>${steps.join('>')}` : null;
 }
 
 /**
@@ -54,8 +54,8 @@ function selectorFor(element: Element) {
  */
 export function ScrollRevealDirection() {
   useEffect(() => {
-    if (!CSS.supports("animation-timeline: view()")) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!CSS.supports('animation-timeline: view()')) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const apply = () => {
       const viewportWidth = window.innerWidth;
@@ -64,7 +64,7 @@ export function ScrollRevealDirection() {
       if (viewportWidth >= SIDE_BREAKPOINT) {
         for (const animation of document.getAnimations()) {
           if (!(animation instanceof CSSAnimation)) continue;
-          if (animation.animationName !== "revealIn") continue;
+          if (animation.animationName !== 'revealIn') continue;
 
           const effect = animation.effect;
           if (!(effect instanceof KeyframeEffect)) continue;
@@ -76,14 +76,16 @@ export function ScrollRevealDirection() {
           // get back to where it comes to rest.
           const box = target.getBoundingClientRect();
           const shift = new DOMMatrixReadOnly(
-            getComputedStyle(target).transform,
+            getComputedStyle(target).transform
           );
           const centre = box.left - shift.m41 + box.width / 2;
 
           let travel = 0;
           if (box.width <= viewportWidth * FULL_WIDTH_SHARE) {
-            if (centre < viewportWidth * (0.5 - HALF_MARGIN)) travel = -SIDE_TRAVEL;
-            else if (centre > viewportWidth * (0.5 + HALF_MARGIN)) travel = SIDE_TRAVEL;
+            if (centre < viewportWidth * (0.5 - HALF_MARGIN))
+              travel = -SIDE_TRAVEL;
+            else if (centre > viewportWidth * (0.5 + HALF_MARGIN))
+              travel = SIDE_TRAVEL;
           }
 
           const selector = selectorFor(target);
@@ -94,25 +96,25 @@ export function ScrollRevealDirection() {
           rules.push(
             travel === 0
               ? `${selector}{--reveal-x:0px;--reveal-y:${RISE}px}`
-              : `${selector}{--reveal-x:${travel}px;--reveal-y:${SIDE_DRIFT}px}`,
+              : `${selector}{--reveal-x:${travel}px;--reveal-y:${SIDE_DRIFT}px}`
           );
         }
       }
 
       let sheet = document.getElementById(STYLE_ID);
       if (!sheet) {
-        sheet = document.createElement("style");
+        sheet = document.createElement('style');
         sheet.id = STYLE_ID;
         document.head.appendChild(sheet);
       }
-      sheet.textContent = rules.join("\n");
+      sheet.textContent = rules.join('\n');
     };
 
     apply();
 
     // Blocks behind a Suspense boundary can settle after this first pass.
-    if (document.readyState !== "complete") {
-      window.addEventListener("load", apply, { once: true });
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', apply, { once: true });
     }
 
     let pending = 0;
@@ -120,12 +122,12 @@ export function ScrollRevealDirection() {
       window.clearTimeout(pending);
       pending = window.setTimeout(apply, 150);
     };
-    window.addEventListener("resize", onResize);
+    window.addEventListener('resize', onResize);
 
     return () => {
       window.clearTimeout(pending);
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("load", apply);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('load', apply);
       document.getElementById(STYLE_ID)?.remove();
     };
   }, []);

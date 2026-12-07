@@ -1,16 +1,15 @@
-import Image from "next/image";
-import { type Metadata } from "next";
-import Link from "next/link";
-import { Suspense } from "react";
+import { type Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Suspense } from 'react';
 import {
   FaArrowRight,
   FaCalendarAlt,
   FaClock,
   FaPaintRoller,
-} from "react-icons/fa";
-
-import { blogCategories, blogPosts, featuredBlogPost } from "./blogData";
-import { siteUrl } from "../siteConfig";
+} from 'react-icons/fa';
+import { siteUrl } from '../siteConfig';
+import { blogCategories, blogPosts, featuredBlogPost } from './blogData';
 
 const BLOG_POSTS_PER_PAGE = 6;
 
@@ -20,16 +19,16 @@ type BlogPageProps = {
 
 export const metadata: Metadata = {
   // The root layout title template already appends "| Gold Lion Painting Inc".
-  title: "Painting Blog",
+  title: 'Painting Blog',
   description:
-    "Professional painting tips from Gold Lion Painting Inc for Florida homeowners planning interior painting, exterior repainting, and cabinet refinishing projects.",
+    'Professional painting tips from Gold Lion Painting Inc for Florida homeowners planning interior painting, exterior repainting, and cabinet refinishing projects.',
   alternates: {
-    canonical: "/blog",
+    canonical: '/blog',
   },
   openGraph: {
-    title: "Painting Blog | Gold Lion Painting Inc",
+    title: 'Painting Blog | Gold Lion Painting Inc',
     description:
-      "Professional painting tips for Florida interiors, exteriors, cabinets, prep, finishes, and long-term coating performance.",
+      'Professional painting tips for Florida interiors, exteriors, cabinets, prep, finishes, and long-term coating performance.',
     url: `${siteUrl}/blog`,
     images: [
       {
@@ -45,10 +44,10 @@ export const metadata: Metadata = {
 async function BlogPostList({ searchParams }: BlogPageProps) {
   const { page } = await searchParams;
   const pageValue = Array.isArray(page) ? page[0] : page;
-  const requestedPage = Number.parseInt(pageValue ?? "1", 10);
+  const requestedPage = Number.parseInt(pageValue ?? '1', 10);
   const totalPages = Math.max(
     1,
-    Math.ceil(blogPosts.length / BLOG_POSTS_PER_PAGE),
+    Math.ceil(blogPosts.length / BLOG_POSTS_PER_PAGE)
   );
   const currentPage =
     Number.isFinite(requestedPage) && requestedPage > 0
@@ -57,11 +56,11 @@ async function BlogPostList({ searchParams }: BlogPageProps) {
   const startIndex = (currentPage - 1) * BLOG_POSTS_PER_PAGE;
   const visibleBlogPosts = blogPosts.slice(
     startIndex,
-    startIndex + BLOG_POSTS_PER_PAGE,
+    startIndex + BLOG_POSTS_PER_PAGE
   );
   const paginationPages = Array.from(
     { length: totalPages },
-    (_, index) => index + 1,
+    (_, index) => index + 1
   );
 
   return (
@@ -96,11 +95,11 @@ async function BlogPostList({ searchParams }: BlogPageProps) {
                 <p className="font-heading text-sm font-black text-[#7a120f] uppercase">
                   {post.category}
                 </p>
-                <h3 className="font-heading mt-3 text-2xl leading-tight font-black text-[#0c0d0e]">
+                <h3 className="mt-3 font-heading text-2xl leading-tight font-black text-[#0c0d0e]">
                   {post.title}
                 </h3>
                 <p className="mt-4 leading-7 text-[#1f2124]">{post.excerpt}</p>
-                <span className="font-heading mt-6 inline-flex items-center gap-2 text-sm font-black text-[#0c0d0e] uppercase">
+                <span className="mt-6 inline-flex items-center gap-2 font-heading text-sm font-black text-[#0c0d0e] uppercase">
                   Read Blog
                   <FaArrowRight aria-hidden="true" />
                 </span>
@@ -116,7 +115,7 @@ async function BlogPostList({ searchParams }: BlogPageProps) {
           className="blog-pagination-enter mt-10 flex flex-wrap items-center justify-center gap-3 border-t border-[#e4ad42]/40 pt-8"
         >
           {currentPage === 1 ? (
-            <span className="font-heading inline-flex min-h-11 items-center gap-2 border border-[#d7d7d7] px-4 py-3 text-sm font-black text-[#8a8a8a] uppercase">
+            <span className="inline-flex min-h-11 items-center gap-2 border border-[#d7d7d7] px-4 py-3 font-heading text-sm font-black text-[#8a8a8a] uppercase">
               <FaArrowRight aria-hidden="true" className="rotate-180" />
               Previous
             </span>
@@ -125,13 +124,13 @@ async function BlogPostList({ searchParams }: BlogPageProps) {
               href={
                 currentPage > 2
                   ? {
-                      pathname: "/blog",
+                      pathname: '/blog',
                       query: { page: currentPage - 1 },
                     }
-                  : "/blog"
+                  : '/blog'
               }
               scroll={false}
-              className="font-heading inline-flex min-h-11 items-center gap-2 border border-[#0c0d0e] px-4 py-3 text-sm font-black text-[#0c0d0e] uppercase transition hover:border-[#e4ad42] hover:bg-[#e4ad42]"
+              className="inline-flex min-h-11 items-center gap-2 border border-[#0c0d0e] px-4 py-3 font-heading text-sm font-black text-[#0c0d0e] uppercase transition hover:border-[#e4ad42] hover:bg-[#e4ad42]"
             >
               <FaArrowRight aria-hidden="true" className="rotate-180" />
               Previous
@@ -144,18 +143,18 @@ async function BlogPostList({ searchParams }: BlogPageProps) {
                 key={pageNumber}
                 href={
                   pageNumber === 1
-                    ? "/blog"
+                    ? '/blog'
                     : {
-                        pathname: "/blog",
+                        pathname: '/blog',
                         query: { page: pageNumber },
                       }
                 }
-                aria-current={pageNumber === currentPage ? "page" : undefined}
+                aria-current={pageNumber === currentPage ? 'page' : undefined}
                 scroll={false}
-                className={`font-heading flex size-11 items-center justify-center border text-sm font-black transition ${
+                className={`flex size-11 items-center justify-center border font-heading text-sm font-black transition ${
                   pageNumber === currentPage
-                    ? "border-[#0c0d0e] bg-[#0c0d0e] text-white"
-                    : "border-[#e4ad42] text-[#0c0d0e] hover:bg-[#e4ad42]"
+                    ? 'border-[#0c0d0e] bg-[#0c0d0e] text-white'
+                    : 'border-[#e4ad42] text-[#0c0d0e] hover:bg-[#e4ad42]'
                 }`}
               >
                 {pageNumber}
@@ -164,18 +163,18 @@ async function BlogPostList({ searchParams }: BlogPageProps) {
           </div>
 
           {currentPage === totalPages ? (
-            <span className="font-heading inline-flex min-h-11 items-center gap-2 border border-[#d7d7d7] px-4 py-3 text-sm font-black text-[#8a8a8a] uppercase">
+            <span className="inline-flex min-h-11 items-center gap-2 border border-[#d7d7d7] px-4 py-3 font-heading text-sm font-black text-[#8a8a8a] uppercase">
               Next
               <FaArrowRight aria-hidden="true" />
             </span>
           ) : (
             <Link
               href={{
-                pathname: "/blog",
+                pathname: '/blog',
                 query: { page: currentPage + 1 },
               }}
               scroll={false}
-              className="font-heading inline-flex min-h-11 items-center gap-2 border border-[#0c0d0e] px-4 py-3 text-sm font-black text-[#0c0d0e] uppercase transition hover:border-[#e4ad42] hover:bg-[#e4ad42]"
+              className="inline-flex min-h-11 items-center gap-2 border border-[#0c0d0e] px-4 py-3 font-heading text-sm font-black text-[#0c0d0e] uppercase transition hover:border-[#e4ad42] hover:bg-[#e4ad42]"
             >
               Next
               <FaArrowRight aria-hidden="true" />
@@ -212,11 +211,11 @@ export default function BlogPage({ searchParams }: BlogPageProps) {
           />
         </div>
         <div className="blog-panel-enter relative mx-auto max-w-6xl bg-[#0c0d0e] p-5 shadow-[0_22px_55px_rgba(0,0,0,0.32)] sm:rounded-2xl sm:bg-[#0c0d0e]/58 sm:p-7">
-          <p className="font-heading inline-flex items-center gap-2 rounded-full bg-[#e4ad42] px-4 py-2 text-sm font-black text-[#0c0d0e]">
+          <p className="inline-flex items-center gap-2 rounded-full bg-[#e4ad42] px-4 py-2 font-heading text-sm font-black text-[#0c0d0e]">
             <FaPaintRoller aria-hidden="true" />
             Painting Blog
           </p>
-          <h1 className="font-heading mt-6 max-w-4xl text-3xl leading-tight font-black sm:text-5xl md:text-7xl">
+          <h1 className="mt-6 max-w-4xl font-heading text-3xl leading-tight font-black sm:text-5xl md:text-7xl">
             Expert Painting Advice For Florida Homes
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-[#dddddd]">

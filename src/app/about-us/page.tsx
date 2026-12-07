@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
 import {
   FaCheckCircle,
   FaMapMarkedAlt,
@@ -10,66 +10,64 @@ import {
   FaPhone,
   FaShieldAlt,
   FaStar,
-} from "react-icons/fa";
-import Lightbox from "yet-another-react-lightbox";
-
-import EstimateRequestForm from "../components/EstimateRequestForm";
-import { areaLinks, serviceLinks } from "../components/navigationData";
+} from 'react-icons/fa';
+import Lightbox from 'yet-another-react-lightbox';
+import EstimateRequestForm from '../components/EstimateRequestForm';
+import { areaLinks, serviceLinks } from '../components/navigationData';
 import {
   businessName,
   googleRatingValue,
   googleReviewCount,
   googleReviewsHref,
-} from "../siteConfig";
-
-import "yet-another-react-lightbox/styles.css";
+} from '../siteConfig';
+import 'yet-another-react-lightbox/styles.css';
 
 const trustPoints = [
-  "Detailed preparation before every finish coat",
-  "Clean job sites and careful surface protection",
-  "Interior, exterior, and cabinet painting specialists",
-  "Clear communication from estimate to walkthrough",
+  'Detailed preparation before every finish coat',
+  'Clean job sites and careful surface protection',
+  'Interior, exterior, and cabinet painting specialists',
+  'Clear communication from estimate to walkthrough',
 ];
 
 const companyStats = [
-  { value: "10+", label: "Years serving local painting clients" },
-  { value: "5-Year", label: "Workmanship warranty coverage" },
-  { value: "4.9", label: "Google rating from verified reviews" },
+  { value: '10+', label: 'Years serving local painting clients' },
+  { value: '5-Year', label: 'Workmanship warranty coverage' },
+  { value: '4.9', label: 'Google rating from verified reviews' },
 ];
 
 const principles = [
   {
-    title: "Prep First",
+    title: 'Prep First',
     description:
-      "Every project starts with surface inspection, protection, repairs, sanding, cleaning, and the right coating plan.",
+      'Every project starts with surface inspection, protection, repairs, sanding, cleaning, and the right coating plan.',
     icon: FaShieldAlt,
   },
   {
-    title: "Built For Florida",
+    title: 'Built For Florida',
     description:
-      "We plan paint systems around sun exposure, humidity, stucco movement, rain cycles, and daily wear.",
+      'We plan paint systems around sun exposure, humidity, stucco movement, rain cycles, and daily wear.',
     icon: FaCheckCircle,
   },
   {
-    title: "Clean Finish",
+    title: 'Clean Finish',
     description:
-      "Our crews keep the work area organized and complete a final walkthrough before calling the job finished.",
+      'Our crews keep the work area organized and complete a final walkthrough before calling the job finished.',
     icon: FaPaintRoller,
   },
 ];
 
 const galleryImages = [
   {
-    src: "/services/house-exterior-painting-manatee-county.jpg",
-    alt: "Gold Lion Painting exterior residential project",
+    src: '/services/house-exterior-painting-manatee-county.jpg',
+    alt: 'Gold Lion Painting exterior residential project',
   },
   {
-    src: "/services/living-room-painting-manatee-county.jpg",
-    alt: "Gold Lion Painting interior ceiling project",
+    src: '/services/living-room-painting-manatee-county.jpg',
+    alt: 'Gold Lion Painting interior ceiling project',
   },
   {
-    src: "/services/kitchen-cabinet-painting-manatee-county-fl.jpg",
-    alt: "Gold Lion Painting cabinet refinishing project",
+    src: '/services/kitchen-cabinet-painting-manatee-county-fl.jpg',
+    alt: 'Gold Lion Painting cabinet refinishing project',
   },
 ];
 
@@ -96,15 +94,14 @@ export default function AboutUsPage() {
               <p className="font-display text-lg font-bold text-[#e4ad42]">
                 About {businessName}
               </p>
-              <h1 className="font-heading mt-4 max-w-4xl text-3xl leading-tight font-black sm:text-5xl md:text-7xl">
+              <h1 className="mt-4 max-w-4xl font-heading text-3xl leading-tight font-black sm:text-5xl md:text-7xl">
                 Professional painting with sharp prep, clean work, and durable
                 finishes.
               </h1>
               <p className="mt-6 max-w-3xl text-lg leading-8 text-[#dddddd]">
                 Gold Lion Painting Inc helps Florida homeowners improve curb
-                appeal, refresh interiors, and modernize cabinets with a
-                process built around communication, protection, and lasting
-                results.
+                appeal, refresh interiors, and modernize cabinets with a process
+                built around communication, protection, and lasting results.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
@@ -172,7 +169,7 @@ export default function AboutUsPage() {
               <p className="font-display text-lg font-bold text-[#e4ad42]">
                 Who We Are
               </p>
-              <h2 className="font-heading mt-3 text-3xl font-black text-[#0c0d0e] sm:text-5xl">
+              <h2 className="mt-3 font-heading text-3xl font-black text-[#0c0d0e] sm:text-5xl">
                 A local painting team built around trust and follow-through.
               </h2>
               <div className="mt-6 space-y-5 text-lg leading-8 text-[#343b43]">
@@ -239,7 +236,7 @@ export default function AboutUsPage() {
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e4ad42] text-[#0c0d0e]">
                       <Icon aria-hidden="true" />
                     </span>
-                    <h3 className="font-heading mt-5 text-2xl font-black text-[#e4ad42]">
+                    <h3 className="mt-5 font-heading text-2xl font-black text-[#e4ad42]">
                       {item.title}
                     </h3>
                     <p className="mt-3 leading-7 text-[#dddddd]">
@@ -309,19 +306,19 @@ export default function AboutUsPage() {
                   }}
                   className={
                     index === 0
-                      ? "group relative min-h-[360px] overflow-hidden bg-[#0c0d0e] text-left shadow-[1px_1px_18px_rgba(0,0,0,0.18)] sm:col-span-2"
-                      : "group relative min-h-[260px] overflow-hidden bg-[#0c0d0e] text-left shadow-[1px_1px_18px_rgba(0,0,0,0.18)]"
+                      ? 'group relative min-h-[360px] overflow-hidden bg-[#0c0d0e] text-left shadow-[1px_1px_18px_rgba(0,0,0,0.18)] sm:col-span-2'
+                      : 'group relative min-h-[260px] overflow-hidden bg-[#0c0d0e] text-left shadow-[1px_1px_18px_rgba(0,0,0,0.18)]'
                   }
                 >
                   <Image
                     src={image.src}
                     alt={image.alt}
                     fill
-                    sizes={index === 0 ? "720px" : "360px"}
+                    sizes={index === 0 ? '720px' : '360px'}
                     className="object-cover transition duration-500 group-hover:scale-105"
                   />
                   <span className="absolute inset-0 bg-linear-to-t from-[#0c0d0e]/75 to-transparent" />
-                  <span className="absolute bottom-5 left-5 right-5 font-heading text-2xl font-black text-white">
+                  <span className="absolute right-5 bottom-5 left-5 font-heading text-2xl font-black text-white">
                     Recent Painting Work
                   </span>
                 </button>

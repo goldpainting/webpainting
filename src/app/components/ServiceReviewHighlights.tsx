@@ -42,7 +42,7 @@ export default function ServiceReviewHighlights({
           {reviews.map((review, index) => (
             <article
               key={`${review.label}-${review.quote}`}
-              className={`hover-lift rounded-[1.75rem] border border-[#dec8aa] bg-[#fffaf2] p-6 shadow-[0_16px_35px_rgba(120,94,52,0.08)] ${index === 1 ? "md:translate-x-6" : ""}`}
+              className={`hover-lift rounded-[1.75rem] border border-[#dec8aa] bg-[#fffaf2] p-6 shadow-[0_16px_35px_rgba(120,94,52,0.08)] ${index === 1 ? 'md:translate-x-6' : ''}`}
             >
               <div className="flex items-center justify-between gap-4">
                 <p className="text-xs font-semibold tracking-[0.18em] text-[#a36a14] uppercase">

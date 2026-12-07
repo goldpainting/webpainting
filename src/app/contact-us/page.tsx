@@ -1,6 +1,6 @@
-import Image from "next/image";
-import { type Metadata } from "next";
-import Link from "next/link";
+import { type Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
 import {
   FaClock,
   FaEnvelope,
@@ -9,10 +9,9 @@ import {
   FaMapMarkerAlt,
   FaPaintRoller,
   FaPhone,
-} from "react-icons/fa";
-
-import EstimateRequestForm from "../components/EstimateRequestForm";
-import { areaLinks, serviceLinks } from "../components/navigationData";
+} from 'react-icons/fa';
+import EstimateRequestForm from '../components/EstimateRequestForm';
+import { areaLinks, serviceLinks } from '../components/navigationData';
 import {
   businessEmail,
   businessHours,
@@ -21,26 +20,26 @@ import {
   googleMapsHref,
   googleReviewsHref,
   siteUrl,
-} from "../siteConfig";
+} from '../siteConfig';
 
 export const metadata: Metadata = {
-  title: "Contact Us | Gold Lion Painting Inc",
+  title: 'Contact Us | Gold Lion Painting Inc',
   description:
-    "Schedule an estimate with Gold Lion Painting Inc for interior painting, exterior painting, cabinet painting, and cabinet refinishing across Bradenton, Tampa, St. Petersburg, Sarasota, Venice, Parrish, Ellenton, Lakewood Ranch, Anna Maria, and nearby Florida areas.",
+    'Schedule an estimate with Gold Lion Painting Inc for interior painting, exterior painting, cabinet painting, and cabinet refinishing across Bradenton, Tampa, St. Petersburg, Sarasota, Venice, Parrish, Ellenton, Lakewood Ranch, Anna Maria, and nearby Florida areas.',
   alternates: {
-    canonical: "/contact-us",
+    canonical: '/contact-us',
   },
   openGraph: {
-    title: "Contact Us | Gold Lion Painting Inc",
+    title: 'Contact Us | Gold Lion Painting Inc',
     description:
-      "Schedule an estimate with Gold Lion Painting Inc for residential interior painting, exterior painting, and cabinet refinishing.",
+      'Schedule an estimate with Gold Lion Painting Inc for residential interior painting, exterior painting, and cabinet refinishing.',
     url: `${siteUrl}/contact-us`,
     images: [
       {
-        url: "/services/house-exterior-painting-manatee-county.jpg",
+        url: '/services/house-exterior-painting-manatee-county.jpg',
         width: 1200,
         height: 800,
-        alt: "Gold Lion Painting Inc contact page",
+        alt: 'Gold Lion Painting Inc contact page',
       },
     ],
   },
@@ -49,25 +48,25 @@ export const metadata: Metadata = {
 const contactItems = [
   {
     icon: FaPhone,
-    label: "Phone",
-    value: "941-462-5894",
-    href: "tel:9414625894",
+    label: 'Phone',
+    value: '941-462-5894',
+    href: 'tel:9414625894',
   },
   {
     icon: FaEnvelope,
-    label: "Email",
+    label: 'Email',
     value: businessEmail,
     href: `mailto:${businessEmail}`,
   },
   {
     icon: FaMapMarkerAlt,
-    label: "Service Area",
-    value: "Sarasota & Manatee County",
+    label: 'Service Area',
+    value: 'Sarasota & Manatee County',
     href: googleMapsHref,
   },
   {
     icon: FaClock,
-    label: "Hours Of Operation",
+    label: 'Hours Of Operation',
     value: businessHours,
   },
 ];
@@ -97,7 +96,7 @@ export default function ContactUsPage() {
           <p className="font-display text-lg font-bold text-[#e4ad42]">
             {businessName}
           </p>
-          <h1 className="font-heading mt-3 text-3xl leading-tight font-black sm:text-5xl md:text-7xl">
+          <h1 className="mt-3 font-heading text-3xl leading-tight font-black sm:text-5xl md:text-7xl">
             Schedule an Estimate
           </h1>
           <a
@@ -116,7 +115,7 @@ export default function ContactUsPage() {
             <h2 className="font-heading text-3xl font-black text-[#d90000] sm:text-5xl">
               Schedule an Estimate!
             </h2>
-            <h3 className="font-heading mt-6 text-3xl font-black text-[#0c0d0e]">
+            <h3 className="mt-6 font-heading text-3xl font-black text-[#0c0d0e]">
               Leave us a Message
             </h3>
             <div className="mt-8 bg-white">

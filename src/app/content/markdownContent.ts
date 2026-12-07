@@ -1,21 +1,20 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { type Metadata } from "next";
-
-import { businessName, siteUrl } from "../siteConfig";
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { type Metadata } from 'next';
+import { businessName, siteUrl } from '../siteConfig';
 
 export type MarkdownBlock =
   | {
-      type: "heading";
+      type: 'heading';
       level: 1 | 2 | 3;
       text: string;
     }
   | {
-      type: "paragraph" | "cta";
+      type: 'paragraph' | 'cta';
       text: string;
     }
   | {
-      type: "list";
+      type: 'list';
       items: string[];
     };
 
@@ -24,20 +23,20 @@ export type MarkdownFaq = {
   a: string;
 };
 
-type HeadingBlock = Extract<MarkdownBlock, { type: "heading" }>;
+type HeadingBlock = Extract<MarkdownBlock, { type: 'heading' }>;
 type ParagraphBlock = {
-  type: "paragraph";
+  type: 'paragraph';
   text: string;
 };
 
 const ignoredLines = new Set([
-  "🔥 HERO",
-  "H1",
-  "H2",
-  "H3",
-  "Subheadline",
-  "Texto corto",
-  "---",
+  '🔥 HERO',
+  'H1',
+  'H2',
+  'H3',
+  'Subheadline',
+  'Texto corto',
+  '---',
 ]);
 
 function isMetaLine(line: string) {
@@ -49,7 +48,7 @@ function isMetaLine(line: string) {
 }
 
 function cleanLine(line: string) {
-  return line.trim().replace(/\s+/g, " ");
+  return line.trim().replace(/\s+/g, ' ');
 }
 
 function isListItem(line: string) {
@@ -57,21 +56,21 @@ function isListItem(line: string) {
 }
 
 function stripListMarker(line: string) {
-  return line.replace(/^[•✔-]\s+/, "").replace(/^\d+\.\s+/, "");
+  return line.replace(/^[•✔-]\s+/, '').replace(/^\d+\.\s+/, '');
 }
 
 function isHeadingBlock(block: MarkdownBlock): block is HeadingBlock {
-  return block.type === "heading";
+  return block.type === 'heading';
 }
 
 function isParagraphBlock(block: MarkdownBlock): block is ParagraphBlock {
-  return block.type === "paragraph";
+  return block.type === 'paragraph';
 }
 
 export function readMarkdownContent(relativePath: string) {
-  const docPath = relativePath.replace(/^doc[\\/]/, "").split(/[\\/]/);
+  const docPath = relativePath.replace(/^doc[\\/]/, '').split(/[\\/]/);
 
-  return readFileSync(join(process.cwd(), "doc", ...docPath), "utf8");
+  return readFileSync(join(process.cwd(), 'doc', ...docPath), 'utf8');
 }
 
 export function parseMarkdownContent(raw: string): MarkdownBlock[] {
@@ -88,9 +87,9 @@ export function parseMarkdownContent(raw: string): MarkdownBlock[] {
     const inlineHeading = line.match(/^H([123]):\s*(.+)$/);
     if (inlineHeading) {
       blocks.push({
-        type: "heading",
+        type: 'heading',
         level: Number(inlineHeading[1]) as 1 | 2 | 3,
-        text: inlineHeading[2] ?? "",
+        text: inlineHeading[2] ?? '',
       });
       pendingHeading = null;
       continue;
@@ -104,7 +103,7 @@ export function parseMarkdownContent(raw: string): MarkdownBlock[] {
 
     if (pendingHeading) {
       blocks.push({
-        type: "heading",
+        type: 'heading',
         level: pendingHeading,
         text: line,
       });
@@ -116,10 +115,10 @@ export function parseMarkdownContent(raw: string): MarkdownBlock[] {
       const previous = blocks.at(-1);
       const item = stripListMarker(line);
 
-      if (previous?.type === "list") {
+      if (previous?.type === 'list') {
         previous.items.push(item);
       } else {
-        blocks.push({ type: "list", items: [item] });
+        blocks.push({ type: 'list', items: [item] });
       }
 
       continue;
@@ -127,9 +126,9 @@ export function parseMarkdownContent(raw: string): MarkdownBlock[] {
 
     blocks.push({
       type:
-        line.startsWith("👉") || line.startsWith("📞") || line.startsWith("📍")
-          ? "cta"
-          : "paragraph",
+        line.startsWith('👉') || line.startsWith('📞') || line.startsWith('📍')
+          ? 'cta'
+          : 'paragraph',
       text: line,
     });
   }
@@ -141,29 +140,29 @@ export function getMarkdownTitle(raw: string) {
   return (
     parseMarkdownContent(raw).find(
       (block): block is HeadingBlock =>
-        isHeadingBlock(block) && block.level === 1,
-    )?.text ?? "Gold Lion Painting Inc"
+        isHeadingBlock(block) && block.level === 1
+    )?.text ?? 'Gold Lion Painting Inc'
   );
 }
 
 export function getMarkdownDescription(raw: string) {
   const blocks = parseMarkdownContent(raw);
   const firstHeadingIndex = blocks.findIndex(
-    (block) => block.type === "heading" && block.level === 1,
+    (block) => block.type === 'heading' && block.level === 1
   );
   const description = blocks
     .slice(firstHeadingIndex + 1)
     .find((block): block is ParagraphBlock => isParagraphBlock(block))?.text;
 
   return (
-    description ?? "Professional painting services by Gold Lion Painting Inc."
+    description ?? 'Professional painting services by Gold Lion Painting Inc.'
   );
 }
 
 export function extractMarkdownFaqs(raw: string): MarkdownFaq[] {
   const lines = raw.split(/\r?\n/).map(cleanLine).filter(Boolean);
   const faqIndex = lines.findIndex((line) =>
-    /frequently asked questions/i.test(line),
+    /frequently asked questions/i.test(line)
   );
 
   if (faqIndex === -1) return [];
@@ -178,16 +177,16 @@ export function extractMarkdownFaqs(raw: string): MarkdownFaq[] {
       continue;
     }
 
-    if (!line.endsWith("?")) continue;
+    if (!line.endsWith('?')) continue;
 
     const answer = lines
       .slice(index + 1)
       .find(
         (candidate) =>
           candidate &&
-          !candidate.endsWith("?") &&
-          !candidate.startsWith("H2:") &&
-          !candidate.startsWith("H3:"),
+          !candidate.endsWith('?') &&
+          !candidate.startsWith('H2:') &&
+          !candidate.startsWith('H3:')
       );
 
     if (answer) {
@@ -211,7 +210,7 @@ export function buildMarkdownMetadata({
 }): Metadata {
   const title = getMarkdownTitle(raw);
   const description = getMarkdownDescription(raw);
-  const imageUrl = image.startsWith("http") ? image : `${siteUrl}${image}`;
+  const imageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
   const pageUrl = `${siteUrl}${canonical}`;
 
   return {
@@ -225,8 +224,8 @@ export function buildMarkdownMetadata({
       description,
       url: pageUrl,
       siteName: businessName,
-      locale: "en_US",
-      type: "website",
+      locale: 'en_US',
+      type: 'website',
       images: [
         {
           url: imageUrl,
@@ -235,7 +234,7 @@ export function buildMarkdownMetadata({
       ],
     },
     twitter: {
-      card: "summary_large_image",
+      card: 'summary_large_image',
       title,
       description,
       images: [

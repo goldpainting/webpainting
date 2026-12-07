@@ -1,9 +1,9 @@
-import { createEnv } from "@t3-oss/env-nextjs";
-import { z } from "zod";
+import { createEnv } from '@t3-oss/env-nextjs';
+import { z } from 'zod';
 
 export const env = createEnv({
   server: {
-    SMTP_HOST: z.string().min(1).default("smtp.gmail.com"),
+    SMTP_HOST: z.string().min(1).default('smtp.gmail.com'),
     SMTP_PORT: z.coerce.number().int().positive().default(587),
     SMTP_USER: z.email().optional(),
     PASS: z.string().min(1).optional(),

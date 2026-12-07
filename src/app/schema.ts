@@ -11,73 +11,73 @@ import {
   sameAsProfiles,
   serviceAreaNames,
   siteUrl,
-} from "./siteConfig";
+} from './siteConfig';
 
 export function buildLocalBusinessSchema() {
   return {
-    "@context": "https://schema.org",
-    "@type": "HousePainter",
-    "@id": `${siteUrl}/#housepainter`,
+    '@context': 'https://schema.org',
+    '@type': 'HousePainter',
+    '@id': `${siteUrl}/#housepainter`,
     name: businessName,
     url: siteUrl,
     telephone: businessPhone,
     email: businessEmail,
     address: businessAddress,
     hasMap: googleMapsHref,
-    openingHours: ["Mo-Su 06:00-22:00"],
+    openingHours: ['Mo-Su 06:00-22:00'],
     openingHoursSpecification: [
       {
-        "@type": "OpeningHoursSpecification",
+        '@type': 'OpeningHoursSpecification',
         dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday',
+          'Sunday',
         ],
-        opens: "06:00",
-        closes: "22:00",
+        opens: '06:00',
+        closes: '22:00',
       },
     ],
     sameAs: sameAsProfiles,
     image: `${siteUrl}/gold-lion-painting-logo-512.png`,
-    priceRange: "$$",
+    priceRange: '$$',
     aggregateRating: {
-      "@type": "AggregateRating",
+      '@type': 'AggregateRating',
       ratingValue: Number(googleRatingValue),
       reviewCount: Number(googleReviewCount),
     },
     areaServed: serviceAreaNames.map((area) => ({
-      "@type": "City",
+      '@type': 'City',
       name: `${area}, FL`,
     })),
     makesOffer: [
-      "Interior Painting",
-      "Exterior Painting",
-      "Cabinet Painting",
-      "Cabinet Refinishing",
-      "Color Consultation",
+      'Interior Painting',
+      'Exterior Painting',
+      'Cabinet Painting',
+      'Cabinet Refinishing',
+      'Color Consultation',
     ].map((serviceType) => ({
-      "@type": "Offer",
+      '@type': 'Offer',
       itemOffered: {
-        "@type": "Service",
+        '@type': 'Service',
         name: serviceType,
         serviceType,
         provider: {
-          "@type": "HousePainter",
+          '@type': 'HousePainter',
           name: businessName,
           url: siteUrl,
         },
       },
     })),
     potentialAction: {
-      "@type": "ViewAction",
+      '@type': 'ViewAction',
       target: googleReviewsHref,
-      name: "Read Google Reviews",
+      name: 'Read Google Reviews',
     },
-    description: `${businessHours}. Serving ${serviceAreaNames.join(", ")}.`,
+    description: `${businessHours}. Serving ${serviceAreaNames.join(', ')}.`,
   };
 }
 
@@ -86,30 +86,30 @@ type BuildLandingPageSchemaInput = {
   description: string;
   canonical: string;
   image: string;
-  pageType: "area" | "service";
+  pageType: 'area' | 'service';
   label: string;
 };
 
 function absoluteUrl(pathOrUrl: string) {
-  return pathOrUrl.startsWith("http") ? pathOrUrl : `${siteUrl}${pathOrUrl}`;
+  return pathOrUrl.startsWith('http') ? pathOrUrl : `${siteUrl}${pathOrUrl}`;
 }
 
 function cleanAreaLabel(label: string) {
-  return label.replace(/\s+Painting$/i, "").trim();
+  return label.replace(/\s+Painting$/i, '').trim();
 }
 
 function buildAreaServed(input: BuildLandingPageSchemaInput) {
-  if (input.pageType === "area") {
+  if (input.pageType === 'area') {
     return [
       {
-        "@type": "City",
+        '@type': 'City',
         name: `${cleanAreaLabel(input.label)}, FL`,
       },
     ];
   }
 
   return serviceAreaNames.map((area) => ({
-    "@type": "City",
+    '@type': 'City',
     name: `${area}, FL`,
   }));
 }
@@ -119,42 +119,42 @@ export function buildLandingPageSchema(input: BuildLandingPageSchemaInput) {
   const imageUrl = absoluteUrl(input.image);
   const areaServed = buildAreaServed(input);
   const serviceType =
-    input.pageType === "service"
+    input.pageType === 'service'
       ? input.label
       : [
-          "Interior Painting",
-          "Exterior Painting",
-          "Cabinet Painting",
-          "Cabinet Refinishing",
-          "Color Consultation",
+          'Interior Painting',
+          'Exterior Painting',
+          'Cabinet Painting',
+          'Cabinet Refinishing',
+          'Color Consultation',
         ];
 
   return {
-    "@context": "https://schema.org",
-    "@graph": [
+    '@context': 'https://schema.org',
+    '@graph': [
       {
-        "@type": "WebPage",
-        "@id": `${pageUrl}#webpage`,
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
         url: pageUrl,
         name: input.title,
         description: input.description,
         isPartOf: {
-          "@type": "WebSite",
-          "@id": `${siteUrl}/#website`,
+          '@type': 'WebSite',
+          '@id': `${siteUrl}/#website`,
           name: businessName,
           url: siteUrl,
         },
         primaryImageOfPage: {
-          "@type": "ImageObject",
+          '@type': 'ImageObject',
           url: imageUrl,
         },
         mainEntity: {
-          "@id": `${siteUrl}/#housepainter`,
+          '@id': `${siteUrl}/#housepainter`,
         },
       },
       {
-        "@type": "HousePainter",
-        "@id": `${siteUrl}/#housepainter`,
+        '@type': 'HousePainter',
+        '@id': `${siteUrl}/#housepainter`,
         name: businessName,
         url: siteUrl,
         telephone: businessPhone,
@@ -163,60 +163,60 @@ export function buildLandingPageSchema(input: BuildLandingPageSchemaInput) {
         hasMap: googleMapsHref,
         image: imageUrl,
         logo: `${siteUrl}/gold-lion-painting-logo-512.png`,
-        priceRange: "$$",
-        openingHours: ["Mo-Su 06:00-22:00"],
+        priceRange: '$$',
+        openingHours: ['Mo-Su 06:00-22:00'],
         openingHoursSpecification: [
           {
-            "@type": "OpeningHoursSpecification",
+            '@type': 'OpeningHoursSpecification',
             dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday",
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+              'Sunday',
             ],
-            opens: "06:00",
-            closes: "22:00",
+            opens: '06:00',
+            closes: '22:00',
           },
         ],
         areaServed,
         sameAs: sameAsProfiles,
         aggregateRating: {
-          "@type": "AggregateRating",
+          '@type': 'AggregateRating',
           ratingValue: Number(googleRatingValue),
           reviewCount: Number(googleReviewCount),
         },
         makesOffer: {
-          "@type": "Offer",
+          '@type': 'Offer',
           itemOffered: {
-            "@type": "Service",
+            '@type': 'Service',
             name:
-              input.pageType === "service"
+              input.pageType === 'service'
                 ? input.label
                 : `Residential painting services in ${cleanAreaLabel(input.label)}, FL`,
             serviceType,
             areaServed,
             provider: {
-              "@id": `${siteUrl}/#housepainter`,
+              '@id': `${siteUrl}/#housepainter`,
             },
           },
         },
         potentialAction: [
           {
-            "@type": "ReserveAction",
+            '@type': 'ReserveAction',
             target: `${siteUrl}/contact-us`,
-            name: "Request a painting estimate",
+            name: 'Request a painting estimate',
           },
           {
-            "@type": "ViewAction",
+            '@type': 'ViewAction',
             target: googleReviewsHref,
-            name: "Read Google Reviews",
+            name: 'Read Google Reviews',
           },
         ],
         mainEntityOfPage: {
-          "@id": `${pageUrl}#webpage`,
+          '@id': `${pageUrl}#webpage`,
         },
         description: input.description,
       },

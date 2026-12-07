@@ -6,7 +6,6 @@ import {
   type FunctionDeclaration,
 } from '@google/genai';
 import { z } from 'zod';
-
 import { env } from '~/env';
 import { sendServiceAppointmentEmail } from '~/server/email';
 

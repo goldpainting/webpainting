@@ -1,6 +1,7 @@
+import { type Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { type Metadata } from 'next';
+import { type IconType } from 'react-icons';
 import {
   FaCheckCircle,
   FaChevronRight,
@@ -11,15 +12,12 @@ import {
   FaPaintRoller,
   FaStar,
 } from 'react-icons/fa';
-import { type IconType } from 'react-icons';
-
+import { revealDirection } from '~/lib/utils';
 import EstimateRequestForm from './components/EstimateRequestForm';
 import FaqSchema from './components/FaqSchema';
 import GoogleReviewsCarousel from './components/GoogleReviewsCarousel';
-import ProcessStepImage from './components/ProcessStepImage';
 import { areaLinks, serviceAreaNames } from './components/navigationData';
-import { revealDirection } from '~/lib/utils';
-
+import ProcessStepImage from './components/ProcessStepImage';
 import {
   bbbProfileHref,
   businessHours,

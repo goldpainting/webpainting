@@ -1,7 +1,6 @@
-import { drizzle } from "drizzle-orm/postgres-js";
-import postgres from "postgres";
-
-import * as schema from "./schema";
+import { drizzle } from 'drizzle-orm/postgres-js';
+import postgres from 'postgres';
+import * as schema from './schema';
 
 /**
  * Cache the database connection in development. This avoids creating a new connection on every HMR
@@ -13,8 +12,8 @@ const globalForDb = globalThis as unknown as {
 
 const dbUrl =
   process.env.DATABASE_URL ??
-  "postgresql://placeholder:placeholder@localhost:5432/placeholder";
+  'postgresql://placeholder:placeholder@localhost:5432/placeholder';
 const conn = globalForDb.conn ?? postgres(dbUrl);
-if (process.env.NODE_ENV !== "production") globalForDb.conn = conn;
+if (process.env.NODE_ENV !== 'production') globalForDb.conn = conn;
 
 export const db = drizzle(conn, { schema });

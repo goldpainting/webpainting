@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useState } from 'react';
 
 type EstimateRequestFormProps = {
   buttonLabel?: string;
@@ -8,39 +8,39 @@ type EstimateRequestFormProps = {
   helperText?: string | null;
   showContactLinks?: boolean;
   source?: string;
-  tone?: "light" | "dark";
+  tone?: 'light' | 'dark';
 };
 
-const emailTarget = "Goldlionpainting@gmail.com";
+const emailTarget = 'Goldlionpainting@gmail.com';
 
 function getFormValue(formData: FormData, key: string) {
   const value = formData.get(key);
-  return typeof value === "string" ? value.trim() : "";
+  return typeof value === 'string' ? value.trim() : '';
 }
 
 export default function EstimateRequestForm({
-  buttonLabel = "Send",
+  buttonLabel = 'Send',
   className,
-  helperText = "Send your project details directly to our team.",
+  helperText = 'Send your project details directly to our team.',
   showContactLinks = true,
-  source = "Website estimate form",
-  tone = "light",
+  source = 'Website estimate form',
+  tone = 'light',
 }: EstimateRequestFormProps) {
   const [status, setStatus] = useState<
-    "idle" | "submitting" | "success" | "error"
-  >("idle");
-  const [errorMessage, setErrorMessage] = useState("");
-  const isDark = tone === "dark";
+    'idle' | 'submitting' | 'success' | 'error'
+  >('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+  const isDark = tone === 'dark';
   const fieldClass = isDark
-    ? "rounded-full border border-white/20 bg-white px-4 py-3 text-[#0c0d0e] placeholder:text-[#777777] transition focus:border-[#e4ad42] focus:outline-none"
-    : "rounded-full border border-[#6d7782] bg-white px-4 py-3 text-[#2f2a24] placeholder:text-[#777777] transition focus:border-[#c7942f] focus:outline-none";
-  const helperClass = isDark ? "text-[#dddddd]/85" : "text-[#64584c]";
+    ? 'rounded-full border border-white/20 bg-white px-4 py-3 text-[#0c0d0e] placeholder:text-[#777777] transition focus:border-[#e4ad42] focus:outline-none'
+    : 'rounded-full border border-[#6d7782] bg-white px-4 py-3 text-[#2f2a24] placeholder:text-[#777777] transition focus:border-[#c7942f] focus:outline-none';
+  const helperClass = isDark ? 'text-[#dddddd]/85' : 'text-[#64584c]';
   const statusMessageClass =
-    status === "success"
-      ? "text-[#1d7f3f]"
+    status === 'success'
+      ? 'text-[#1d7f3f]'
       : isDark
-        ? "text-[#ffb4b4]"
-        : "text-[#b00000]";
+        ? 'text-[#ffb4b4]'
+        : 'text-[#b00000]';
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,35 +48,35 @@ export default function EstimateRequestForm({
     const form = event.currentTarget;
     const formData = new FormData(form);
 
-    const name = getFormValue(formData, "name");
-    const phone = getFormValue(formData, "phone");
-    const email = getFormValue(formData, "email");
-    const date = getFormValue(formData, "date");
-    const message = getFormValue(formData, "message");
+    const name = getFormValue(formData, 'name');
+    const phone = getFormValue(formData, 'phone');
+    const email = getFormValue(formData, 'email');
+    const date = getFormValue(formData, 'date');
+    const message = getFormValue(formData, 'message');
 
-    setStatus("submitting");
-    setErrorMessage("");
+    setStatus('submitting');
+    setErrorMessage('');
 
     try {
-      const response = await fetch("/api/estimate", {
-        method: "POST",
+      const response = await fetch('/api/estimate', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify({ name, phone, email, date, message, source }),
       });
 
       if (!response.ok) {
-        throw new Error("Unable to send estimate request.");
+        throw new Error('Unable to send estimate request.');
       }
 
       form.reset();
-      setStatus("success");
+      setStatus('success');
     } catch {
       setErrorMessage(
-        "We could not send the form. Please call or email us directly.",
+        'We could not send the form. Please call or email us directly.'
       );
-      setStatus("error");
+      setStatus('error');
     }
   }
 
@@ -156,18 +156,18 @@ export default function EstimateRequestForm({
 
       <button
         type="submit"
-        disabled={status === "submitting"}
+        disabled={status === 'submitting'}
         className="mt-2 w-full rounded-full bg-[#d90000] px-4 py-3 text-lg font-bold text-white shadow-[0_12px_22px_rgba(0,0,0,0.28)] transition hover:bg-[#0c0d0e] disabled:cursor-not-allowed disabled:opacity-70"
       >
-        {status === "submitting" ? "Sending..." : buttonLabel}
+        {status === 'submitting' ? 'Sending...' : buttonLabel}
       </button>
 
-      {status === "success" ? (
+      {status === 'success' ? (
         <p className={`text-sm leading-6 font-semibold ${statusMessageClass}`}>
           Thank you. Your estimate request was sent.
         </p>
       ) : null}
-      {status === "error" ? (
+      {status === 'error' ? (
         <p className={`text-sm leading-6 font-semibold ${statusMessageClass}`}>
           {errorMessage}
         </p>
@@ -177,14 +177,14 @@ export default function EstimateRequestForm({
       ) : null}
       {showContactLinks ? (
         <p className={`text-sm ${helperClass}`}>
-          Prefer faster contact? Call{" "}
+          Prefer faster contact? Call{' '}
           <a
             href="tel:9414625894"
             className="font-semibold text-[#e4ad42] underline underline-offset-4"
           >
             941-462-5894
-          </a>{" "}
-          or email{" "}
+          </a>{' '}
+          or email{' '}
           <a
             href={`mailto:${emailTarget}`}
             className="font-semibold text-[#e4ad42] underline underline-offset-4"

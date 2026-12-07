@@ -1,18 +1,18 @@
-"use client";
+'use client';
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useState } from 'react';
 
-const emailTarget = "Goldlionpainting@gmail.com";
+const emailTarget = 'Goldlionpainting@gmail.com';
 
 function getFormValue(formData: FormData, key: string) {
   const value = formData.get(key);
-  return typeof value === "string" ? value.trim() : "";
+  return typeof value === 'string' ? value.trim() : '';
 }
 
 export default function ColorConsultationForm() {
   const [status, setStatus] = useState<
-    "idle" | "submitting" | "success" | "error"
-  >("idle");
+    'idle' | 'submitting' | 'success' | 'error'
+  >('idle');
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,44 +20,44 @@ export default function ColorConsultationForm() {
     const form = event.currentTarget;
     const formData = new FormData(form);
 
-    const name = getFormValue(formData, "name");
-    const email = getFormValue(formData, "email");
-    const phone = getFormValue(formData, "phone");
-    const roomType = getFormValue(formData, "roomType");
-    const styleGoals = getFormValue(formData, "styleGoals");
+    const name = getFormValue(formData, 'name');
+    const email = getFormValue(formData, 'email');
+    const phone = getFormValue(formData, 'phone');
+    const roomType = getFormValue(formData, 'roomType');
+    const styleGoals = getFormValue(formData, 'styleGoals');
     const message = [
       `Room type: ${roomType}`,
-      "",
-      "Style goals:",
+      '',
+      'Style goals:',
       styleGoals,
-    ].join("\n");
+    ].join('\n');
 
-    setStatus("submitting");
+    setStatus('submitting');
 
     try {
-      const response = await fetch("/api/estimate", {
-        method: "POST",
+      const response = await fetch('/api/estimate', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           name,
           phone,
           email,
-          date: "",
+          date: '',
           message,
-          source: "Color consultation form",
+          source: 'Color consultation form',
         }),
       });
 
       if (!response.ok) {
-        throw new Error("Unable to send color consultation request.");
+        throw new Error('Unable to send color consultation request.');
       }
 
       form.reset();
-      setStatus("success");
+      setStatus('success');
     } catch {
-      setStatus("error");
+      setStatus('error');
     }
   }
 
@@ -153,18 +153,18 @@ export default function ColorConsultationForm() {
 
       <button
         type="submit"
-        disabled={status === "submitting"}
+        disabled={status === 'submitting'}
         className="mt-2 w-full rounded-xl bg-[#d90000] px-4 py-3 text-lg font-black text-white transition hover:bg-[#e4ad42] hover:text-[#0c0d0e] disabled:cursor-not-allowed disabled:opacity-70"
       >
-        {status === "submitting" ? "Sending..." : "Request Consultation"}
+        {status === 'submitting' ? 'Sending...' : 'Request Consultation'}
       </button>
 
-      {status === "success" ? (
+      {status === 'success' ? (
         <p className="text-sm leading-6 font-semibold text-[#1d7f3f]">
           Thank you. Your consultation request was sent.
         </p>
       ) : null}
-      {status === "error" ? (
+      {status === 'error' ? (
         <p className="text-sm leading-6 font-semibold text-[#b00000]">
           We could not send the form. Please call or email us directly.
         </p>
@@ -173,14 +173,14 @@ export default function ColorConsultationForm() {
         Submit the form and our team will receive your consultation request.
       </p>
       <p className="text-sm text-[#1f2124]">
-        Prefer direct contact? Call{" "}
+        Prefer direct contact? Call{' '}
         <a
           href="tel:9414625894"
           className="font-black text-[#a97a36] underline underline-offset-4"
         >
           941-462-5894
-        </a>{" "}
-        or email{" "}
+        </a>{' '}
+        or email{' '}
         <a
           href={`mailto:${emailTarget}`}
           className="font-black text-[#a97a36] underline underline-offset-4"

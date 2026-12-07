@@ -8,18 +8,17 @@ import {
   FaGoogle,
   FaStar,
 } from 'react-icons/fa';
-
-import {
-  googleRatingValue,
-  googleReviewsHref,
-  googleWriteReviewHref,
-} from '../siteConfig';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   type CarouselApi,
 } from '~/components/ui/carousel';
+import {
+  googleRatingValue,
+  googleReviewsHref,
+  googleWriteReviewHref,
+} from '../siteConfig';
 
 type GoogleReview = {
   reviewId: string | null;
