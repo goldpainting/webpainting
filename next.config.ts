@@ -30,8 +30,9 @@ const config: NextConfig = {
     // Type checking still runs on TypeScript 7: `node_modules/.bin/tsc`
     // resolves to `@typescript/native`, so `npm run check` and
     // `npm run typecheck` get the faster native compiler. The `typescript`
-    // package has to stay on 6 because typescript-eslint needs the
-    // JavaScript compiler API that TypeScript 7 does not expose.
+    // package is still on 6: typescript-eslint, which needed the JavaScript
+    // compiler API that TypeScript 7 does not expose, was replaced by oxlint,
+    // so moving it to 7 is a pending follow-up.
     useTypeScriptCli: false,
   },
   async redirects() {
