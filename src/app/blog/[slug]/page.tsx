@@ -163,8 +163,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <section className="px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,0.68fr)_0.32fr]">
             <div>
-              {post.slug ===
-              'how-long-to-wait-before-painting-after-pressure-washing-florida' ? (
+              {post.slug === 'best-time-to-paint-house-exterior-florida' ? (
+                <BestTimeToPaintExteriorFloridaArticle />
+              ) : post.slug === 'elastomeric-paint-stucco-florida' ? (
+                <ElastomericPaintStuccoFloridaArticle />
+              ) : post.slug ===
+                'how-long-to-wait-before-painting-after-pressure-washing-florida' ? (
                 <PressureWashingDryTimeArticle />
               ) : post.slug === 'kitchen-cabinet-paint-colors-florida-2026' ? (
                 <KitchenCabinetPaintColors2026Article />
@@ -478,6 +482,504 @@ function GenericBlogArticle({
           {article.closing.title}
         </h2>
         <p className="mt-4">{article.closing.text}</p>
+      </section>
+    </div>
+  );
+}
+
+function BestTimeToPaintExteriorFloridaArticle() {
+  return (
+    <div className="space-y-10 text-base leading-7 text-[#1f2124] sm:text-lg sm:leading-8">
+      <p className="border-l-4 border-[#e4ad42] bg-[#f7f2e8] p-5 text-lg leading-8 font-semibold text-[#0c0d0e] sm:p-6 sm:text-xl sm:leading-9">
+        The best time of year to paint a house exterior in Florida is the dry
+        season, roughly November through April. Lower humidity, fewer afternoon
+        storms, and steadier temperatures give new paint the best chance to dry,
+        cure, and bond. Exterior painting can still be done during the summer,
+        but it takes a tighter schedule and more weather discipline.
+      </p>
+
+      <section className="space-y-4">
+        <p>
+          Timing is not about comfort for the crew. Paint is a chemical film
+          that needs the right air temperature, surface temperature, and
+          moisture conditions to form properly. Apply it on the wrong day and
+          the result can look fine at first, then show blistering, poor
+          adhesion, or uneven sheen months later.
+        </p>
+        <p>
+          This guide explains how the Florida calendar affects exterior paint,
+          what each season means for a project in Bradenton, Sarasota, Lakewood
+          Ranch, Venice, and nearby Gulf Coast communities, and how to plan the
+          work so the weather helps instead of fighting you.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          What exterior paint actually needs from the weather
+        </h2>
+        <p>
+          Manufacturer guidance is consistent on the basics. Sherwin-Williams{' '}
+          <ExternalBlogLink href="https://www.sherwin-williams.com/en-us/project-center/paint/exterior-painting-how-tos">
+            exterior painting guidance for homeowners
+          </ExternalBlogLink>{' '}
+          recommends avoiding exterior painting when temperatures are below 50
+          degrees or above 90 degrees Fahrenheit, and its{' '}
+          <ExternalBlogLink href="https://www.sherwin-williams.com/homeowners/how-to/painting/exterior-painting-how-tos/exterior-preparing/sw-article-dir-ext_surfaceprep">
+            surface preparation guidance
+          </ExternalBlogLink>{' '}
+          warns against painting immediately after rain, when rain is predicted,
+          or during foggy weather.
+        </p>
+        <p>
+          Those limits describe a good painting day: dry surfaces, no rain
+          landing on fresh paint, moderate temperatures, and enough time for the
+          film to set before evening dew. In Florida, the calendar decides how
+          many of those days you get each week.
+        </p>
+      </section>
+
+      <section className="grid gap-5 md:grid-cols-2">
+        {[
+          'Air and surface temperature inside the label range, usually 50 to 90 degrees.',
+          'No rain on fresh paint, and no painting right after rain.',
+          'A dry surface, including shaded walls, soffits, and trim.',
+          'Enough daylight for the finish to set before dew forms.',
+        ].map((item) => (
+          <div
+            key={item}
+            className="flex items-start gap-3 bg-[#e4ad42] p-5 font-semibold text-[#0c0d0e]"
+          >
+            <FaCheckCircle aria-hidden="true" className="mt-1 shrink-0" />
+            {item}
+          </div>
+        ))}
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          Why the dry season is the best window
+        </h2>
+        <p>
+          From late fall through spring, the Gulf Coast usually delivers the
+          most predictable painting weather of the year. Humidity drops, the
+          daily thunderstorm pattern fades, and daytime highs tend to sit
+          comfortably inside the range paint labels call for. Surfaces dry
+          faster after washing, and crews lose fewer days to weather.
+        </p>
+        <p>
+          That predictability matters at every stage. Pressure washing needs a
+          real drying window before painting, as our guide on{' '}
+          <InlineBlogLink href="/blog/how-long-to-wait-before-painting-after-pressure-washing-florida">
+            how long to wait after pressure washing
+          </InlineBlogLink>{' '}
+          explains. Repairs, caulk, and primer need cure time. Each coat needs
+          to dry before the next. In the dry season, those steps follow each
+          other on schedule instead of being reset by an afternoon storm.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          The Florida rainy season, by the numbers
+        </h2>
+        <p>
+          The National Weather Service Tampa Bay office defines the{' '}
+          <ExternalBlogLink href="https://www.weather.gov/tbw/RainySeason">
+            rainy season for West Central Florida
+          </ExternalBlogLink>{' '}
+          as May 25 to October 10, and May 15 to October 15 for Southwest
+          Florida. It describes the season as warm and humid, with dew points
+          that stay above 70 degrees and highs in the upper 80s to middle 90s,
+          and notes that the start date shifts from year to year.
+        </p>
+        <p>
+          The same office breaks the season into three phases: late May through
+          June, when severe storms are most likely; July through early
+          September, when the rainy season peaks; and mid-September through
+          early October, a wind-down period with more variable rain from
+          tropical systems and early cold fronts. The Atlantic hurricane season
+          overlaps all of it, running from June 1 to November 30.
+        </p>
+      </section>
+
+      <section className="bg-[#1f2124] p-5 text-[#dddddd] sm:p-7">
+        <h2 className="font-heading text-3xl font-black text-[#e4ad42]">
+          A season-by-season look for Gulf Coast homes
+        </h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {[
+            {
+              title: 'November to February',
+              text: 'Usually the strongest window: low humidity, fewer storms, and moderate temperatures. Watch for occasional cold fronts that keep early mornings below 50 degrees, and start later on those days.',
+            },
+            {
+              title: 'March to April',
+              text: 'Still excellent conditions, with more heat building toward May. Spring pollen can settle on wet paint, so crews time coats and keep an eye on wind.',
+            },
+            {
+              title: 'May to September',
+              text: 'Workable with discipline. Start early, follow the shade, finish coats before the afternoon storm pattern, and build buffer days into the schedule.',
+            },
+            {
+              title: 'October',
+              text: 'A transition month. Rain usually eases as the season winds down, but tropical systems and fronts can still interrupt a project, so keep the schedule flexible.',
+            },
+          ].map((item) => (
+            <article
+              key={item.title}
+              className="border-l-4 border-[#e4ad42] pl-4"
+            >
+              <h3 className="font-heading text-xl font-black text-[#e4ad42]">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-base leading-7">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          How professionals paint through a Florida summer
+        </h2>
+        <p>
+          Many homeowners cannot wait until November, and a failing exterior
+          should not sit through another rainy season. Summer projects succeed
+          when the schedule respects the weather instead of hoping for the best.
+        </p>
+        <ul className="grid gap-3">
+          {[
+            'Start once morning dew has burned off, and stop well before the afternoon storm window.',
+            'Follow the shade so paint is not applied to walls baking in direct sun.',
+            'Check shaded elevations, soffits, and trim for moisture before every coat.',
+            'Leave buffer days in the schedule instead of painting a wall that is still damp.',
+            'Stop work when rain is coming, even if the sky still looks clear.',
+          ].map((item) => (
+            <li key={item} className="flex items-start gap-3">
+              <FaCheckCircle
+                aria-hidden="true"
+                className="mt-1 shrink-0 text-[#e4ad42]"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          The best time of day to paint outside
+        </h2>
+        <p>
+          Season sets the odds; time of day decides the result. Mid-morning
+          through mid-afternoon is usually the strongest window. Painting too
+          early risks applying paint over dew. Painting in intense midday sun on
+          a south- or west-facing wall can make the paint dry too fast, which
+          leads to lap marks and poor flow. Painting too late leaves fresh film
+          exposed to evening dew before it has set.
+        </p>
+        <p>
+          Coastal properties add salt air, sea breeze moisture, and heavier
+          morning dew to that equation. Our{' '}
+          <InlineBlogLink href="/blog/coastal-home-painting-anna-maria-siesta-key-guide">
+            coastal home painting guide for Anna Maria and Siesta Key
+          </InlineBlogLink>{' '}
+          covers how that exposure affects the coating system itself.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          Plan the project before the weather window opens
+        </h2>
+        <p>
+          The dry season is also when many Florida homeowners want their
+          exterior painted, so the best window fills up. Planning ahead lets the
+          paint go on when conditions are right instead of whenever a slot
+          opens.
+        </p>
+        <p>
+          Several steps happen before the first coat: choosing colors, getting{' '}
+          <InlineBlogLink href="/blog/hoa-community-painting-standards-homeowner-guide">
+            HOA approval
+          </InlineBlogLink>{' '}
+          where required, scheduling repairs, and pressure washing. A{' '}
+          <InlineBlogLink href="/color-consultation">
+            color consultation
+          </InlineBlogLink>{' '}
+          in late summer or early fall means the color decision is done before
+          the best painting weather arrives. If you are unsure whether the home
+          can wait, our article on the{' '}
+          <InlineBlogLink href="/blog/signs-florida-home-needs-exterior-painting">
+            signs a Florida home needs exterior painting
+          </InlineBlogLink>{' '}
+          helps you judge how urgent the work is.
+        </p>
+        <p>
+          Rainy season is also a good time to schedule indoor work.{' '}
+          <InlineBlogLink href="/interior-painting">
+            Interior painting
+          </InlineBlogLink>{' '}
+          and{' '}
+          <InlineBlogLink href="/cabinet-painting">
+            cabinet refinishing
+          </InlineBlogLink>{' '}
+          are not affected by afternoon storms, so many homeowners handle the
+          inside in summer and the exterior once the dry season begins.
+        </p>
+      </section>
+
+      <section className="border-t-4 border-[#d90000] bg-[#f3f3f3] p-5 sm:p-7">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          Final recommendation on exterior painting timing
+        </h2>
+        <p className="mt-4">
+          If you can choose, aim for the dry season between November and April,
+          and book ahead so the work lands in that window. If the home cannot
+          wait, a summer project can still succeed with early starts, buffer
+          days, moisture checks, and a crew that stops when the weather says so.
+          Either way, the calendar should serve the paint, not the other way
+          around.
+        </p>
+        <p className="mt-4">
+          Gold Lion Painting Inc schedules{' '}
+          <InlineBlogLink href="/exterior-painting">
+            exterior painting
+          </InlineBlogLink>{' '}
+          for homes in Bradenton, Sarasota, Lakewood Ranch, Venice, Palmetto,
+          Parrish, and nearby Florida communities around real weather
+          conditions, so the finish has the best chance to last.
+        </p>
+      </section>
+    </div>
+  );
+}
+
+function ElastomericPaintStuccoFloridaArticle() {
+  return (
+    <div className="space-y-10 text-base leading-7 text-[#1f2124] sm:text-lg sm:leading-8">
+      <p className="border-l-4 border-[#e4ad42] bg-[#f7f2e8] p-5 text-lg leading-8 font-semibold text-[#0c0d0e] sm:p-6 sm:text-xl sm:leading-9">
+        Elastomeric paint is one of the most talked-about coatings for Florida
+        stucco homes. It goes on thick, stretches with the wall, bridges
+        hairline cracks, and helps keep wind-driven rain out. It is also not the
+        right answer for every house. Whether it makes sense depends on the
+        condition of the stucco, how the wall handles moisture, and what is
+        already on the surface.
+      </p>
+
+      <section className="space-y-4">
+        <p>
+          Most homes in Bradenton, Sarasota, Lakewood Ranch, and Parrish are
+          built with concrete block and stucco, and that surface takes a beating
+          from sun, heat, humidity, and summer storms. Our{' '}
+          <InlineBlogLink href="/blog/stucco-siding-painting-florida-homeowners-guide">
+            stucco and siding painting guide
+          </InlineBlogLink>{' '}
+          covers the full repaint process. This article focuses on one decision
+          inside that process: whether an elastomeric coating is worth it for
+          your home.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          What makes elastomeric paint different
+        </h2>
+        <p>
+          Elastomeric coatings are thick, flexible acrylic coatings designed for
+          masonry. Where a standard exterior paint forms a relatively thin film,
+          an elastomeric coating goes on at a much heavier build and stays
+          flexible after it cures, so it can stretch as the wall expands and
+          contracts with heat.
+        </p>
+        <p>
+          Sherwin-Williams describes its{' '}
+          <ExternalBlogLink href="https://images.sherwin-williams.com/content_images/SW-PDF-CONFLEX-SHERLASTIC.pdf">
+            ConFlex SherLastic elastomeric coating
+          </ExternalBlogLink>{' '}
+          as a flexible, 100% acrylic elastomeric formula that helps bridge
+          hairline cracks, protects masonry against wind-driven rain, and is
+          designed for vertical masonry and concrete surfaces, including stucco.
+          Its higher-build{' '}
+          <ExternalBlogLink href="https://www.sherwin-williams.com/homeowners/products/conflex-xl-textured-high-build-acrylic-coating">
+            ConFlex XL line
+          </ExternalBlogLink>{' '}
+          is aimed at the same kind of stucco and concrete work.
+        </p>
+      </section>
+
+      <section className="grid gap-5 md:grid-cols-2">
+        {[
+          'Bridges hairline cracks that standard paint can leave exposed.',
+          'Helps keep wind-driven rain from soaking into the wall.',
+          'Stays flexible as stucco expands and contracts in Florida heat.',
+          'Builds a thick, uniform film that hides minor surface flaws.',
+        ].map((item) => (
+          <div
+            key={item}
+            className="flex items-start gap-3 bg-[#e4ad42] p-5 font-semibold text-[#0c0d0e]"
+          >
+            <FaCheckCircle aria-hidden="true" className="mt-1 shrink-0" />
+            {item}
+          </div>
+        ))}
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          Why it appeals to Florida stucco homes
+        </h2>
+        <p>
+          Florida stucco lives through constant temperature swings, intense UV,
+          and storms that drive rain sideways into walls. Hairline cracks are
+          common, and each one is an opening for water. A coating that can span
+          those small cracks and shed wind-driven rain addresses two of the most
+          common stucco complaints at once.
+        </p>
+        <p>
+          That makes elastomeric coatings attractive for walls with widespread
+          hairline cracking, elevations that take the brunt of summer storms,
+          and coastal properties where weather exposure is harsher than inland.
+        </p>
+      </section>
+
+      <section className="bg-[#1f2124] p-5 text-[#dddddd] sm:p-7">
+        <h2 className="font-heading text-3xl font-black text-[#e4ad42]">
+          The tradeoffs to understand first
+        </h2>
+        <p className="mt-4">
+          The same properties that make elastomeric coatings protective can work
+          against the home when the wall or the prep is not right.
+        </p>
+        <ul className="mt-6 grid gap-4">
+          {[
+            'Moisture already in the wall, or leaks from roofs, windows, and gutters, can push against the coating and cause blistering.',
+            'Breathability varies by product, so the coating has to match the wall instead of being chosen by name alone.',
+            'It covers far fewer square feet per gallon than standard paint, so material and labor cost more.',
+            'It needs a sound, clean surface; applied over chalky or peeling paint, it fails with the old coating.',
+            'It is meant for masonry, not wood trim, fascia, or doors, which still need their own coating system.',
+            'Once it is on, future repaints have to stay compatible with a thick, flexible film.',
+          ].map((item) => (
+            <li key={item} className="flex items-start gap-3">
+              <FaCheckCircle
+                aria-hidden="true"
+                className="mt-1 shrink-0 text-[#e4ad42]"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          Hairline cracks versus real stucco damage
+        </h2>
+        <p>
+          Elastomeric coatings bridge hairline cracks. They do not repair
+          structural cracks, wide cracks, delaminating stucco, or areas that
+          sound hollow when tapped. Covering those with a thick coating hides
+          the problem for a while and then lets it show through again, often
+          with water damage behind it.
+        </p>
+        <p>
+          Larger cracks need to be opened, filled, and repaired with the right
+          patching material or flexible sealant before any finish goes on. The
+          early warning signs, from cracks to peeling and chalking, are covered
+          in our article on the{' '}
+          <InlineBlogLink href="/blog/signs-florida-home-needs-exterior-painting">
+            signs a Florida home needs exterior painting
+          </InlineBlogLink>
+          .
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          Preparation decides whether elastomeric paint works
+        </h2>
+        <p>
+          A heavy coating magnifies whatever is under it. The surface has to be
+          washed, fully dry, free of chalk and loose paint, and repaired before
+          the first coat. Sherwin-Williams notes that its elastomeric coating
+          resists alkali and efflorescence when applied over the right masonry
+          conditioner or primer, which is why primer selection is part of the
+          system, not an optional extra.
+        </p>
+        <p>
+          Drying time matters even more than usual, because a thick film over a
+          damp wall is exactly how blistering starts. Our guide on{' '}
+          <InlineBlogLink href="/blog/how-long-to-wait-before-painting-after-pressure-washing-florida">
+            how long to wait after pressure washing
+          </InlineBlogLink>{' '}
+          explains how Florida humidity stretches that window. New stucco is
+          also highly alkaline and needs to cure before it is coated, so follow
+          the product&apos;s cure-time requirements or use a primer designed for
+          fresh masonry.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          When elastomeric paint is a good choice
+        </h2>
+        <p>
+          Elastomeric coatings make the most sense on sound stucco or block with
+          widespread hairline cracking, on elevations exposed to heavy
+          wind-driven rain, and on homes where the owner wants maximum water
+          protection and accepts the higher cost and heavier film.
+        </p>
+        <p>
+          They are usually the wrong choice when the wall has moisture problems
+          that have not been fixed, when the existing coating is peeling or
+          heavily chalked and will not be fully removed, or when the home only
+          needs a color refresh on stucco that is in good condition. In those
+          cases, a quality 100% acrylic exterior paint over the right masonry
+          primer is often the better system. Many HOA communities also regulate
+          sheen and color, so check the{' '}
+          <InlineBlogLink href="/blog/hoa-community-painting-standards-homeowner-guide">
+            HOA painting standards
+          </InlineBlogLink>{' '}
+          before choosing a product.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          Timing an elastomeric project in Florida
+        </h2>
+        <p>
+          Because elastomeric coatings go on thick, they need dry surfaces,
+          steady temperatures, and time to set without rain. That makes the dry
+          season the easiest window for this kind of work. Our guide to the{' '}
+          <InlineBlogLink href="/blog/best-time-to-paint-house-exterior-florida">
+            best time of year to paint a house exterior in Florida
+          </InlineBlogLink>{' '}
+          explains how to plan around the rainy season and afternoon storms.
+        </p>
+      </section>
+
+      <section className="border-t-4 border-[#d90000] bg-[#f3f3f3] p-5 sm:p-7">
+        <h2 className="font-heading text-3xl font-black text-[#0c0d0e]">
+          Final recommendation on elastomeric paint for stucco
+        </h2>
+        <p className="mt-4">
+          Treat elastomeric paint as a tool, not an upgrade every home needs.
+          Inspect the stucco first, fix moisture sources and real cracks, and
+          then decide whether the wall benefits from crack bridging and extra
+          water protection or simply needs a well-prepared standard acrylic
+          system. The right answer is the one that matches the wall.
+        </p>
+        <p className="mt-4">
+          Gold Lion Painting Inc inspects and paints stucco homes in Bradenton,
+          Sarasota, Lakewood Ranch, Parrish, Palmetto, and nearby Florida
+          communities, and can recommend the right{' '}
+          <InlineBlogLink href="/exterior-painting">
+            exterior painting
+          </InlineBlogLink>{' '}
+          system for your home.
+        </p>
       </section>
     </div>
   );

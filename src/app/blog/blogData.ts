@@ -50,6 +50,31 @@ export const blogCategories = [
 
 export const blogPosts = [
   {
+    slug: 'best-time-to-paint-house-exterior-florida',
+    title: 'Best Time of Year to Paint a House Exterior in Florida',
+    excerpt:
+      'The best time to paint a house exterior in Florida, why the dry season gives paint the best start, and how to plan around rainy season storms and humidity.',
+    date: 'December 15, 2026',
+    dateTime: '2026-12-15',
+    readTime: '9 min read',
+    category: 'Exterior Painting Florida Homes',
+    image: '/venice/exterior-painting-venice.jpeg',
+    imageAlt:
+      'Gold Lion Painting crew van parked at a Venice Florida home before an exterior painting project',
+  },
+  {
+    slug: 'elastomeric-paint-stucco-florida',
+    title: 'Elastomeric Paint for Stucco in Florida: Pros and Cons',
+    excerpt:
+      'Is elastomeric paint right for your Florida stucco home? How it bridges hairline cracks, where it can trap moisture, and when standard acrylic is the better pick.',
+    date: 'December 15, 2026',
+    dateTime: '2026-12-15',
+    readTime: '9 min read',
+    category: 'Stucco & Siding Painting',
+    image: '/parrish/stucco-repair-parrish.jpg',
+    imageAlt: 'Repaired and repainted stucco home exterior in Parrish Florida',
+  },
+  {
     slug: 'how-long-to-wait-before-painting-after-pressure-washing-florida',
     title:
       'How Long to Wait Before Painting After Pressure Washing a House in Florida',
@@ -701,6 +726,50 @@ export const blogPosts = [
 ] satisfies BlogPost[];
 
 const blogFaqsBySlug: Record<string, BlogFaq[]> = {
+  'best-time-to-paint-house-exterior-florida': [
+    {
+      q: 'What is the best time of year to paint a house exterior in Florida?',
+      a: 'For most of the Gulf Coast, the dry season from late fall through spring, roughly November through April, gives exterior paint the best conditions: lower humidity, fewer afternoon storms, and temperatures that usually stay inside the range paint manufacturers recommend.',
+    },
+    {
+      q: 'Can you paint a house exterior during the Florida rainy season?',
+      a: 'Yes, but it takes more planning. The National Weather Service defines the West Central Florida rainy season as May 25 to October 10. Crews working in that window typically start early, follow the shade, leave buffer days for storms, and stop any time rain is coming or the surface is still wet.',
+    },
+    {
+      q: 'Is it too cold to paint outside in Florida in winter?',
+      a: 'Rarely, but it happens. Many exterior paints are rated for application above 50 degrees Fahrenheit, and occasional cold fronts can push early mornings below that in Manatee and Sarasota counties. On those days, painting simply starts later, once the air and the surface have warmed up.',
+    },
+    {
+      q: 'How far ahead should I book an exterior painting project?',
+      a: 'Book several weeks ahead of the window you want, especially for late fall and spring. Color selection, HOA approval, repairs, and pressure washing all happen before the first coat, and the dry season is when many Florida homeowners want the same thing.',
+    },
+    {
+      q: 'What time of day is best for exterior painting in Florida?',
+      a: 'Mid-morning, once dew has burned off, through mid-afternoon is usually best. Painting surfaces in intense direct sun can make paint dry too fast, while late-day painting risks evening dew or a storm landing on a finish that has not dried.',
+    },
+  ],
+  'elastomeric-paint-stucco-florida': [
+    {
+      q: 'What is elastomeric paint?',
+      a: 'Elastomeric paint is a thick, flexible acrylic coating designed for masonry and stucco. It goes on at a much heavier film build than standard exterior paint, stretches with the surface as it expands and contracts, and helps bridge hairline cracks while resisting wind-driven rain.',
+    },
+    {
+      q: 'Is elastomeric paint good for stucco in Florida?',
+      a: 'It can be an excellent choice for stucco with many hairline cracks or heavy exposure to wind-driven rain. It is not automatically the best choice for every home, especially when the stucco has unresolved moisture problems or the existing coating is failing.',
+    },
+    {
+      q: 'Can elastomeric paint fix stucco cracks?',
+      a: 'It can bridge hairline cracks, but it does not repair structural or larger cracks. Those need to be opened, filled, and repaired with the right patching material or sealant before any coating goes on, or they will telegraph through the new finish.',
+    },
+    {
+      q: 'Can elastomeric paint trap moisture in stucco?',
+      a: 'It can if moisture is already in the wall or keeps getting behind the coating from roof, window, or gutter leaks. Breathability varies by product, so the coating has to match the wall, and moisture sources have to be fixed before application.',
+    },
+    {
+      q: 'Does elastomeric paint cost more than regular exterior paint?',
+      a: 'Usually yes. Elastomeric coatings cover far fewer square feet per gallon because they are applied much thicker, and the application takes more time. The extra cost makes sense when the home actually benefits from crack bridging and water protection.',
+    },
+  ],
   'how-long-to-wait-before-painting-after-pressure-washing-florida': [
     {
       q: 'How long should a house dry after pressure washing before painting?',
