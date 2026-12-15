@@ -9,7 +9,12 @@ import { z } from 'zod';
 import { env } from '~/env';
 import { sendServiceAppointmentEmail } from '~/server/email';
 
-const genAI = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
+// @google/genai 3.x defaults to the v1 API, which rejects function calling;
+// the appointment tool needs v1beta.
+const genAI = new GoogleGenAI({
+  apiKey: env.GEMINI_API_KEY,
+  apiVersion: 'v1beta',
+});
 const model = 'gemini-2.5-flash-lite';
 const maxHistoryMessages = 12;
 const serviceTimeWindows = ['8:00 AM - 10:00 AM', '4:00 PM - 6:00 PM'] as const;
