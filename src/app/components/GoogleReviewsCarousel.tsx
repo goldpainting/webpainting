@@ -42,6 +42,7 @@ type FeaturableWidgetSummaryResponse = {
   success: boolean;
   widget?: {
     gbpLocationSummary?: {
+      rating?: number;
       reviewsCount?: number;
     };
   };
@@ -350,7 +351,10 @@ export default function GoogleReviewsCarousel({
   pageSize = 3,
 }: GoogleReviewsCarouselProps) {
   const [reviewCount, setReviewCount] = useState<number | null>(null);
-  const displayRating = Number(googleRatingValue);
+  const [liveRating, setLiveRating] = useState<number | null>(null);
+  // Google shows its rating with one decimal; the static value is the fallback
+  // until the live Google Business Profile summary loads.
+  const displayRating = (liveRating ?? Number(googleRatingValue)).toFixed(1);
   const reviewCountLabel =
     reviewCount === null
       ? 'Loading reviews...'
@@ -371,13 +375,18 @@ export default function GoogleReviewsCarousel({
         if (!response.ok) return;
 
         const data = (await response.json()) as FeaturableWidgetSummaryResponse;
-        const count =
-          data.widget?.gbpLocationSummary?.reviewsCount ??
-          data.totalReviewCount ??
-          null;
+        const summary = data.widget?.gbpLocationSummary;
+        const count = summary?.reviewsCount ?? data.totalReviewCount ?? null;
+        const rating = summary?.rating;
 
-        if (!ignore && typeof count === 'number') {
+        if (ignore) return;
+
+        if (typeof count === 'number') {
           setReviewCount(count);
+        }
+
+        if (typeof rating === 'number' && rating >= 1 && rating <= 5) {
+          setLiveRating(rating);
         }
       } catch {
         // Keep the loading/fallback state if the widget summary is unavailable.
@@ -404,7 +413,7 @@ export default function GoogleReviewsCarousel({
           <div className="flex w-full flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 lg:w-auto">
             <div className="text-left sm:text-right">
               <p className="font-heading text-4xl font-black text-white sm:text-5xl">
-                {displayRating.toFixed(2)}
+                {displayRating}
               </p>
               <div className="mt-1 flex flex-wrap items-center gap-2 sm:justify-end">
                 <span className="flex gap-0.5 text-[#f5aa00]">
