@@ -70,6 +70,11 @@ const config: NextConfig = {
     ];
   },
   images: {
+    // Keep the Vercel Hobby Image Optimization quota (cache reads are billed
+    // per 8 KB) in check: cap the widest variant at 1920px instead of 3840px
+    // and keep optimized images cached for 31 days instead of 4 hours.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    minimumCacheTTL: 2_678_400,
     remotePatterns: [
       {
         protocol: 'https',
