@@ -163,6 +163,15 @@ const services = [
     description:
       'Cabinet refinishing and kitchen modernization using degreasing, sanding, bonding primers, and controlled cabinet-grade finishes.',
   },
+  {
+    title: 'Custom Carpentry',
+    href: '/custom-carpentry',
+    image:
+      '/carpentry/custom-carpentry-wood-slat-ceiling-media-wall-sarasota.webp',
+    alt: 'Custom wood slat ceiling and media wall by Gold Lion Painting Inc',
+    description:
+      'Custom fireplace walls, designer wood paneling, architectural ceilings, new cabinet installation and fine finish carpentry.',
+  },
 ];
 
 const processSteps = [
@@ -565,7 +574,11 @@ export default function HomePage() {
       </section>
 
       <SectionTitle title="More Services In Our Florida Service Area" />
-      <CardGrid items={services} icon={FaPaintRoller} />
+      <CardGrid
+        items={services}
+        icon={FaPaintRoller}
+        columnsClassName="sm:grid-cols-2 lg:grid-cols-4"
+      />
 
       <section className="relative overflow-hidden bg-[#f1f1f1] px-4 py-14 text-[#0c0d0e] sm:px-6 lg:px-8">
         <div className="relative mx-auto max-w-6xl">
@@ -881,6 +894,7 @@ function SectionTitle({ title }: { title: string }) {
 function CardGrid({
   items,
   icon: Icon,
+  columnsClassName = 'sm:grid-cols-2 lg:grid-cols-3',
 }: {
   items: {
     href: string;
@@ -891,10 +905,11 @@ function CardGrid({
     description?: string;
   }[];
   icon: IconType;
+  columnsClassName?: string;
 }) {
   return (
     <section className="px-4 pb-16 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`mx-auto grid max-w-6xl gap-6 ${columnsClassName}`}>
         {items.map((item, index) => (
           <article
             key={`${item.title ?? item.label}-${item.href}`}
