@@ -2,6 +2,7 @@ export const serviceLinks = [
   { href: '/interior-painting', label: 'Interior Painting' },
   { href: '/exterior-painting', label: 'Exterior Painting' },
   { href: '/cabinet-painting', label: 'Cabinet Painting' },
+  { href: '/custom-carpentry', label: 'Custom Carpentry' },
 ];
 
 export const areaLinks = [
