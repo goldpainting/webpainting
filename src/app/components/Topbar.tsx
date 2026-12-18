@@ -1,5 +1,6 @@
 'use client';
 
+import type { Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -27,7 +28,7 @@ function DesktopDropdown({
 }: {
   active: boolean;
   label: string;
-  links: { href: string; label: string }[];
+  links: { href: Route; label: string }[];
 }) {
   return (
     <li className="group relative">
@@ -294,7 +295,7 @@ function MobileLink({
   onClick,
 }: {
   active?: boolean;
-  href: string;
+  href: Route;
   label: string;
   onClick: () => void;
 }) {

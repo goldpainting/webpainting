@@ -1,11 +1,15 @@
-export const serviceLinks = [
+import type { Route } from 'next';
+
+type NavLink = { href: Route; label: string };
+
+export const serviceLinks: NavLink[] = [
   { href: '/interior-painting', label: 'Interior Painting' },
   { href: '/exterior-painting', label: 'Exterior Painting' },
   { href: '/cabinet-painting', label: 'Cabinet Painting' },
   { href: '/custom-carpentry', label: 'Custom Carpentry' },
 ];
 
-export const areaLinks = [
+export const areaLinks: NavLink[] = [
   { href: '/bradenton', label: 'Bradenton' },
   { href: '/parrish', label: 'Parrish' },
   { href: '/ellenton', label: 'Ellenton' },
@@ -31,13 +35,13 @@ export const serviceAreaNames = [
   'Palmetto',
 ];
 
-export const companyLinks = [
+export const companyLinks: NavLink[] = [
   { href: '/about-us', label: 'About Us' },
   { href: '/blog', label: 'Blog' },
   { href: '/warranty-service', label: 'Warranty' },
 ];
 
-export const contactLinks = [
+export const contactLinks: NavLink[] = [
   { href: '/contact-us', label: 'Contact Us' },
   { href: '/color-consultation', label: 'Color Consultation' },
 ];

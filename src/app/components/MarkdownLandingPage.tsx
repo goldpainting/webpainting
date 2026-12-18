@@ -1,3 +1,4 @@
+import type { Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
@@ -21,7 +22,7 @@ import {
 } from './TrustSections';
 
 type InterlinkCard = {
-  href: string;
+  href: Route;
   title: string;
   image: string;
   alt: string;
@@ -317,7 +318,7 @@ function renderInlineLinks(text: string) {
     parts.push(
       <Link
         key={`${href}-${match.index}`}
-        href={href}
+        href={href as Route}
         className="font-black text-[#a97a36] underline decoration-[#e4ad42] decoration-2 underline-offset-4 transition hover:text-[#d90000]"
       >
         {label}

@@ -1,3 +1,4 @@
+import type { Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { type ReactNode } from 'react';
@@ -168,7 +169,7 @@ function FooterLink({
   icon: Icon,
   children,
 }: {
-  href: string;
+  href: Route;
   icon: IconType;
   children: ReactNode;
 }) {

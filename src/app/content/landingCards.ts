@@ -1,4 +1,8 @@
-export const areaInterlinkCards = [
+import type { Route } from 'next';
+
+type InterlinkCard = { href: Route; title: string; image: string; alt: string };
+
+export const areaInterlinkCards: InterlinkCard[] = [
   {
     href: '/bradenton',
     title: 'Bradenton',
@@ -61,7 +65,7 @@ export const areaInterlinkCards = [
   },
 ];
 
-export const serviceInterlinkCards = [
+export const serviceInterlinkCards: InterlinkCard[] = [
   {
     href: '/interior-painting',
     title: 'Interior Painting',

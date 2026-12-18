@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata, Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { type IconType } from 'react-icons';
@@ -75,7 +75,16 @@ const serviceCoverageMapHref = `https://www.google.com/maps/search/?api=1&query=
   serviceCoverageMapQuery
 )}`;
 
-const areaCards = [
+type CardItem = {
+  href: Route;
+  label?: string;
+  title?: string;
+  image: string;
+  alt: string;
+  description?: string;
+};
+
+const areaCards: CardItem[] = [
   {
     href: '/bradenton',
     label: 'Bradenton',
@@ -138,7 +147,7 @@ const areaCards = [
   },
 ];
 
-const services = [
+const services: CardItem[] = [
   {
     title: 'Interior Painting',
     href: '/interior-painting',
@@ -896,14 +905,7 @@ function CardGrid({
   icon: Icon,
   columnsClassName = 'sm:grid-cols-2 lg:grid-cols-3',
 }: {
-  items: {
-    href: string;
-    label?: string;
-    title?: string;
-    image: string;
-    alt: string;
-    description?: string;
-  }[];
+  items: CardItem[];
   icon: IconType;
   columnsClassName?: string;
 }) {

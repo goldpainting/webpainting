@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata, Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -65,6 +65,12 @@ export async function generateMetadata({
     },
   };
 }
+
+const blogServiceLinks: { href: Route; label: string }[] = [
+  { href: '/interior-painting', label: 'Interior Painting' },
+  { href: '/exterior-painting', label: 'Exterior Painting' },
+  { href: '/cabinet-painting', label: 'Cabinet Painting' },
+];
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
@@ -223,20 +229,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     Related Services
                   </h2>
                   <div className="mt-5 grid gap-3">
-                    {[
-                      {
-                        href: '/interior-painting',
-                        label: 'Interior Painting',
-                      },
-                      {
-                        href: '/exterior-painting',
-                        label: 'Exterior Painting',
-                      },
-                      {
-                        href: '/cabinet-painting',
-                        label: 'Cabinet Painting',
-                      },
-                    ].map((service) => (
+                    {blogServiceLinks.map((service) => (
                       <Link
                         key={service.href}
                         href={service.href}
@@ -360,11 +353,11 @@ function BlogPostPagination({
   );
 }
 
-function InlineBlogLink({
+function InlineBlogLink<T extends string>({
   href,
   children,
 }: {
-  href: string;
+  href: Route<T>;
   children: ReactNode;
 }) {
   return (

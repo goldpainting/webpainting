@@ -1,5 +1,6 @@
 'use client';
 
+import type { Route } from 'next';
 import Link from 'next/link';
 import { type ReactNode, useState } from 'react';
 import { FaPlus } from 'react-icons/fa';
@@ -89,7 +90,7 @@ function renderInlineLinks(text: string) {
     parts.push(
       <Link
         key={`${href}-${match.index}`}
-        href={href}
+        href={href as Route}
         className="font-black text-[#a97a36] underline decoration-[#e4ad42] decoration-2 underline-offset-4 transition hover:text-[#d90000]"
       >
         {label}
