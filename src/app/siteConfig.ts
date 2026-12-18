@@ -12,6 +12,8 @@ export const bbbProfileHref =
 
 export const businessName = 'Gold Lion Painting Inc';
 export const businessPhone = '+1-941-462-5894';
+export const businessPhoneDisplay = '(941) 462-5894';
+export const businessPhoneHref = 'tel:9414625894';
 export const businessEmail = 'Goldlionpainting@gmail.com';
 export const businessHours = 'Monday - Sunday, 6 am - 10 pm';
 
@@ -50,6 +52,7 @@ export const indexedRoutes = [
   '/interior-painting',
   '/exterior-painting',
   '/cabinet-painting',
+  '/custom-carpentry',
   '/ana-maria',
   '/bradenton',
   '/ellenton',
