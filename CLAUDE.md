@@ -21,7 +21,7 @@ Marketing and lead-capture site for Gold Lion Painting Inc, house painters in Ma
   - Lint and format run on Ultracite with oxlint + oxfmt, configured like ixartz/Next-js-Boilerplate: `oxlint.config.ts` extends `ultracite/oxlint/core`, `react` and `next` with type-aware rules on (`oxlint-tsgolint`); `oxfmt.config.ts` extends `ultracite/oxfmt` (single quotes, sorted imports and Tailwind classes). There is no ESLint or Prettier.
   - `oxlint.config.ts` is the central lint config (ignores the agent folders, `doc/**` and `public/**`); project-wide rule-offs go only there. Rules under "Progressive migration" in it are legacy debt turned off on purpose: turn them back on one at a time with `npm run lint:fix` plus manual fixes. Never silence a rule inline.
   - The one-shot format commit is listed in `.git-blame-ignore-revs`.
-- `npm run lint | lint:fix` (`ultracite check | fix --type-aware`), `fix` (`ultracite fix`), `typecheck`, `format:check`, `format:write` (oxfmt). `check:ts6` and `typecheck:ts6` run the TypeScript 6 compiler (`tsc6`).
+- `npm run lint | lint:fix` (`ultracite check | fix --type-aware`), `fix` (`ultracite fix`), `typecheck`, `format:check`, `format:write` (oxfmt).
 - There is no `test`, `test:e2e` or `db:*` script. Do not run Drizzle commands without checking with the user first.
 
 ## Architecture
