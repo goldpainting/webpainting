@@ -35,6 +35,7 @@ import {
   trust,
   whyChoose,
 } from './content';
+import HeroVideo from './HeroVideo';
 import Interlinks from './Interlinks';
 import LinkedText from './LinkedText';
 import { cityPageHref, resolveInterlink } from './links';
@@ -135,6 +136,7 @@ function HeroSection() {
           sizes="100vw"
           className="object-cover"
         />
+        <HeroVideo />
         <div className="absolute inset-0 bg-linear-to-r from-[#0c0d0e] via-[#0c0d0e]/80 to-[#0c0d0e]/25" />
       </div>
       <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:min-h-[640px] lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:px-8 lg:py-20">
