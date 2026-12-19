@@ -34,6 +34,16 @@ export const hero = {
     src: img('custom-carpentry-wood-slat-ceiling-media-wall-sarasota'),
     alt: 'Completed luxury carpentry project with a stained wood slat ceiling and matching media wall',
   },
+  /** Background rotation behind the hero copy; decorative only. */
+  slides: [
+    img('carpenter-installing-interior-door'),
+    img('carpenter-installing-window-casing'),
+    img('carpenter-installing-door-jamb'),
+    img('carpenter-installing-baseboard'),
+    img('carpenter-nailing-baseboard-trim'),
+    img('baseboard-and-wainscoting-installation'),
+    img('carpenter-installing-window-trim'),
+  ],
   interlinks: [
     'Home',
     'Bradenton',
@@ -45,10 +55,9 @@ export const hero = {
 };
 
 export const trust = {
-  title: 'Trusted Local Professionals: Google Reviews & BBB',
+  title: 'A Reputation Built on Quality, Craftsmanship & Trust',
   paragraphs: [
-    'Choosing a company to work inside your home requires confidence in its workmanship and communication. Gold Lion Painting Inc. welcomes homeowners to explore our customer feedback and learn more about our approach before scheduling a consultation.',
-    'Whether you live in Sarasota, Bradenton, University Park or Anna Maria, our goal is to provide a clear estimate, respectful service and careful attention to the details that matter to you.',
+    'Discover why homeowners throughout Sarasota and Manatee County trust Gold Lion Painting Inc. for their home improvement projects.',
   ],
   interlinks: [
     'About Us',
