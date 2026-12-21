@@ -23,7 +23,7 @@ import {
 } from '../siteConfig';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Gold Lion Painting Inc',
+  title: 'Contact Us',
   description:
     'Schedule an estimate with Gold Lion Painting Inc for interior painting, exterior painting, cabinet painting, and cabinet refinishing across Bradenton, Tampa, St. Petersburg, Sarasota, Venice, Parrish, Ellenton, Lakewood Ranch, Anna Maria, and nearby Florida areas.',
   alternates: {

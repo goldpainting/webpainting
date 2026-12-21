@@ -5,7 +5,7 @@ import ColorConsultationForm from '../components/ColorConsultationForm';
 import { siteUrl } from '../siteConfig';
 
 export const metadata: Metadata = {
-  title: 'Color Consultation | Gold Lion Painting Inc',
+  title: 'Color Consultation',
   description:
     'Luxury color consultation in Manatee County for homeowners who want cohesive palettes, confident finish selections, and designer-inspired guidance.',
   alternates: {

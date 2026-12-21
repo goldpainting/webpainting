@@ -6,7 +6,7 @@ import EstimateRequestForm from '../components/EstimateRequestForm';
 import { siteUrl } from '../siteConfig';
 
 export const metadata: Metadata = {
-  title: 'Warranty Service | Gold Lion Painting Inc',
+  title: 'Warranty Service',
   description:
     'Review warranty coverage, limitations, and support details for qualifying Gold Lion Painting Inc residential painting projects.',
   alternates: {

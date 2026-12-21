@@ -29,15 +29,7 @@ type ParagraphBlock = {
   text: string;
 };
 
-const ignoredLines = new Set([
-  '🔥 HERO',
-  'H1',
-  'H2',
-  'H3',
-  'Subheadline',
-  'Texto corto',
-  '---',
-]);
+const ignoredLines = new Set(['🔥 HERO', 'Subheadline', 'Texto corto', '---']);
 
 function isMetaLine(line: string) {
   return (
@@ -145,6 +137,12 @@ export function getMarkdownTitle(raw: string) {
   );
 }
 
+// The root layout title template already appends the business name, so a copy
+// title that ends with it would repeat the brand in the browser tab.
+function stripBrandSuffix(title: string) {
+  return title.replace(/\s*\|\s*Gold Lion Painting(?: Inc)?$/, '');
+}
+
 export function getMarkdownDescription(raw: string) {
   const blocks = parseMarkdownContent(raw);
   const firstHeadingIndex = blocks.findIndex(
@@ -214,7 +212,7 @@ export function buildMarkdownMetadata({
   const pageUrl = `${siteUrl}${canonical}`;
 
   return {
-    title,
+    title: stripBrandSuffix(title),
     description,
     alternates: {
       canonical,

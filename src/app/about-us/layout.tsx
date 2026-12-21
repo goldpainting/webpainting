@@ -2,7 +2,7 @@ import { type Metadata } from 'next';
 import { siteUrl } from '../siteConfig';
 
 export const metadata: Metadata = {
-  title: 'About Us | Gold Lion Painting Inc',
+  title: 'About Us',
   description:
     'Learn about Gold Lion Painting Inc, our painting team, service values, and the residential painting standards we bring to Manatee County homes.',
   alternates: {

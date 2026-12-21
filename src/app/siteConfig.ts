@@ -6,7 +6,7 @@ export const googleDirectionsHref = `https://www.google.com/maps/dir/?api=1&dest
 export const googleReviewsHref = googleMapsHref;
 export const googleWriteReviewHref = `https://search.google.com/local/writereview?placeid=${googlePlaceId}`;
 export const googleRatingValue = '4.9';
-export const googleReviewCount = '133';
+export const googleReviewCount = '136';
 export const bbbProfileHref =
   'https://www.bbb.org/us/fl/sarasota/profile/exterior-house-painting/gold-lion-painting-inc-0653-90441372';
 
