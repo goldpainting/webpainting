@@ -1,5 +1,6 @@
 import { type Metadata } from 'next';
 import Image from 'next/image';
+import { Fragment } from 'react';
 import {
   FaArrowRight,
   FaCheckCircle,
@@ -12,7 +13,9 @@ import {
 import { revealDirection } from '~/lib/utils';
 import EstimateRequestForm from '../components/EstimateRequestForm';
 import FaqSchema from '../components/FaqSchema';
+import GoogleReviewsCarousel from '../components/GoogleReviewsCarousel';
 import ServiceImageGallery from '../components/ServiceImageGallery';
+import { BbbAccreditedSection } from '../components/TrustSections';
 import {
   bbbProfileHref,
   businessPhoneDisplay,
@@ -103,15 +106,18 @@ export default function CustomCarpentryPage() {
 
       <HeroSection />
       <TrustSection />
+      <GoogleReviewsCarousel />
       <ServicesOverview />
 
       {serviceSections.map((section, index) => (
-        <ServiceSection
-          key={section.id}
-          section={section}
-          dark={index % 2 === 1}
-          reversed={index % 2 === 1}
-        />
+        <Fragment key={section.id}>
+          <ServiceSection
+            section={section}
+            dark={index % 2 === 1}
+            reversed={index % 2 === 1}
+          />
+          {index === 0 ? <BbbAccreditedSection /> : null}
+        </Fragment>
       ))}
 
       <OtherServicesSection />
