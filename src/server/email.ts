@@ -71,9 +71,6 @@ function getTransporter() {
       user: env.SMTP_USER,
       pass: env.PASS,
     },
-    tls: {
-      rejectUnauthorized: false,
-    },
   });
 }
 
@@ -232,10 +229,12 @@ export async function sendEstimateEmail(
 
     return { success: true };
   } catch (error) {
+    console.error('Email delivery failed:', error);
+
     return {
       success: false,
       error: {
-        code: error instanceof Error ? error.message : 'UNKNOWN_EMAIL_ERROR',
+        code: 'EMAIL_SEND_FAILED',
         command: getErrorField(error, 'command'),
         response: getErrorField(error, 'response'),
       },
@@ -274,10 +273,12 @@ export async function sendServiceAppointmentEmail(
 
     return { success: true };
   } catch (error) {
+    console.error('Email delivery failed:', error);
+
     return {
       success: false,
       error: {
-        code: error instanceof Error ? error.message : 'UNKNOWN_EMAIL_ERROR',
+        code: 'EMAIL_SEND_FAILED',
         command: getErrorField(error, 'command'),
         response: getErrorField(error, 'response'),
       },

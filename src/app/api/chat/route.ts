@@ -7,6 +7,7 @@ import {
 } from '@google/genai';
 import { z } from 'zod';
 import { env } from '~/env';
+import { requestLimits } from '~/lib/request-limits';
 import { sendServiceAppointmentEmail } from '~/server/email';
 
 // @google/genai 3.x defaults to the v1 API, which rejects function calling;
@@ -61,7 +62,7 @@ const chatRequestSchema = z.object({
     .array(
       z.object({
         role: z.enum(['user', 'assistant']),
-        content: z.string().trim().min(1),
+        content: z.string().trim().min(1).max(requestLimits.chatMessage),
       })
     )
     .min(1),
@@ -235,7 +236,13 @@ async function executeServiceAppointment(functionCall: FunctionCall) {
 
 export async function POST(req: Request) {
   try {
-    const payload = chatRequestSchema.parse(await req.json());
+    const parsed = chatRequestSchema.safeParse(await req.json());
+
+    if (!parsed.success) {
+      return Response.json({ error: 'VALIDATION_ERROR' }, { status: 400 });
+    }
+
+    const payload = parsed.data;
     const history = toGenAIHistory(payload.messages.slice(0, -1));
     const latestMessage = payload.messages.at(-1)!;
     const chat = genAI.chats.create({
@@ -283,12 +290,6 @@ export async function POST(req: Request) {
     return Response.json({ message: firstResponse.text ?? '' });
   } catch (error) {
     console.error('Chat API error:', error);
-    return Response.json(
-      {
-        error: 'Error processing your request',
-        detail: error instanceof Error ? error.message : String(error),
-      },
-      { status: 500 }
-    );
+    return Response.json({ error: 'CHAT_ERROR' }, { status: 500 });
   }
 }

@@ -1,14 +1,15 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { requestLimits } from '~/lib/request-limits';
 import { sendEstimateEmail } from '~/server/email';
 
 const estimateRequestSchema = z.object({
-  name: z.string().trim().min(2),
-  phone: z.string().trim().min(7),
-  email: z.email(),
-  date: z.string().trim().optional().default(''),
-  message: z.string().trim().min(5),
-  source: z.string().trim().optional(),
+  name: z.string().trim().min(2).max(requestLimits.name),
+  phone: z.string().trim().min(7).max(requestLimits.phone),
+  email: z.email().max(requestLimits.email),
+  date: z.string().trim().max(requestLimits.date).optional().default(''),
+  message: z.string().trim().min(5).max(requestLimits.message),
+  source: z.string().trim().max(requestLimits.source).optional(),
 });
 
 export async function POST(request: Request) {

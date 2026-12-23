@@ -12,6 +12,7 @@ import {
   FaTimes,
   FaPaperPlane,
 } from 'react-icons/fa';
+import { requestLimits } from '~/lib/request-limits';
 
 const quickActions = [
   {
@@ -290,6 +291,7 @@ export default function FloatingChatbot() {
             <input
               type="text"
               value={input}
+              maxLength={requestLimits.chatMessage}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about our services..."
               className="w-full bg-transparent px-3 py-2 text-sm text-[#0c0d0e] placeholder:text-[#6b7280] focus:outline-none"
