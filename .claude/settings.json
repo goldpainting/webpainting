@@ -1,5 +1,39 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Bash(git * --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git stash drop *)",
+      "Bash(git clean *)",
+      "Bash(git restore *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *merge*)",
+      "Bash(npx *drizzle-kit push*)",
+      "Bash(npx *drizzle-kit migrate*)",
+      "Bash(vercel *)",
+      "Bash(npx vercel*)",
+      "Bash(*deploy-to-vercel/resources/deploy*)",
+      "PowerShell(git * --hard*)",
+      "PowerShell(git checkout -- *)",
+      "PowerShell(git stash drop *)",
+      "PowerShell(git clean *)",
+      "PowerShell(git restore *)",
+      "PowerShell(gh pr merge *)",
+      "PowerShell(gh api *merge*)",
+      "PowerShell(npx *drizzle-kit push*)",
+      "PowerShell(npx *drizzle-kit migrate*)",
+      "PowerShell(vercel *)",
+      "PowerShell(npx vercel*)",
+      "PowerShell(*deploy-to-vercel/resources/deploy*)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings*.json)",
+      "Edit(/scripts/check.sh)",
+      "Edit(/tests/acceptance/**)"
+    ]
+  },
   "hooks": {
     "Stop": [
       {
@@ -7,7 +41,9 @@
           {
             "type": "command",
             "command": "bash",
-            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh"]
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh"
+            ]
           }
         ]
       }
