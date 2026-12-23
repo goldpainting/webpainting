@@ -37,6 +37,7 @@ Marketing and lead-capture site for Gold Lion Painting Inc, house painters in Ma
 
 ## Rules and pitfalls
 
+- Images skip Vercel Image Optimization (Hobby quota): `src/lib/image-loader.ts` serves the WebP variants that `scripts/optimize-images.ts` writes to `public/_img`. Add or replace originals in `public/` as usual; `dev` and `build` generate the missing variants (or run `npm run images`). Commit `public/_img` and `scripts/optimized-images.json` with the original, and never edit them by hand. Widths live in `src/lib/image-widths.json`.
 - Import alias is `~/*` to `src/*` (also the shadcn aliases in `components.json`), not `@/`.
 - Env vars are validated in `src/env.ts` (T3 Env): `GEMINI_API_KEY` (required), `GOOGLE_PLACES_API_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `PASS`; `SKIP_ENV_VALIDATION` bypasses validation. Avoid raw `process.env` in app code (today `/api/google-reviews` and `src/server/db/*` still read it directly). Never read, print or store values.
 - Conventions: strict TypeScript, avoid `any`, let the compiler infer return types; named exports except Next.js pages/layouts; no unnecessary `useEffect`; no `useMemo`/`useCallback` without a documented exception; use `React.ReactNode`. Tailwind CSS 4 utilities with the theme tokens in `src/styles/globals.css`; reuse shared components before creating new ones.
