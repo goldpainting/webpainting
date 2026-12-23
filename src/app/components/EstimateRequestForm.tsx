@@ -1,6 +1,7 @@
 'use client';
 
 import { type FormEvent, useState } from 'react';
+import { requestLimits } from '~/lib/request-limits';
 
 type EstimateRequestFormProps = {
   buttonLabel?: string;
@@ -89,6 +90,7 @@ export default function EstimateRequestForm({
         <input
           id="estimate-name"
           name="name"
+          maxLength={requestLimits.name}
           type="text"
           autoComplete="name"
           placeholder="Name"
@@ -104,6 +106,7 @@ export default function EstimateRequestForm({
         <input
           id="estimate-phone"
           name="phone"
+          maxLength={requestLimits.phone}
           type="tel"
           autoComplete="tel"
           placeholder="Phone Number"
@@ -119,6 +122,7 @@ export default function EstimateRequestForm({
         <input
           id="estimate-email"
           name="email"
+          maxLength={requestLimits.email}
           type="email"
           autoComplete="email"
           placeholder="Email"
@@ -134,6 +138,7 @@ export default function EstimateRequestForm({
         <input
           id="estimate-date"
           name="date"
+          maxLength={requestLimits.date}
           type="text"
           placeholder="Give us a Date"
           className={fieldClass}
@@ -147,6 +152,7 @@ export default function EstimateRequestForm({
         <textarea
           id="estimate-message"
           name="message"
+          maxLength={requestLimits.message}
           rows={5}
           placeholder="Message"
           className={`${fieldClass} min-h-32 resize-y rounded-xl`}

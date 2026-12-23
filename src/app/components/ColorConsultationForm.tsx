@@ -1,8 +1,13 @@
 'use client';
 
 import { type FormEvent, useState } from 'react';
+import { requestLimits } from '~/lib/request-limits';
 
 const emailTarget = 'Goldlionpainting@gmail.com';
+
+// Both travel inside `message`, together with their headings.
+const maxRoomType = 100;
+const maxStyleGoals = requestLimits.message - 200;
 
 function getFormValue(formData: FormData, key: string) {
   const value = formData.get(key);
@@ -73,6 +78,7 @@ export default function ColorConsultationForm() {
         <input
           id="consult-name"
           name="name"
+          maxLength={requestLimits.name}
           type="text"
           autoComplete="name"
           placeholder="Your name"
@@ -91,6 +97,7 @@ export default function ColorConsultationForm() {
         <input
           id="consult-email"
           name="email"
+          maxLength={requestLimits.email}
           type="email"
           autoComplete="email"
           placeholder="you@example.com"
@@ -109,6 +116,7 @@ export default function ColorConsultationForm() {
         <input
           id="consult-phone"
           name="phone"
+          maxLength={requestLimits.phone}
           type="tel"
           autoComplete="tel"
           placeholder="941-000-0000"
@@ -127,6 +135,7 @@ export default function ColorConsultationForm() {
         <input
           id="consult-room"
           name="roomType"
+          maxLength={maxRoomType}
           type="text"
           placeholder="Living room, bedroom, office..."
           className="rounded-xl border border-[#0c0d0e]/20 bg-white p-3 text-[#0c0d0e] transition placeholder:text-[#5d646b] focus:border-[#e4ad42] focus:outline-none"
@@ -144,6 +153,7 @@ export default function ColorConsultationForm() {
         <textarea
           id="consult-style"
           name="styleGoals"
+          maxLength={maxStyleGoals}
           rows={4}
           placeholder="Tell us about the mood, finishes, and spaces you want help coordinating."
           className="resize-none rounded-xl border border-[#0c0d0e]/20 bg-white p-3 text-[#0c0d0e] transition placeholder:text-[#5d646b] focus:border-[#e4ad42] focus:outline-none"

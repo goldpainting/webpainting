@@ -18,6 +18,7 @@ Marketing and lead-capture site for Gold Lion Painting Inc, house painters in Ma
 
 - Run `bash scripts/check.sh` before calling a change done. It runs lint (`ultracite check --type-aware`), types (`tsc --noEmit`) and `tests/acceptance/`, in about 15 seconds and without secrets. In cloud sessions a Stop hook runs it by itself.
 - To see a change working, follow `.claude/skills/verify/SKILL.md`: it starts the site with a fake email server and a fake Gemini, so trying a form never emails the company.
+- `tests/security/` is not part of `check.sh`. After changing an API route or `src/server/email.ts`, run `node --import ./tests/acceptance/setup.ts --test "tests/security/**/*.test.ts"`.
 - When an acceptance test fails, the page or route is wrong until proven otherwise. Do not edit the test to make it pass: each one guards something that costs customers or search ranking.
 - Husky runs lint-staged and `tsc` on commit, and `npm run check` on push. Do not skip them: a push to `main` goes straight to production on Vercel. From a worktree under `.claude/worktrees/`, lint-staged skips every file because the path contains `.claude`, so run `scripts/check.sh` there.
 - Lint rules are turned off only in `oxlint.config.ts`, never inline, so the exceptions stay in one reviewed place. The ones under "Progressive migration" are old debt: turn them back on one at a time. oxfmt also formats; there is no ESLint or Prettier.
@@ -44,7 +45,7 @@ Marketing and lead-capture site for Gold Lion Painting Inc, house painters in Ma
 - `/api/estimate` and the chatbot's `createServiceAppointment` tool email the customer's name, phone and address to the company, and nothing else stores them: if the email fails, the lead is lost. Keep answering an error in that case, so the form tells the customer to call.
 - Everything a customer types is escaped before it goes into an email (`escapeHtml` in `src/server/email.ts`). A new field needs the same.
 - The chatbot offers two fixed windows (8-10 AM and 4-6 PM, New York time) and must never give a price. Those are business decisions, not defaults to improve.
-- `/api/photo-proxy` fetches any URL it is given. Do not copy that pattern or build on it.
+- The public API routes cap every text field with `src/lib/request-limits.ts`, and the forms use the same numbers. A new field needs both. Errors go to the server log; the visitor only gets a fixed code.
 
 ## Code
 
