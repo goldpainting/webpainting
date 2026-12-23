@@ -12,31 +12,42 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Project
 
-Marketing and lead-capture site for Gold Lion Painting Inc, house painters in Manatee and Sarasota County, Florida (`https://lionpaintingservicesfl.com`; the repo and package are named `goldpainting`). English-language copy for a US audience. Next.js 16.4 App Router (Turbopack, Cache Components, Partial Prefetching, typed routes, React Compiler on), React 19.3, Tailwind CSS 4, shadcn (base-ui), npm. Bootstrapped with create-t3-app; `README.md` is the untouched boilerplate.
+Marketing and lead-capture site for Gold Lion Painting Inc, house painters in Manatee and Sarasota County, Florida (`https://lionpaintingservicesfl.com`). The site copy is English for a US audience. The GitHub repo is public, so nothing private goes into a commit. `README.md` is the create-t3-app boilerplate and says nothing about this project.
 
-## Commands
+## Checks
 
-- `npm run dev | build | start | preview`.
-- `npm run check` is the check gate: `npm run lint && npm run typecheck` (`ultracite check --type-aware`, then `tsc --noEmit`). There are no git hooks (no Husky/Lefthook).
-  - Lint and format run on Ultracite with oxlint + oxfmt, configured like ixartz/Next-js-Boilerplate: `oxlint.config.ts` extends `ultracite/oxlint/core`, `react` and `next` with type-aware rules on (`oxlint-tsgolint`); `oxfmt.config.ts` extends `ultracite/oxfmt` (single quotes, sorted imports and Tailwind classes). There is no ESLint or Prettier.
-  - `oxlint.config.ts` is the central lint config (ignores the agent folders, `doc/**` and `public/**`); project-wide rule-offs go only there. Rules under "Progressive migration" in it are legacy debt turned off on purpose: turn them back on one at a time with `npm run lint:fix` plus manual fixes. Never silence a rule inline.
-  - The one-shot format commit is listed in `.git-blame-ignore-revs`.
-- `npm run lint | lint:fix` (`ultracite check | fix --type-aware`), `fix` (`ultracite fix`), `typecheck`, `format:check`, `format:write` (oxfmt).
-- There is no `test`, `test:e2e` or `db:*` script. Do not run Drizzle commands without checking with the user first.
+- Run `bash scripts/check.sh` before calling a change done. It runs lint (`ultracite check --type-aware`), types (`tsc --noEmit`) and `tests/acceptance/`, in about 15 seconds and without secrets. In cloud sessions a Stop hook runs it by itself.
+- To see a change working, follow `.claude/skills/verify/SKILL.md`: it starts the site with a fake email server and a fake Gemini, so trying a form never emails the company.
+- When an acceptance test fails, the page or route is wrong until proven otherwise. Do not edit the test to make it pass: each one guards something that costs customers or search ranking.
+- Husky runs lint-staged and `tsc` on commit, and `npm run check` on push. Do not skip them: a push to `main` goes straight to production on Vercel. From a worktree under `.claude/worktrees/`, lint-staged skips every file because the path contains `.claude`, so run `scripts/check.sh` there.
+- Lint rules are turned off only in `oxlint.config.ts`, never inline, so the exceptions stay in one reviewed place. The ones under "Progressive migration" are old debt: turn them back on one at a time. oxfmt also formats; there is no ESLint or Prettier.
+- Do not run `drizzle-kit`. `src/server/db/`, `drizzle.config.ts` and `start-database.sh` are leftover scaffolding: nothing imports them and the site has no database, so a command there could only reach a database that belongs to something else.
 
-## Architecture
+## Copy and business facts
 
-- Two TypeScript versions on purpose: `typescript` is aliased to `@typescript/typescript6` (Next needs its JS compiler API; typescript-eslint, the other reason, is gone, so moving fully to TS 7 is a pending follow-up), while `tsc` resolves to `@typescript/native` (TS 7). `next.config.ts` sets `experimental.useTypeScriptCli: false` because of this alias. Do not remove the alias or that flag.
-- Content flow: the three service pages (`interior-painting`, `exterior-painting`, `cabinet-painting`) and the ten area pages (`bradenton`, `sarasota`, `venice`, ...) render Markdown from `doc/infor_services/*.md` and `doc/info-areas/*.md` through `readMarkdownContent` / `parseMarkdownContent` (`src/app/content/markdownContent.ts`), a lenient parser for the copy's notation (`H1:`/`H2:` lines, `✔` and `•` items, FAQ blocks). Change the `.md` first and render from it; never invent or replace that copy without an explicit request. The home page (`src/app/page.tsx`) and the blog (`src/app/blog/blogData.ts`) are TypeScript, not Markdown, and `doc/landing-home/home.md` and `doc/home-lading/home.md` are not read by any code.
-- Business and SEO facts live in `src/app/siteConfig.ts`: `siteUrl`, business name/phone/email/hours, Google place ID, hard-coded rating (`4.9`) and review count (`120`) shown in copy and schema, `serviceAreaNames`, and `indexedRoutes`. `indexedRoutes` is a manual list that feeds `sitemap.ts` together with the blog routes, so a new public page must be added there. Sitemap `lastModified` comes from a `'use cache'` helper (`cacheLife('days')`), so `sitemap.xml` stays static and refreshes at most daily.
-- Removed pages are deliberate: `commercial-painting`, `deck-fence-painting`, `painters-st-petersburg-fl`, `pressure-washing`, `privacy-policy`, `roof-painting` and `terms-condition` are `route.ts` handlers answering 410 with `noindex` (`src/app/oldRouteResponse.ts`); other retired URLs are 301 redirects in `next.config.ts`.
-- Cache Components: every page prerenders; the only request-time read is `searchParams` on `/blog`, isolated in a `<Suspense>` child (`BlogPostList`). `export const runtime` is not allowed with `cacheComponents` (Node is the default); keep `maxDuration` only. New pages must not read `searchParams`/`cookies()`/`headers()` outside `<Suspense>`, and must not call `new Date()` at render without `'use cache'`.
-- API routes (Node runtime by default): `/api/estimate` validates with Zod and emails the company; `/api/chat` is a Gemini (`gemini-2.5-flash-lite`) function-calling chatbot whose `createServiceAppointment` tool emails an appointment request (fixed windows 8-10 AM and 4-6 PM, dates computed in `America/New_York`, history capped at 12 messages); `/api/google-reviews` calls Google Places (revalidate 3600, needs `GOOGLE_PLACES_API_KEY`); `/api/photo-proxy?url=` currently fetches any caller-supplied URL with no allowlist.
-- Email: `src/server/email.ts` uses nodemailer over SMTP (Gmail defaults) when `SMTP_USER` and `PASS` are set, otherwise the routes answer 503 (`MISSING_SMTP_CONFIG`). The recipient address is hard-coded.
-- Database: `src/server/db/` (Drizzle + postgres-js, one example `posts` table with a `goldpainting_` prefix) is unused scaffolding. Nothing imports it, `DATABASE_URL` is not in `src/env.ts`, `drizzle.config.ts` points to `./src/server/schema.ts` (the real file is `src/server/db/schema.ts`), and no migrations directory exists.
+- The service pages (except `custom-carpentry`) and the area pages render their text from `doc/infor_services/*.md` and `doc/info-areas/*.md`. That text is the client's: change the `.md` first, and never invent or replace copy without an explicit request. `src/app/content/markdownContent.ts` reads the client's own notation (`H1:` lines, `✔` items, question lines ending in `?`), so a small format change can drop a section without an error.
+- The home page, `custom-carpentry` and the blog keep their copy in TypeScript. `doc/landing-home/home.md` and `doc/home-lading/home.md` are not read by any code, so editing them changes nothing.
+- Business facts live in `src/app/siteConfig.ts`, but the phone and the email are also typed by hand in several components, in `src/server/email.ts` and in the chatbot prompt. When one changes, search for the old value everywhere. The Google rating and review count are typed by hand too and appear in the structured data, so they must match the real Google profile.
 
-## Rules and pitfalls
+## Search engines
 
-- Import alias is `~/*` to `src/*` (also the shadcn aliases in `components.json`), not `@/`.
-- Env vars are validated in `src/env.ts` (T3 Env): `GEMINI_API_KEY` (required), `GOOGLE_PLACES_API_KEY`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `PASS`; `SKIP_ENV_VALIDATION` bypasses validation. Avoid raw `process.env` in app code (today `/api/google-reviews` and `src/server/db/*` still read it directly). Never read, print or store values.
-- Conventions: strict TypeScript, avoid `any`, let the compiler infer return types; named exports except Next.js pages/layouts; no unnecessary `useEffect`; no `useMemo`/`useCallback` without a documented exception; use `React.ReactNode`. Tailwind CSS 4 utilities with the theme tokens in `src/styles/globals.css`; reuse shared components before creating new ones.
+- A new public page needs its own canonical, because it inherits `/` from the root layout otherwise and Google drops it as a copy of the home page. It also goes in `indexedRoutes`, which feeds the sitemap; blog posts and categories are added by themselves.
+- The `route.ts` files that answer 410 (`roof-painting`, `privacy-policy` and others) are pages removed on purpose. Do not bring them back or redirect them without asking. Other retired URLs redirect from `next.config.ts`.
+
+## Next.js
+
+- Cache Components is on and every page prerenders. Reading `searchParams`, `cookies()` or `headers()` outside `<Suspense>`, or calling `new Date()` at render without `'use cache'`, breaks the build. `export const runtime` is not allowed.
+- Keep `agentRules: false` and `agentUpgrade: false` in `next.config.ts`, or `next dev` creates an `AGENTS.md` that competes with this file.
+
+## Customer data
+
+- `/api/estimate` and the chatbot's `createServiceAppointment` tool email the customer's name, phone and address to the company, and nothing else stores them: if the email fails, the lead is lost. Keep answering an error in that case, so the form tells the customer to call.
+- Everything a customer types is escaped before it goes into an email (`escapeHtml` in `src/server/email.ts`). A new field needs the same.
+- The chatbot offers two fixed windows (8-10 AM and 4-6 PM, New York time) and must never give a price. Those are business decisions, not defaults to improve.
+- `/api/photo-proxy` fetches any URL it is given. Do not copy that pattern or build on it.
+
+## Code
+
+- The import alias is `~/*` for `src/*`, not `@/`.
+- Settings are read through `src/env.ts`, which stops the build when a required one is missing; raw `process.env` skips that. Never read, print or store the values: they include the company's email password.
+- Use `type` rather than `interface`, named exports except for Next.js pages and layouts, and no `useMemo` or `useCallback` without a documented reason, since the React Compiler already does it. Reuse the theme tokens in `src/styles/globals.css` and the shared components before adding new ones.
