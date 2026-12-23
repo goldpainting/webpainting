@@ -60,9 +60,9 @@ registerHooks({
       const source = stubs[url.slice('stub:'.length)] ?? '';
       return { format: 'commonjs', source, shortCircuit: true };
     }
-    if (!url.startsWith(pathToFileURL(sourceRoot).href)) {
-      return nextLoad(url, context);
-    }
+    const isSource =
+      url.startsWith(pathToFileURL(sourceRoot).href) && /\.tsx?$/.test(url);
+    if (!isSource) return nextLoad(url, context);
 
     const filename = fileURLToPath(url);
     const { code } = transformSync(readFileSync(filename, 'utf8'), {
