@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { NextConfig } from 'next';
+import imageWidths from './src/lib/image-widths.json' with { type: 'json' };
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
@@ -53,25 +54,24 @@ const config: NextConfig = {
     ];
   },
   images: {
-    // Keep the Vercel Hobby Image Optimization quota (cache reads are billed
-    // per 8 KB) in check: cap the widest variant at 1920px instead of 3840px
-    // and keep optimized images cached for 31 days instead of 4 hours.
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-    minimumCacheTTL: 2_678_400,
-    remotePatterns: [
+    // Serve the WebP variants prebuilt by scripts/optimize-images.ts as static
+    // files, so the site spends no Vercel Hobby Image Optimization quota.
+    ...imageWidths,
+    loader: 'custom',
+    loaderFile: './src/lib/image-loader.ts',
+  },
+  async headers() {
+    return [
       {
-        protocol: 'https',
-        hostname: 'images.leadconnectorhq.com',
+        source: '/_img/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=2592000',
+          },
+        ],
       },
-      {
-        protocol: 'https',
-        hostname: 'lionpaintingservicesfl.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'assets.cdn.filesafe.space',
-      },
-    ],
+    ];
   },
 };
 

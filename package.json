@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "images": "node scripts/optimize-images.ts",
+    "prebuild": "npm run images",
     "build": "next build",
+    "predev": "npm run images",
     "dev": "next dev",
     "check": "npm run lint && npm run typecheck",
     "start": "next start",

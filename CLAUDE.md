@@ -48,6 +48,7 @@ Marketing and lead-capture site for Gold Lion Painting Inc, house painters in Ma
 
 ## Code
 
+- Images skip Vercel Image Optimization (Hobby quota): `src/lib/image-loader.ts` serves the WebP variants that `scripts/optimize-images.ts` writes to `public/_img`. Add or replace originals in `public/` as usual; `dev` and `build` generate the missing variants (or run `npm run images`). Commit `public/_img` and `scripts/optimized-images.json` with the original, and never edit them by hand. Widths live in `src/lib/image-widths.json`.
 - The import alias is `~/*` for `src/*`, not `@/`.
 - Settings are read through `src/env.ts`, which stops the build when a required one is missing; raw `process.env` skips that. Never read, print or store the values: they include the company's email password.
 - Use `type` rather than `interface`, named exports except for Next.js pages and layouts, and no `useMemo` or `useCallback` without a documented reason, since the React Compiler already does it. Reuse the theme tokens in `src/styles/globals.css` and the shared components before adding new ones.
