@@ -97,6 +97,27 @@ export default defineConfig({
 
     ...progressiveMigration,
   },
+  overrides: [
+    {
+      // `node:test` tracks these promises itself. Any other promise a test
+      // forgets to await is still an error.
+      files: ['tests/**/*.test.ts'],
+      rules: {
+        'typescript/no-floating-promises': [
+          'error',
+          {
+            allowForKnownSafeCalls: [
+              {
+                from: 'package',
+                name: ['describe', 'it', 'test', 'suite'],
+                package: 'node:test',
+              },
+            ],
+          },
+        ],
+      },
+    },
+  ],
   options: {
     typeAware: true,
     reportUnusedDisableDirectives: 'error',
