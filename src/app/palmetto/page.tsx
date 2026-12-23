@@ -7,7 +7,7 @@ import {
 import { areaPageImages, buildPageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/info-areas/PALMETTO.md');
-const heroImage = '/palmeto/house-exterior-painting-palmetto.jpg';
+const heroImage = '/palmeto/house-exterior-painting-palmetto.webp';
 const heroAlt = 'Exterior house painting project in Palmetto';
 
 export const metadata = buildMarkdownMetadata({

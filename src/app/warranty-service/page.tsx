@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: `${siteUrl}/warranty-service`,
     images: [
       {
-        url: '/warranty service nueva imagen.jpeg',
+        url: '/warranty service nueva imagen.webp',
         width: 1152,
         height: 768,
         alt: 'Gold Lion Painting 5-year limited warranty graphic',
@@ -144,7 +144,7 @@ export default function WarrantyServicePage() {
             <section className="overflow-hidden border border-[#e4ad42]/45 bg-[#1f2124] shadow-[0_20px_50px_rgba(0,0,0,0.22)]">
               <div className="bg-[#0c0d0e] p-4">
                 <Image
-                  src="/warranty service nueva imagen.jpeg"
+                  src="/warranty service nueva imagen.webp"
                   alt="Gold Lion Painting 5-year limited warranty"
                   width={1152}
                   height={768}

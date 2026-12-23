@@ -202,7 +202,7 @@ export default function BlogPage({ searchParams }: BlogPageProps) {
       <section className="blog-hero-enter overflow-hidden bg-[#0c0d0e] text-white sm:relative sm:px-6 sm:py-20 lg:px-8">
         <div className="relative h-[250px] sm:absolute sm:inset-0 sm:h-auto">
           <Image
-            src="/services/house-exterior-painting-manatee-county.jpg"
+            src="/services/house-exterior-painting-manatee-county.webp"
             alt="Gold Lion Painting blog hero"
             fill
             loading="eager"

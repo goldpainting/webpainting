@@ -7,7 +7,7 @@ import {
 import { areaPageImages, buildPageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/info-areas/ANNA-MARIA-ISLAND.md');
-const heroImage = '/anamaria/luxury-exterior-painting-anna-maria-02.jpg.jpg';
+const heroImage = '/anamaria/luxury-exterior-painting-anna-maria-02.webp';
 const heroAlt = 'Luxury coastal exterior painting project in Anna Maria Island';
 
 export const metadata = buildMarkdownMetadata({

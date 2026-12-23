@@ -7,7 +7,7 @@ import {
 import { areaPageImages, buildPageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/info-areas/SIESTA-KEY.md');
-const heroImage = '/siesta/siesta-exterior-home.jpeg';
+const heroImage = '/siesta/siesta-exterior-home.webp';
 const heroAlt = 'Exterior house painting project in Siesta Key';
 
 export const metadata = buildMarkdownMetadata({

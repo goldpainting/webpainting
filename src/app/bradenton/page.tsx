@@ -7,7 +7,7 @@ import {
 import { areaPageImages, buildPageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/info-areas/BRADENTON.md');
-const heroImage = '/bradenton/luxury-exterior-painting-bradenton-02.jpg.jpg';
+const heroImage = '/bradenton/luxury-exterior-painting-bradenton-02.webp';
 const heroAlt = 'Luxury exterior house painting project in Bradenton';
 
 export const metadata = buildMarkdownMetadata({

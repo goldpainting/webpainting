@@ -7,7 +7,7 @@ import {
 import { areaPageImages, buildPageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/info-areas/SARASOTA.md');
-const heroImage = '/sarasota/sarasota_home.jpeg';
+const heroImage = '/sarasota/sarasota_home.webp';
 const heroAlt = 'Exterior house painting project in Sarasota';
 
 export const metadata = buildMarkdownMetadata({

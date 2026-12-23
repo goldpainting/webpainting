@@ -58,7 +58,7 @@ export const blogPosts = [
     dateTime: '2026-12-15',
     readTime: '9 min read',
     category: 'Exterior Painting Florida Homes',
-    image: '/venice/exterior-painting-venice.jpeg',
+    image: '/venice/exterior-painting-venice.webp',
     imageAlt:
       'Gold Lion Painting crew van parked at a Venice Florida home before an exterior painting project',
   },
@@ -71,7 +71,7 @@ export const blogPosts = [
     dateTime: '2026-12-15',
     readTime: '9 min read',
     category: 'Stucco & Siding Painting',
-    image: '/parrish/stucco-repair-parrish.jpg',
+    image: '/parrish/stucco-repair-parrish.webp',
     imageAlt: 'Repaired and repainted stucco home exterior in Parrish Florida',
   },
   {
@@ -84,7 +84,7 @@ export const blogPosts = [
     dateTime: '2026-08-13',
     readTime: '10 min read',
     category: 'Pressure Washing & Surface Preparation',
-    image: '/sarasota/preparation-sarasota.jpeg',
+    image: '/sarasota/preparation-sarasota.webp',
     imageAlt:
       'Exterior surface drying after pressure washing before painting a Florida home',
   },
@@ -97,7 +97,7 @@ export const blogPosts = [
     dateTime: '2026-08-13',
     readTime: '10 min read',
     category: 'Cabinet Painting & Refinishing',
-    image: '/services/custom-cabinet-painting-manatee-county.jpg',
+    image: '/services/custom-cabinet-painting-manatee-county.webp',
     imageAlt:
       'Repainted kitchen cabinets in a Manatee County Florida home after refinishing',
   },
@@ -111,7 +111,7 @@ export const blogPosts = [
     dateTime: '2026-07-07',
     readTime: '10 min read',
     category: 'Painting Tips for Florida Homes',
-    image: '/bradenton/exterior-house-painting-bradenton-01.jpg.jpg',
+    image: '/bradenton/exterior-house-painting-bradenton-01.webp',
     imageAlt:
       'Older Florida home exterior prepared for professional repainting',
   },
@@ -124,7 +124,7 @@ export const blogPosts = [
     dateTime: '2026-07-07',
     readTime: '9 min read',
     category: 'Coastal Home Painting (Anna Maria, Siesta Key)',
-    image: '/siesta/siesta-exterior-home.jpeg',
+    image: '/siesta/siesta-exterior-home.webp',
     imageAlt: 'Coastal Florida home exterior with light paint colors',
   },
   {
@@ -136,7 +136,7 @@ export const blogPosts = [
     dateTime: '2026-05-29',
     readTime: '7 min read',
     category: 'Exterior Painting Florida Homes',
-    image: '/LakewoodRanch/exterior-painting-lakewood-ranch.jpg',
+    image: '/LakewoodRanch/exterior-painting-lakewood-ranch.webp',
     imageAlt: 'Exterior painting project for a Lakewood Ranch Florida home',
   },
   {
@@ -148,7 +148,7 @@ export const blogPosts = [
     dateTime: '2026-05-29',
     readTime: '7 min read',
     category: 'Interior Painting & Finishes',
-    image: '/bradenton/living-room-painting-bradenton-03.jpg.jpg',
+    image: '/bradenton/living-room-painting-bradenton-03.webp',
     imageAlt: 'Interior wall painting project in a Bradenton Florida home',
   },
   {
@@ -161,7 +161,7 @@ export const blogPosts = [
     dateTime: '2026-05-04',
     readTime: '8 min read',
     category: 'Exterior Painting Florida Homes',
-    image: '/LakewoodRanch/house-exterior-painting-lakewood-ranch.jpg',
+    image: '/LakewoodRanch/house-exterior-painting-lakewood-ranch.webp',
     imageAlt: 'Exterior painting project for a Lakewood Ranch Florida home',
   },
   {
@@ -174,7 +174,7 @@ export const blogPosts = [
     dateTime: '2026-05-04',
     readTime: '6 min read',
     category: 'Painting Tips for Florida Homes',
-    image: '/services/professional-interior-painting.jpg',
+    image: '/services/professional-interior-painting.webp',
     imageAlt:
       'Professional painting preparation for a residential project in Florida',
   },
@@ -187,7 +187,7 @@ export const blogPosts = [
     dateTime: '2026-05-12',
     readTime: '6 min read',
     category: 'Luxury Residential Painting',
-    image: '/home/luxury-exterior-painting-anna-maria.jpg',
+    image: '/home/luxury-exterior-painting-anna-maria.webp',
     imageAlt: 'Luxury residential exterior painting project in Florida',
     article: {
       intro:
@@ -243,7 +243,7 @@ export const blogPosts = [
     dateTime: '2026-05-12',
     readTime: '5 min read',
     category: 'Interior Painting & Finishes',
-    image: '/services/living-room-painting-manatee-county.jpg',
+    image: '/services/living-room-painting-manatee-county.webp',
     imageAlt: 'Interior living room painting project in Manatee County',
     article: {
       intro:
@@ -298,7 +298,7 @@ export const blogPosts = [
     dateTime: '2026-05-12',
     readTime: '6 min read',
     category: 'Cabinet Painting & Refinishing',
-    image: '/services/kitchen-cabinet-painting-manatee-county-fl.jpg',
+    image: '/services/kitchen-cabinet-painting-manatee-county-fl.webp',
     imageAlt: 'Kitchen cabinet painting and refinishing project in Florida',
     article: {
       intro:
@@ -352,7 +352,7 @@ export const blogPosts = [
     dateTime: '2026-05-12',
     readTime: '6 min read',
     category: 'Stucco & Siding Painting',
-    image: '/palmeto/stucco-painting-palmetto.jpg',
+    image: '/palmeto/stucco-painting-palmetto.webp',
     imageAlt: 'Stucco exterior painting project in Palmetto Florida',
     article: {
       intro:
@@ -406,7 +406,7 @@ export const blogPosts = [
     dateTime: '2026-05-12',
     readTime: '5 min read',
     category: 'Pressure Washing & Surface Preparation',
-    image: '/sarasota/preparation-sarasota.jpeg',
+    image: '/sarasota/preparation-sarasota.webp',
     imageAlt: 'Surface preparation before painting in Sarasota Florida',
     article: {
       intro:
@@ -460,7 +460,7 @@ export const blogPosts = [
     dateTime: '2026-05-12',
     readTime: '5 min read',
     category: 'Wood Staining & Clear Coating',
-    image: '/parrish/Lluxury-interior-painting.jpg',
+    image: '/parrish/Lluxury-interior-painting.webp',
     imageAlt: 'Interior wood ceiling and finish detail in a Florida home',
     article: {
       intro:
@@ -514,7 +514,7 @@ export const blogPosts = [
     dateTime: '2026-05-12',
     readTime: '6 min read',
     category: 'High-End Painting Projects',
-    image: '/bradenton/luxury-exterior-painting-bradenton-02.jpg.jpg',
+    image: '/bradenton/luxury-exterior-painting-bradenton-02.webp',
     imageAlt: 'High-end exterior painting project in Bradenton Florida',
     article: {
       intro:
@@ -568,7 +568,7 @@ export const blogPosts = [
     dateTime: '2026-05-12',
     readTime: '6 min read',
     category: 'Coastal Home Painting (Anna Maria, Siesta Key)',
-    image: '/siesta/siesta-exterior-home.jpeg',
+    image: '/siesta/siesta-exterior-home.webp',
     imageAlt: 'Coastal exterior painting project in Siesta Key Florida',
     article: {
       intro:
@@ -623,7 +623,7 @@ export const blogPosts = [
     dateTime: '2026-05-12',
     readTime: '5 min read',
     category: 'HOA & Community Painting Standards',
-    image: '/LakewoodRanch/house-exterior-painting-lakewood-ranch.jpg',
+    image: '/LakewoodRanch/house-exterior-painting-lakewood-ranch.webp',
     imageAlt: 'HOA community exterior painting project in Lakewood Ranch',
     article: {
       intro:
@@ -677,7 +677,7 @@ export const blogPosts = [
     dateTime: '2026-05-12',
     readTime: '5 min read',
     category: 'Before & After Painting Projects',
-    image: '/services/house-exterior-painting-manatee-county.jpg',
+    image: '/services/house-exterior-painting-manatee-county.webp',
     imageAlt:
       'Before and after style exterior painting project in Manatee County',
     article: {

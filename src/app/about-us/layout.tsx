@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: `${siteUrl}/about-us`,
     images: [
       {
-        url: '/services/exterior-painting-manatee-county.jpg',
+        url: '/services/exterior-painting-manatee-county.webp',
         width: 1365,
         height: 768,
         alt: 'Gold Lion Painting exterior painting project in Manatee County',

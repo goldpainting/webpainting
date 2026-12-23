@@ -7,7 +7,7 @@ import {
 import { areaPageImages, buildPageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/info-areas/ELLENTON.md');
-const heroImage = '/ellenton/professional-exterior-painter-ellenton.jpg';
+const heroImage = '/ellenton/professional-exterior-painter-ellenton.webp';
 const heroAlt = 'Exterior house painting project in Ellenton';
 
 export const metadata = buildMarkdownMetadata({

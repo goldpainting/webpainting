@@ -58,15 +58,15 @@ const principles = [
 
 const galleryImages = [
   {
-    src: '/services/house-exterior-painting-manatee-county.jpg',
+    src: '/services/house-exterior-painting-manatee-county.webp',
     alt: 'Gold Lion Painting exterior residential project',
   },
   {
-    src: '/services/living-room-painting-manatee-county.jpg',
+    src: '/services/living-room-painting-manatee-county.webp',
     alt: 'Gold Lion Painting interior ceiling project',
   },
   {
-    src: '/services/kitchen-cabinet-painting-manatee-county-fl.jpg',
+    src: '/services/kitchen-cabinet-painting-manatee-county-fl.webp',
     alt: 'Gold Lion Painting cabinet refinishing project',
   },
 ];
@@ -81,7 +81,7 @@ export default function AboutUsPage() {
         <section className="overflow-hidden bg-[#0c0d0e] text-white sm:relative sm:px-6 sm:py-20 lg:px-8">
           <div className="relative h-[250px] sm:absolute sm:inset-0 sm:h-auto">
             <Image
-              src="/services/house-exterior-painting-manatee-county.jpg"
+              src="/services/house-exterior-painting-manatee-county.webp"
               alt="Gold Lion Painting completed exterior project"
               fill
               loading="eager"

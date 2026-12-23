@@ -7,7 +7,7 @@ import {
 import { areaPageImages, buildPageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/info-areas/LAKEWOOD-RANCH.md');
-const heroImage = '/LakewoodRanch/house-exterior-painting-lakewood-ranch.jpg';
+const heroImage = '/LakewoodRanch/house-exterior-painting-lakewood-ranch.webp';
 const heroAlt = 'Exterior house painting project in Lakewood Ranch';
 
 export const metadata = buildMarkdownMetadata({

@@ -7,7 +7,7 @@ import {
 import { buildPageImages, servicePageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/infor_services/cabine.md');
-const heroImage = '/home/kitchen-cabinet-painting.jpg';
+const heroImage = '/home/kitchen-cabinet-painting.webp';
 const heroAlt = 'Cabinet painting project by Gold Lion Painting Inc';
 
 export const metadata = buildMarkdownMetadata({

@@ -7,7 +7,7 @@ import {
 import { areaPageImages, buildPageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/info-areas/PARRISH.md');
-const heroImage = '/parrish/house-exterior-painting-parrish.jpg';
+const heroImage = '/parrish/house-exterior-painting-parrish.webp';
 const heroAlt = 'Exterior house painting project in Parrish';
 
 export const metadata = buildMarkdownMetadata({

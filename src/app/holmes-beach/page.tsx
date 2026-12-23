@@ -7,7 +7,7 @@ import {
 import { areaPageImages, buildPageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/info-areas/HOLMES-BEACH.md');
-const heroImage = '/holmesbeach/exterior-house-painting-holmes-beach-01.jpg';
+const heroImage = '/holmesbeach/exterior-house-painting-holmes-beach-01.webp';
 const heroAlt = 'Exterior house painting project in Holmes Beach';
 
 export const metadata = buildMarkdownMetadata({

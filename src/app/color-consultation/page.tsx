@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     url: `${siteUrl}/color-consultation`,
     images: [
       {
-        url: '/consultation/color-consultation-team.jpeg',
+        url: '/consultation/color-consultation-team.webp',
         width: 1024,
         height: 1536,
         alt: 'Gold Lion Painting color consultation with homeowners',
@@ -60,7 +60,7 @@ const stylingDirections = [
     palette: 'Cream, linen, sand, muted blue-gray, brushed brass',
     description:
       'A polished Florida palette with soft light bounce, relaxed warmth, and enough contrast to still feel tailored.',
-    image: '/consultation/color-consultation-team.jpeg',
+    image: '/consultation/color-consultation-team.webp',
     alt: 'Gold Lion Painting color consultation with clients around a coffee table',
   },
   {
@@ -68,7 +68,7 @@ const stylingDirections = [
     palette: 'Mushroom, charcoal, almond, warm white, muted bronze',
     description:
       'For homes that want a richer designer look without feeling dark or heavy, especially in living rooms and dining spaces.',
-    image: '/parrish/Lluxury-interior-painting.jpg',
+    image: '/parrish/Lluxury-interior-painting.webp',
     alt: 'Luxury interior room with smooth gray wall paint and dark wood ceiling',
   },
   {
@@ -76,7 +76,7 @@ const stylingDirections = [
     palette: 'Soft white, pale greige, dove blue, satin black, champagne metal',
     description:
       'A lighter, airy direction that keeps the home feeling refined and current while still giving the palette character.',
-    image: '/services/house-interior-painting-manatee-county.jpg',
+    image: '/services/house-interior-painting-manatee-county.webp',
     alt: 'Bright painted interior room in Manatee County',
   },
 ];
@@ -148,7 +148,7 @@ export default function ColorConsultationPage() {
             <div className="mt-10 overflow-hidden border border-[#e4ad42]/45 bg-[#1f2124] shadow-[0_20px_48px_rgba(0,0,0,0.34)]">
               <div className="relative h-72 sm:h-[26rem]">
                 <Image
-                  src="/consultation/color-consultation-team.jpeg"
+                  src="/consultation/color-consultation-team.webp"
                   alt="Gold Lion Painting color consultation with clients at a glass coffee table"
                   fill
                   priority
@@ -286,7 +286,7 @@ export default function ColorConsultationPage() {
             <div className="mt-8 overflow-hidden border border-[#e4ad42]/45 bg-[#1f2124] shadow-[0_20px_44px_rgba(0,0,0,0.32)]">
               <div className="relative h-80">
                 <Image
-                  src="/consultation/color-consultation-team.jpeg"
+                  src="/consultation/color-consultation-team.webp"
                   alt="Color consultation sample fan and clients reviewing palette options"
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"

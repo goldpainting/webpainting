@@ -7,7 +7,7 @@ import {
 import { areaPageImages, buildPageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/info-areas/VENICE.md');
-const heroImage = '/venice/exterior-painting-venice.jpeg';
+const heroImage = '/venice/exterior-painting-venice.webp';
 const heroAlt = 'Exterior house painting project in Venice';
 
 export const metadata = buildMarkdownMetadata({

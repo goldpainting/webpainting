@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     url: `${siteUrl}/contact-us`,
     images: [
       {
-        url: '/services/house-exterior-painting-manatee-county.jpg',
+        url: '/services/house-exterior-painting-manatee-county.webp',
         width: 1200,
         height: 800,
         alt: 'Gold Lion Painting Inc contact page',
@@ -77,7 +77,7 @@ export default function ContactUsPage() {
       <section className="overflow-hidden bg-[#0c0d0e] text-white sm:relative sm:min-h-[380px] sm:px-6 sm:py-20 lg:px-8">
         <div className="relative h-[250px] sm:absolute sm:inset-0 sm:h-auto">
           <Image
-            src="/services/house-exterior-painting-manatee-county.jpg"
+            src="/services/house-exterior-painting-manatee-county.webp"
             alt="Gold Lion Painting exterior painting project"
             fill
             loading="eager"

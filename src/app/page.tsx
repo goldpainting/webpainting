@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [
       {
-        url: '/home/luxury-exterior-painting-anna-maria.jpg',
+        url: '/home/luxury-exterior-painting-anna-maria.webp',
         width: 1200,
         height: 900,
         alt: 'Gold Lion Painting exterior painting project in Bradenton, Sarasota',
@@ -88,61 +88,61 @@ const areaCards: CardItem[] = [
   {
     href: '/bradenton',
     label: 'Bradenton',
-    image: '/bradenton/luxury-exterior-painting-bradenton-02.jpg.jpg',
+    image: '/bradenton/luxury-exterior-painting-bradenton-02.webp',
     alt: 'Luxury exterior painting project in Bradenton',
   },
   {
     href: '/lakewood-ranch',
     label: 'Lakewood Ranch',
-    image: '/LakewoodRanch/house-exterior-painting-lakewood-ranch.jpg',
+    image: '/LakewoodRanch/house-exterior-painting-lakewood-ranch.webp',
     alt: 'Exterior house painting in Lakewood Ranch',
   },
   {
     href: '/parrish',
     label: 'Parrish',
-    image: '/parrish/house-exterior-painting-parrish.jpg',
+    image: '/parrish/house-exterior-painting-parrish.webp',
     alt: 'Exterior painting project in Parrish',
   },
   {
     href: '/palmetto',
     label: 'Palmetto',
-    image: '/palmeto/house-exterior-painting-palmetto.jpg',
+    image: '/palmeto/house-exterior-painting-palmetto.webp',
     alt: 'Exterior house painting in Palmetto',
   },
   {
     href: '/ellenton',
     label: 'Ellenton',
-    image: '/ellenton/professional-exterior-painter-ellenton.jpg',
+    image: '/ellenton/professional-exterior-painter-ellenton.webp',
     alt: 'Professional exterior painting in Ellenton',
   },
   {
     href: '/ana-maria',
     label: 'Anna Maria Island',
-    image: '/anamaria/luxury-exterior-painting-anna-maria-02.jpg.jpg',
+    image: '/anamaria/luxury-exterior-painting-anna-maria-02.webp',
     alt: 'Luxury exterior painting in Anna Maria Island',
   },
   {
     href: '/holmes-beach',
     label: 'Holmes Beach',
-    image: '/holmesbeach/luxury-exterior-painting-holmes-beach-02.jpg',
+    image: '/holmesbeach/luxury-exterior-painting-holmes-beach-02.webp',
     alt: 'Luxury exterior painting in Holmes Beach',
   },
   {
     href: '/venice',
     label: 'Venice',
-    image: '/venice/exterior-painting-venice.jpeg',
+    image: '/venice/exterior-painting-venice.webp',
     alt: 'Exterior house painting in Venice',
   },
   {
     href: '/sarasota',
     label: 'Sarasota',
-    image: '/sarasota/house-exterior-painting-sarasota.jpeg',
+    image: '/sarasota/house-exterior-painting-sarasota.webp',
     alt: 'Exterior house painting in Sarasota',
   },
   {
     href: '/siesta-key',
     label: 'Siesta Key',
-    image: '/siesta/siesta-exterior-home.jpeg',
+    image: '/siesta/siesta-exterior-home.webp',
     alt: 'Exterior house painting in Siesta Key',
   },
 ];
@@ -151,7 +151,7 @@ const services: CardItem[] = [
   {
     title: 'Interior Painting',
     href: '/interior-painting',
-    image: '/home/interior-house-painting-anna-maria-.jpg',
+    image: '/home/interior-house-painting-anna-maria-.webp',
     alt: 'Interior painting project by Gold Lion Painting Inc',
     description:
       'Full interior repainting for walls, ceilings, trim, doors, crown molding, accent walls, and occupied homes that need cleaner finishes.',
@@ -159,7 +159,7 @@ const services: CardItem[] = [
   {
     title: 'Exterior Painting',
     href: '/exterior-painting',
-    image: '/home/luxury-exterior-painting-anna-maria.jpg',
+    image: '/home/luxury-exterior-painting-anna-maria.webp',
     alt: 'Exterior house painting project by Gold Lion Painting Inc',
     description:
       'Exterior repaint systems built for Florida sun, humidity, rain cycles, stucco movement, caulking, crack repair, and durable curb appeal.',
@@ -167,7 +167,7 @@ const services: CardItem[] = [
   {
     title: 'Cabinet Painting',
     href: '/cabinet-painting',
-    image: '/home/kitchen-cabinet-painting.jpg',
+    image: '/home/kitchen-cabinet-painting.webp',
     alt: 'Kitchen cabinet painting project by Gold Lion Painting Inc',
     description:
       'Cabinet refinishing and kitchen modernization using degreasing, sanding, bonding primers, and controlled cabinet-grade finishes.',
@@ -298,7 +298,7 @@ export default function HomePage() {
             muted
             playsInline
             preload="none"
-            poster="/bradenton/professional-exterior-painters-bradenton-03.jpg.jpg"
+            poster="/bradenton/professional-exterior-painters-bradenton-03.webp"
             className="absolute inset-0 hidden h-full w-full object-cover sm:block"
           >
             <source
@@ -488,7 +488,7 @@ export default function HomePage() {
               className="block overflow-hidden border border-[#e4ad42]/45 bg-[#1f2124] p-3 shadow-[0_18px_45px_rgba(0,0,0,0.38)] transition hover:scale-[1.02] hover:border-[#e4ad42]"
             >
               <Image
-                src="/warranty service nueva imagen.jpeg"
+                src="/warranty service nueva imagen.webp"
                 alt="Gold Lion Painting 5-year limited warranty"
                 width={1024}
                 height={683}
@@ -656,7 +656,7 @@ export default function HomePage() {
 
       <section className="relative overflow-hidden px-4 py-20 text-white sm:px-6 lg:px-8">
         <Image
-          src="/services/home-exterior-painting-manatee-county.jpg.jpg"
+          src="/services/home-exterior-painting-manatee-county.webp"
           alt="Exterior painting project in Manatee County"
           fill
           sizes="100vw"

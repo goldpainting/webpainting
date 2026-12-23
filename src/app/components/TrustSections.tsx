@@ -151,7 +151,7 @@ export function WarrantyTrustSection() {
             className="block overflow-hidden border border-[#e4ad42]/45 bg-[#1f2124] p-3 shadow-[0_18px_45px_rgba(0,0,0,0.38)] transition hover:scale-[1.02] hover:border-[#e4ad42]"
           >
             <Image
-              src="/warranty service nueva imagen.jpeg"
+              src="/warranty service nueva imagen.webp"
               alt="Gold Lion Painting 5-year limited warranty"
               width={1024}
               height={683}

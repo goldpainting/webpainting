@@ -70,22 +70,22 @@ export const areaLandingData = {
       'Professional house painters in Anna Maria Island, FL specializing in coastal exterior, interior, and cabinet painting with durable prep systems and homeowner-friendly execution.',
     highlight:
       'Homes near the water need paint systems that account for salt air, intense UV, moisture movement, and the visual expectations of high-value coastal properties.',
-    heroImage: '/anamaria/luxury-exterior-painting-anna-maria-02.jpg.jpg',
+    heroImage: '/anamaria/luxury-exterior-painting-anna-maria-02.webp',
     heroImageAlt:
       'Luxury coastal exterior painting project in Anna Maria Island',
     gallery: [
       {
-        src: '/anamaria/luxury-exterior-painting-anna-maria-02.jpg.jpg',
+        src: '/anamaria/luxury-exterior-painting-anna-maria-02.webp',
         alt: 'Luxury exterior house painting in Anna Maria Island',
         label: 'Coastal Exterior Painting',
       },
       {
-        src: '/anamaria/luxury-interior-painting-anna-maria-02.jpg.jpg',
+        src: '/anamaria/luxury-interior-painting-anna-maria-02.webp',
         alt: 'Luxury interior painting project in Anna Maria Island',
         label: 'Interior Painting',
       },
       {
-        src: '/anamaria/kitchen-cabinet-painting-anna-maria-02.jpg.jpg',
+        src: '/anamaria/kitchen-cabinet-painting-anna-maria-02.webp',
         alt: 'Kitchen cabinet painting project in Anna Maria Island',
         label: 'Cabinet Painting',
       },
@@ -174,16 +174,16 @@ export const areaLandingData = {
       'Professional house painters in Bradenton, FL specializing in residential exterior, interior, and cabinet painting with prep-focused systems built for Florida homes.',
     highlight:
       'Bradenton homes deal with humidity, UV exposure, stucco movement, and changing neighborhood conditions, so the prep strategy matters as much as the final color.',
-    heroImage: '/bradenton/luxury-exterior-painting-bradenton-02.jpg.jpg',
+    heroImage: '/bradenton/luxury-exterior-painting-bradenton-02.webp',
     heroImageAlt: 'Luxury exterior house painting project in Bradenton',
     gallery: [
       {
-        src: '/bradenton/luxury-exterior-painting-bradenton-02.jpg.jpg',
+        src: '/bradenton/luxury-exterior-painting-bradenton-02.webp',
         alt: 'Luxury exterior house painting project in Bradenton',
         label: 'Exterior Painting',
       },
       {
-        src: '/bradenton/living-room-painting-bradenton-03.jpg.jpg',
+        src: '/bradenton/living-room-painting-bradenton-03.webp',
         alt: 'Interior living room painting project in Bradenton',
         label: 'Interior Painting',
       },
@@ -281,21 +281,21 @@ export const areaLandingData = {
       'Professional house painters in Ellenton, FL specializing in residential exterior, interior, and cabinet painting with systems built for humid Florida conditions.',
     highlight:
       'Ellenton homes need paint work that accounts for heat, rain cycles, humidity, and long-term coating durability instead of just a quick visual refresh.',
-    heroImage: '/ellenton/professional-exterior-painter-ellenton.jpg',
+    heroImage: '/ellenton/professional-exterior-painter-ellenton.webp',
     heroImageAlt: 'Exterior house painting project in Ellenton',
     gallery: [
       {
-        src: '/ellenton/professional-exterior-painter-ellenton.jpg',
+        src: '/ellenton/professional-exterior-painter-ellenton.webp',
         alt: 'Exterior house painting project in Ellenton',
         label: 'Exterior Painting',
       },
       {
-        src: '/ellenton/house-interior-painting-ellenton-fl.jpg',
+        src: '/ellenton/house-interior-painting-ellenton-fl.webp',
         alt: 'Interior house painting in Ellenton',
         label: 'Interior Painting',
       },
       {
-        src: '/ellenton/ellenton-cabinet-painting.jpg',
+        src: '/ellenton/ellenton-cabinet-painting.webp',
         alt: 'Kitchen cabinet refinishing project in Ellenton',
         label: 'Cabinet Painting',
       },
@@ -387,21 +387,21 @@ export const areaLandingData = {
       'Professional house painters in Lakewood Ranch, FL specializing in residential exterior, interior, and cabinet painting with clean execution standards for high-value homes.',
     highlight:
       'Lakewood Ranch projects often need a higher finish standard, cleaner scheduling, and careful attention to HOA expectations, color consistency, and architectural detail.',
-    heroImage: '/LakewoodRanch/house-exterior-painting-lakewood-ranch.jpg',
+    heroImage: '/LakewoodRanch/house-exterior-painting-lakewood-ranch.webp',
     heroImageAlt: 'Luxury exterior house painting project in Lakewood Ranch',
     gallery: [
       {
-        src: '/LakewoodRanch/house-exterior-painting-lakewood-ranch.jpg',
+        src: '/LakewoodRanch/house-exterior-painting-lakewood-ranch.webp',
         alt: 'Luxury exterior house painting project in Lakewood Ranch',
         label: 'Exterior Painting',
       },
       {
-        src: '/LakewoodRanch/house-interior-painting-lakewood-ranch-florida.jpg',
+        src: '/LakewoodRanch/house-interior-painting-lakewood-ranch-florida.webp',
         alt: 'Interior house painting project in Lakewood Ranch',
         label: 'Interior Painting',
       },
       {
-        src: '/LakewoodRanch/kitchen-cabinet-painting-lakewood-ranch.jpg',
+        src: '/LakewoodRanch/kitchen-cabinet-painting-lakewood-ranch.webp',
         alt: 'Kitchen cabinet painting result in Lakewood Ranch',
         label: 'Cabinet Painting',
       },
@@ -493,22 +493,22 @@ export const areaLandingData = {
       'Professional house painters in Sarasota, FL specializing in exterior painting, interior painting, and cabinet refinishing with systems built for sun, humidity, salt air, and high-value homes.',
     highlight:
       'Sarasota homes need more than a cosmetic repaint. Coastal exposure, luxury neighborhoods, UV radiation, humidity, and salt air require surface preparation and coating systems that protect long-term value.',
-    heroImage: '/services/house-exterior-painting-manatee-county.jpg',
+    heroImage: '/services/house-exterior-painting-manatee-county.webp',
     heroImageAlt:
       'High-end exterior house painting project for a Sarasota home',
     gallery: [
       {
-        src: '/services/house-exterior-painting-manatee-county.jpg',
+        src: '/services/house-exterior-painting-manatee-county.webp',
         alt: 'Exterior painting system for a Sarasota Florida home',
         label: 'Exterior Painting',
       },
       {
-        src: '/services/residential-interior-painting-manatee-county.jpg',
+        src: '/services/residential-interior-painting-manatee-county.webp',
         alt: 'Interior painting with clean finish quality for Sarasota homes',
         label: 'Interior Painting',
       },
       {
-        src: '/services/professional-cabinet-painters-manatee-county.jpg',
+        src: '/services/professional-cabinet-painters-manatee-county.webp',
         alt: 'Cabinet refinishing for a Sarasota kitchen',
         label: 'Cabinet Painting',
       },
@@ -604,21 +604,21 @@ export const areaLandingData = {
       'Professional painting for Siesta Key homes with clean, high-end finishes designed for extreme light, coastal exposure, humidity, and daily wear.',
     highlight:
       'Siesta Key is a bright coastal environment where white sand reflection makes color consistency, cut lines, sheen, and surface quality more visible than in typical inland homes.',
-    heroImage: '/home/luxury-exterior-painting-anna-maria.jpg',
+    heroImage: '/home/luxury-exterior-painting-anna-maria.webp',
     heroImageAlt: 'Luxury coastal exterior painting project near Siesta Key',
     gallery: [
       {
-        src: '/home/luxury-exterior-painting-anna-maria.jpg',
+        src: '/home/luxury-exterior-painting-anna-maria.webp',
         alt: 'Luxury coastal exterior painting for Siesta Key style homes',
         label: 'Exterior Painting',
       },
       {
-        src: '/home/interior-house-painting-anna-maria-.jpg',
+        src: '/home/interior-house-painting-anna-maria-.webp',
         alt: 'Bright coastal interior painting finish',
         label: 'Interior Painting',
       },
       {
-        src: '/home/kitchen-cabinet-painting.jpg',
+        src: '/home/kitchen-cabinet-painting.webp',
         alt: 'Cabinet painting for a coastal kitchen',
         label: 'Cabinet Painting',
       },
@@ -713,21 +713,21 @@ export const areaLandingData = {
       'Professional painting services in Venice, FL for exterior painting, interior painting, and cabinet refinishing with prep-first systems for sun, humidity, and salt air.',
     highlight:
       'Venice homes face sun, humidity, rain cycles, salt air, and a mix of newer and older surfaces. Paint should be treated as long-term protection, not a quick cosmetic layer.',
-    heroImage: '/services/exterior-painting-manatee-county.jpg',
+    heroImage: '/services/exterior-painting-manatee-county.webp',
     heroImageAlt: 'Exterior painting project for a Venice Florida home',
     gallery: [
       {
-        src: '/services/exterior-painting-manatee-county.jpg',
+        src: '/services/exterior-painting-manatee-county.webp',
         alt: 'Exterior repainting for Venice coastal conditions',
         label: 'Exterior Painting',
       },
       {
-        src: '/services/house-interior-painting-manatee-county.jpg',
+        src: '/services/house-interior-painting-manatee-county.webp',
         alt: 'Interior painting for a Venice Florida home',
         label: 'Interior Painting',
       },
       {
-        src: '/services/kitchen-cabinet-painting-manatee-county-fl.jpg',
+        src: '/services/kitchen-cabinet-painting-manatee-county-fl.webp',
         alt: 'Kitchen cabinet painting and refinishing in Venice',
         label: 'Cabinet Painting',
       },
@@ -822,21 +822,21 @@ export const areaLandingData = {
       'Professional painting in Holmes Beach for coastal homes, rental properties, exterior painting, interior painting, and cabinet refinishing built for salt air, humidity, and daily use.',
     highlight:
       'Holmes Beach properties often combine coastal exposure with high daily use from full-time living or vacation rental turnover, so durability and clean execution both matter.',
-    heroImage: '/holmesbeach/exterior-house-painting-holmes-beach-01.jpg',
+    heroImage: '/holmesbeach/exterior-house-painting-holmes-beach-01.webp',
     heroImageAlt: 'Exterior house painting project in Holmes Beach',
     gallery: [
       {
-        src: '/holmesbeach/exterior-house-painting-holmes-beach-01.jpg',
+        src: '/holmesbeach/exterior-house-painting-holmes-beach-01.webp',
         alt: 'Exterior painting for a Holmes Beach coastal home',
         label: 'Exterior Painting',
       },
       {
-        src: '/holmesbeach/interior-house-painting-holmes-beach-.jpg',
+        src: '/holmesbeach/interior-house-painting-holmes-beach-.webp',
         alt: 'Interior house painting in Holmes Beach',
         label: 'Interior Painting',
       },
       {
-        src: '/holmesbeach/kitchen-cabinet-painting-holmes-beach-02.jpg.jpg',
+        src: '/holmesbeach/kitchen-cabinet-painting-holmes-beach-02.webp',
         alt: 'Kitchen cabinet refinishing project in Holmes Beach',
         label: 'Cabinet Painting',
       },
@@ -930,21 +930,21 @@ export const areaLandingData = {
       'Professional house painters in Palmetto, FL specializing in residential exterior, interior, and cabinet painting with systems built for Florida humidity and coastal influence.',
     highlight:
       'Palmetto homes need paint work that handles humidity, UV exposure, and coastal air while still keeping the project clean and homeowner-friendly.',
-    heroImage: '/palmeto/house-exterior-painting-palmetto.jpg',
+    heroImage: '/palmeto/house-exterior-painting-palmetto.webp',
     heroImageAlt: 'Exterior house painting project in Palmetto',
     gallery: [
       {
-        src: '/palmeto/house-exterior-painting-palmetto.jpg',
+        src: '/palmeto/house-exterior-painting-palmetto.webp',
         alt: 'Exterior house painting project in Palmetto',
         label: 'Exterior Painting',
       },
       {
-        src: '/palmeto/Palmetto-interior-painting-contractor.jpg',
+        src: '/palmeto/Palmetto-interior-painting-contractor.webp',
         alt: 'Interior painting contractor work in Palmetto home',
         label: 'Interior Painting',
       },
       {
-        src: '/palmeto/cabinet-refinishing-palmetto.jpg',
+        src: '/palmeto/cabinet-refinishing-palmetto.webp',
         alt: 'Cabinet refinishing result in Palmetto kitchen',
         label: 'Cabinet Refinishing',
       },
@@ -1033,21 +1033,21 @@ export const areaLandingData = {
       'Professional house painters in Parrish, FL specializing in residential exterior, interior, and cabinet painting with prep-driven systems for Florida homes.',
     highlight:
       'Parrish homes need a painting company that understands heat, humidity cycles, stucco surfaces, and the need for cleaner, more organized residential execution.',
-    heroImage: '/parrish/house-exterior-painting-parrish.jpg',
+    heroImage: '/parrish/house-exterior-painting-parrish.webp',
     heroImageAlt: 'Exterior house painting project in Parrish',
     gallery: [
       {
-        src: '/parrish/house-exterior-painting-parrish.jpg',
+        src: '/parrish/house-exterior-painting-parrish.webp',
         alt: 'Exterior house painting project in Parrish',
         label: 'Exterior Painting',
       },
       {
-        src: '/parrish/Painters-contractor-interior-painting.jpg',
+        src: '/parrish/Painters-contractor-interior-painting.webp',
         alt: 'Interior painting contractor work in Parrish home',
         label: 'Interior Painting',
       },
       {
-        src: '/parrish/cabinet-painting-parrish.jpg',
+        src: '/parrish/cabinet-painting-parrish.webp',
         alt: 'Kitchen cabinet painting result in Parrish',
         label: 'Cabinet Painting',
       },

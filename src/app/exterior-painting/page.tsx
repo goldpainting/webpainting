@@ -7,7 +7,7 @@ import {
 import { buildPageImages, servicePageImages } from '../content/pageImages';
 
 const raw = readMarkdownContent('doc/infor_services/exterior.md');
-const heroImage = '/exterior/home-extrior-lading8.png';
+const heroImage = '/exterior/home-extrior-lading8.webp';
 const heroAlt = 'Exterior painting project by Gold Lion Painting Inc';
 
 export const metadata = buildMarkdownMetadata({
