@@ -53,10 +53,16 @@ const config: NextConfig = {
     ];
   },
   images: {
-    // Every photo in public/ is already a resized WebP (1600px wide at most),
-    // so serve the files as static assets and spend none of the Vercel Hobby
-    // Image Optimization quota (transformations, cache reads and writes).
-    unoptimized: true,
+    // Keep the Vercel Hobby Image Optimization quota in check. Cache reads are
+    // billed per 8 KB served, so every source photo in public/ is already a
+    // WebP no wider than 1600px, and only a few small WebP variants are made:
+    // four widths for photos (no 1920+ variants), three for logos and icons,
+    // one quality level, and a 31-day cache instead of 4 hours.
+    deviceSizes: [640, 828, 1200, 1600],
+    imageSizes: [128, 256, 384],
+    qualities: [70],
+    formats: ['image/webp'],
+    minimumCacheTTL: 2_678_400,
     remotePatterns: [
       {
         protocol: 'https',
