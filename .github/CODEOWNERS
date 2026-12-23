@@ -1,0 +1,32 @@
+# Changes to these files need a review from the owner once the rules on `main`
+# require code owner review. Keep this list to what decides whether a change
+# passes, and to the paths where a mistake loses customers or exposes their data.
+
+# What decides if a pull request passes
+/.github/                @goldpainting
+/.claude/                @goldpainting
+/CLAUDE.md               @goldpainting
+/REVIEW.md               @goldpainting
+/scripts/                @goldpainting
+/tests/acceptance/       @goldpainting
+/package.json            @goldpainting
+/package-lock.json       @goldpainting
+/tsconfig.json           @goldpainting
+/oxlint.config.ts        @goldpainting
+/oxfmt.config.ts         @goldpainting
+/.husky/                 @goldpainting
+/lint-staged.config.mjs  @goldpainting
+
+# Production configuration and redirects
+/next.config.ts          @goldpainting
+/src/env.ts              @goldpainting
+
+# Customer data: forms, chatbot and the emails they send
+/src/app/api/            @goldpainting
+/src/server/             @goldpainting
+
+# Phone, email, sitemap and structured data
+/src/app/siteConfig.ts   @goldpainting
+/src/app/schema.ts       @goldpainting
+/src/app/sitemap.ts      @goldpainting
+/src/app/robots.ts       @goldpainting
