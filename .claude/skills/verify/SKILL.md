@@ -51,6 +51,14 @@ curl -s -X POST -H 'content-type: application/json' http://localhost:3000/api/ch
 
 Each email shows up in `/tmp/verify.log` as `EMAIL To: ...` followed by its text. The fake Gemini books a visit when the message contains "book", and answers a fixed sentence otherwise.
 
+An image, or anything in `next.config.ts`, `src/lib/image-*` or `public/`: build and serve the site (`bash scripts/verify/start.sh build`, then `start` instead of the dev server) and ask for every image of every page:
+
+```bash
+node scripts/verify/images.ts
+```
+
+It must end with `0 problems`. The build writes missing variants to `public/_img`; commit them with the original.
+
 ## 4. Try something that should fail
 
 | What | Expected |
@@ -59,6 +67,7 @@ Each email shows up in `/tmp/verify.log` as `EMAIL To: ...` followed by its text
 | `/roof-painting` | 410 with `x-robots-tag: noindex` |
 | `/residential-painting` | 308 to `/` |
 | `/no-such-page` | 404 |
+| `/_img/nope.jpg-640.webp` | 404 |
 
 If the change touches a form, also check what the customer sees when the email fails: restart with `VERIFY_SMTP_DOWN=1` before the command. The estimate call answers 500, and the form asks the customer to call.
 
