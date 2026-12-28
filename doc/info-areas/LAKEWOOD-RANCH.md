@@ -45,7 +45,7 @@ We don’t skip steps. Proper preparation is what determines how long your paint
 H3: HOA Compliance & Finish Standards
 Many communities in Lakewood Ranch require strict compliance with HOA guidelines. This includes approved color palettes, uniform finishes, and a consistent appearance across properties.
 We help ensure your project meets these standards while still delivering a clean, high-end result that enhances your home’s value and curb appeal.
-👉 Learn More about [exterior painting](/exterior-painting)
+👉 Learn More about [exterior painting](/exterior-painting) or read our guide to [exterior painting costs in Lakewood Ranch](/blog/exterior-painting-cost-lakewood-ranch-fl)
 H2: Interior Painting in Lakewood Ranch, FL
 Interior painting in Lakewood Ranch requires precision. With open floor plans, large windows, and natural lighting, even small imperfections become visible immediately.
 Poor workmanship often leads to:

@@ -31,7 +31,7 @@ A professional interior paint job requires more than just applying color. It req
 At Gold Lion Painting, we are not a production painting company.
 We focus on delivering interiors that look smooth, sharp, and professionally finished — never rushed or uneven.
 
-Homeowners planning a full repaint often pair this work with [exterior painting](/exterior-painting) when they want the entire property to feel updated and consistent.
+Homeowners planning a full repaint often pair this work with [exterior painting](/exterior-painting) when they want the entire property to feel updated and consistent. If a past leak left marks overhead, read our guide on [how to remove ceiling water stains](/blog/remove-ceiling-water-stains).
 
 We provide:
 • Full interior repainting

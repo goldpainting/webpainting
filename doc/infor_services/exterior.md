@@ -63,7 +63,7 @@ Each area has different exposure levels.
 
 👉 We adjust our system based on location, material, and condition — never a one-size-fits-all approach.
 
-For local examples, review our painting pages for [Bradenton](/bradenton), [Lakewood Ranch](/lakewood-ranch), and [Venice](/venice).
+For local examples, review our painting pages for [Bradenton](/bradenton), [Lakewood Ranch](/lakewood-ranch), and [Venice](/venice). For budgeting, see our guide to [exterior painting costs in Lakewood Ranch](/blog/exterior-painting-cost-lakewood-ranch-fl).
 
 ---
 

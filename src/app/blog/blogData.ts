@@ -1,6 +1,8 @@
 export type BlogPost = {
   slug: string;
   title: string;
+  /** Browser and search title, when it differs from the visible heading. */
+  seoTitle?: string;
   excerpt: string;
   date: string;
   dateTime: string;
@@ -8,6 +10,7 @@ export type BlogPost = {
   category: string;
   image: string;
   imageAlt: string;
+  author?: { name: string; jobTitle: string };
   article?: BlogArticleContent;
 };
 
@@ -48,7 +51,44 @@ export const blogCategories = [
   slug: getCategorySlug(label),
 }));
 
+const ownerAuthor = {
+  name: 'Arley Soto',
+  jobTitle: 'Owner of Gold Lion Painting',
+};
+
 export const blogPosts = [
+  {
+    slug: 'exterior-painting-cost-lakewood-ranch-fl',
+    title:
+      'How Much Does Exterior House Painting Cost in Lakewood Ranch, FL? (2027 Guide)',
+    seoTitle: 'Exterior Painting Cost in Lakewood Ranch, FL (2027)',
+    excerpt:
+      'Exterior painting in Lakewood Ranch: budget $2-$3.50 per sq. ft. Discover pricing, preparation, Sherwin-Williams paints and our 5-year workmanship warranty.',
+    date: 'December 28, 2026',
+    dateTime: '2026-12-28',
+    readTime: '8 min read',
+    category: 'Exterior Painting Florida Homes',
+    image: '/LakewoodRanch/stucco-painting-lakewood-ranch.jpg',
+    imageAlt:
+      'Modern Lakewood Ranch Florida home with freshly painted stucco walls and garage doors',
+    author: ownerAuthor,
+  },
+  {
+    slug: 'remove-ceiling-water-stains',
+    title:
+      'How to Fix Water Stains on Your Ceiling: A Professional Restoration Guide',
+    seoTitle: 'How to Remove Ceiling Water Stains in Sarasota, FL',
+    excerpt:
+      'Learn how to remove ceiling water stains, repair damaged drywall and restore your ceiling with professional painters in Sarasota and Lakewood Ranch, FL.',
+    date: 'December 28, 2026',
+    dateTime: '2026-12-28',
+    readTime: '7 min read',
+    category: 'Interior Painting & Finishes',
+    image: '/parrish/Interior-painting-ceiling-painters.jpg',
+    imageAlt:
+      'Freshly painted tray ceiling with a ceiling fan in a Parrish Florida bedroom',
+    author: ownerAuthor,
+  },
   {
     slug: 'best-time-to-paint-house-exterior-florida',
     title: 'Best Time of Year to Paint a House Exterior in Florida',
@@ -726,6 +766,58 @@ export const blogPosts = [
 ] satisfies BlogPost[];
 
 const blogFaqsBySlug: Record<string, BlogFaq[]> = {
+  'exterior-painting-cost-lakewood-ranch-fl': [
+    {
+      q: 'How much does exterior painting cost per square foot in Lakewood Ranch?',
+      a: "Gold Lion Painting's preliminary pricing ranges from $2.00 to $3.50 per square foot of home living area. Final pricing depends on the property's exterior condition, preparation requirements, accessibility, and selected paint products.",
+    },
+    {
+      q: 'How much does it cost to paint a 2,500-square-foot house exterior?',
+      a: 'Using our preliminary pricing model, a 2,500-square-foot home may have an estimated exterior painting budget between $5,000 and $8,750.',
+    },
+    {
+      q: 'How often should a Florida home be painted?',
+      a: 'Repainting frequency depends on the existing paint system, preparation quality, sunlight exposure, moisture, and maintenance. Visible fading, chalking, peeling, or deteriorated caulking may indicate that an exterior evaluation is needed.',
+    },
+    {
+      q: 'Is pressure washing included in exterior painting?',
+      a: 'Pressure washing is generally included in our complete exterior painting preparation process. Specific cleaning procedures and repairs are identified in the written estimate.',
+    },
+    {
+      q: 'How long does exterior house painting take?',
+      a: 'Many residential exterior painting projects can be completed within several working days. Larger properties, extensive preparation, architectural complexity, and weather conditions may extend the project schedule.',
+    },
+    {
+      q: 'Does Gold Lion Painting offer a warranty?',
+      a: 'Yes. Gold Lion Painting provides a five-year workmanship warranty on qualifying exterior painting projects, subject to written warranty terms and exclusions.',
+    },
+  ],
+  'remove-ceiling-water-stains': [
+    {
+      q: 'Can I paint directly over a ceiling water stain?',
+      a: 'Regular paint alone may not prevent discoloration from returning. Once the leak has been corrected and the ceiling is dry, a compatible stain-blocking primer should be applied before finish painting.',
+    },
+    {
+      q: 'What is the best primer for ceiling water stains?',
+      a: 'Oil-based and shellac-based stain-blocking primers are commonly used for persistent water stains. The appropriate product depends on surface conditions and manufacturer recommendations.',
+    },
+    {
+      q: 'Does a water-stained ceiling always need drywall replacement?',
+      a: 'No. Drywall that remains dry, firm, and undamaged may only require preparation, stain-blocking primer, and repainting.',
+    },
+    {
+      q: 'Should I repaint the entire ceiling?',
+      a: 'Repainting the entire ceiling generally provides a more uniform appearance, especially when existing paint has aged or isolated touch-ups would remain visible.',
+    },
+    {
+      q: 'Does a ceiling water stain mean there is mold?',
+      a: 'Not necessarily. Water stains indicate moisture exposure but do not automatically confirm mold growth. Persistent moisture, unusual odors, or suspected mold should be professionally evaluated.',
+    },
+    {
+      q: 'Why do water stains return after painting?',
+      a: 'Recurring stains may result from an unresolved leak, insufficient drying, or an unsuitable primer. Identifying the cause is essential before additional restoration work begins.',
+    },
+  ],
   'best-time-to-paint-house-exterior-florida': [
     {
       q: 'What is the best time of year to paint a house exterior in Florida?',

@@ -2,7 +2,6 @@ import type { Metadata, Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { type ReactNode } from 'react';
 import {
   FaArrowLeft,
   FaArrowRight,
@@ -12,6 +11,7 @@ import {
   FaHome,
   FaPaintRoller,
   FaPhone,
+  FaUser,
 } from 'react-icons/fa';
 import FaqSchema from '../../components/FaqSchema';
 import { siteUrl } from '../../siteConfig';
@@ -21,7 +21,11 @@ import {
   blogPosts,
   getBlogFaqs,
   getBlogPost,
+  getCategorySlug,
 } from '../blogData';
+import { ExternalBlogLink, InlineBlogLink } from './articleParts';
+import { ExteriorPaintingCostLakewoodRanchArticle } from './ExteriorPaintingCostLakewoodRanchArticle';
+import { RemoveCeilingWaterStainsArticle } from './RemoveCeilingWaterStainsArticle';
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -45,13 +49,13 @@ export async function generateMetadata({
 
   return {
     // The root layout title template already appends "| Gold Lion Painting Inc".
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
     openGraph: {
-      title: `${post.title} | Gold Lion Painting Inc`,
+      title: `${post.seoTitle ?? post.title} | Gold Lion Painting Inc`,
       description: post.excerpt,
       url: `${siteUrl}/blog/${post.slug}`,
       images: [
@@ -101,11 +105,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     image: `${siteUrl}${post.image}`,
     datePublished: post.dateTime,
     dateModified: post.dateTime,
-    author: {
-      '@type': 'Organization',
-      name: 'Gold Lion Painting Inc',
-      url: siteUrl,
-    },
+    author: post.author
+      ? {
+          '@type': 'Person',
+          name: post.author.name,
+          jobTitle: post.author.jobTitle,
+          url: `${siteUrl}/about-us`,
+        }
+      : {
+          '@type': 'Organization',
+          name: 'Gold Lion Painting Inc',
+          url: siteUrl,
+        },
     publisher: {
       '@type': 'Organization',
       name: 'Gold Lion Painting Inc',
@@ -119,6 +130,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       '@id': `${siteUrl}/blog/${post.slug}`,
     },
   };
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: 'Home', path: '' },
+      { name: 'Blog', path: '/blog' },
+      {
+        name: post.category,
+        path: `/blog/category/${getCategorySlug(post.category)}`,
+      },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ].map(({ name, path }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+      item: `${siteUrl}${path}`,
+    })),
+  };
 
   return (
     <main className="bg-white text-[#0c0d0e]">
@@ -127,6 +156,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c'),
+        }}
+      />
+      <script
+        id={`${post.slug}-breadcrumb-schema`}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c'),
         }}
       />
       <FaqSchema faqs={faqs} id={`${post.slug}-faq-schema`} />
@@ -162,14 +198,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <FaClock aria-hidden="true" />
                 {post.readTime}
               </span>
+              {post.author ? (
+                <span className="inline-flex items-center gap-2">
+                  <FaUser aria-hidden="true" />
+                  By {post.author.name}, {post.author.jobTitle}
+                </span>
+              ) : null}
             </div>
           </div>
         </section>
 
         <section className="px-4 py-16 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,0.68fr)_0.32fr]">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.68fr)_0.32fr]">
             <div>
-              {post.slug === 'best-time-to-paint-house-exterior-florida' ? (
+              {post.slug === 'exterior-painting-cost-lakewood-ranch-fl' ? (
+                <ExteriorPaintingCostLakewoodRanchArticle />
+              ) : post.slug === 'remove-ceiling-water-stains' ? (
+                <RemoveCeilingWaterStainsArticle />
+              ) : post.slug === 'best-time-to-paint-house-exterior-florida' ? (
                 <BestTimeToPaintExteriorFloridaArticle />
               ) : post.slug === 'elastomeric-paint-stucco-florida' ? (
                 <ElastomericPaintStuccoFloridaArticle />
@@ -278,7 +324,10 @@ function BlogPostFaqs({ faqs }: { faqs: BlogFaq[] }) {
   if (faqs.length === 0) return null;
 
   return (
-    <section className="mt-12 bg-white p-5 shadow-[1px_1px_10px_rgba(0,0,0,0.18)] sm:p-6">
+    <section
+      id="faq"
+      className="mt-12 scroll-mt-32 bg-white p-5 shadow-[1px_1px_10px_rgba(0,0,0,0.18)] sm:p-6"
+    >
       <h2 className="font-heading text-4xl font-black text-[#0c0d0e]">
         Frequently Asked Questions
       </h2>
@@ -350,42 +399,6 @@ function BlogPostPagination({
         </Link>
       ) : null}
     </nav>
-  );
-}
-
-function InlineBlogLink<T extends string>({
-  href,
-  children,
-}: {
-  href: Route<T>;
-  children: ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      className="font-black text-[#a97a36] underline decoration-[#e4ad42] decoration-2 underline-offset-4 transition hover:text-[#d90000]"
-    >
-      {children}
-    </Link>
-  );
-}
-
-function ExternalBlogLink({
-  href,
-  children,
-}: {
-  href: string;
-  children: ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="font-black text-[#a97a36] underline decoration-[#e4ad42] decoration-2 underline-offset-4 transition hover:text-[#d90000]"
-    >
-      {children}
-    </a>
   );
 }
 
