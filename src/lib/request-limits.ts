@@ -20,4 +20,6 @@ export const requestLimits = {
 export const visitorLimits = {
   estimate: { max: 5, windowSeconds: 600 },
   chat: { max: 30, windowSeconds: 600 },
+  // Appointments the chatbot emails, on top of the limit on messages.
+  appointment: { max: 5, windowSeconds: 600 },
 } as const;

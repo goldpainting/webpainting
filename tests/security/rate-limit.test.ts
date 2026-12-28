@@ -111,4 +111,35 @@ describe('chatbot limit', () => {
     assert.deepEqual(await refused.json(), { error: 'TOO_MANY_REQUESTS' });
     assert.equal(asked, 30);
   });
+
+  it('emails five appointments from one visitor and tells Gemini the sixth failed', async () => {
+    const args = {
+      fullName: 'Ana Test',
+      phone: '941-555-0100',
+      serviceAddress: '100 Example St, Sarasota',
+      serviceNeeded: 'Interior painting',
+      requestedDate: 'Monday, January 4',
+      preferredTimeWindow: '8:00 AM - 10:00 AM',
+    };
+    const booking = {
+      functionCall: { name: 'createServiceAppointment', args },
+    };
+    const asked: string[] = [];
+    globalThis.fetch = async (input, init) => {
+      const body = await new Request(input, init).text();
+      asked.push(body);
+      const part = body.includes('functionResponse') ? { text: 'Ok' } : booking;
+      return Response.json({
+        candidates: [{ content: { role: 'model', parts: [part] } }],
+      });
+    };
+    await statuses(5, visitor(chat, question, '203.0.113.7'));
+    assert.equal(mailbox.sent.length, 5);
+    assert.doesNotMatch(asked.at(-1) ?? '', /TOO_MANY_REQUESTS/);
+
+    const sixth = await post(chat, question, '203.0.113.7');
+    assert.equal(sixth.status, 200);
+    assert.equal(mailbox.sent.length, 5);
+    assert.match(asked.at(-1) ?? '', /TOO_MANY_REQUESTS/);
+  });
 });

@@ -11,7 +11,8 @@ import { requestLimits, visitorLimits } from '~/lib/request-limits';
 import { sendServiceAppointmentEmail } from '~/server/email';
 import { createRateLimit } from '~/server/rate-limit';
 
-const allows = createRateLimit(visitorLimits.chat);
+const allowsMessage = createRateLimit(visitorLimits.chat);
+const allowsAppointment = createRateLimit(visitorLimits.appointment);
 
 // @google/genai 3.x defaults to the v1 API, which rejects function calling;
 // the appointment tool needs v1beta.
@@ -206,7 +207,10 @@ function toGenAIHistory(messages: ChatMessage[]): Content[] {
   }));
 }
 
-async function executeServiceAppointment(functionCall: FunctionCall) {
+async function executeServiceAppointment(
+  request: Request,
+  functionCall: FunctionCall
+) {
   if (functionCall.name !== serviceAppointmentToolName) {
     return {
       ok: false,
@@ -217,6 +221,13 @@ async function executeServiceAppointment(functionCall: FunctionCall) {
   const appointment = serviceAppointmentToolSchema.parse(
     functionCall.args ?? {}
   );
+  if (!allowsAppointment(request)) {
+    return {
+      ok: false,
+      error: 'TOO_MANY_REQUESTS',
+    };
+  }
+
   const result = await sendServiceAppointmentEmail({
     ...appointment,
     email: appointment.email || undefined,
@@ -245,7 +256,7 @@ export async function POST(req: Request) {
       return Response.json({ error: 'VALIDATION_ERROR' }, { status: 400 });
     }
 
-    if (!allows(req)) {
+    if (!allowsMessage(req)) {
       return Response.json(
         { error: 'TOO_MANY_REQUESTS' },
         {
@@ -284,7 +295,7 @@ export async function POST(req: Request) {
     const functionCall = firstResponse.functionCalls?.[0];
 
     if (functionCall) {
-      const toolResult = await executeServiceAppointment(functionCall);
+      const toolResult = await executeServiceAppointment(req, functionCall);
       const finalResponse = await chat.sendMessage({
         message: [
           {
