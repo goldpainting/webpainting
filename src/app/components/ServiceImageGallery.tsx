@@ -44,7 +44,7 @@ export default function ServiceImageGallery({
                 sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
                 className="object-cover transition duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d0e]/78 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-[#0c0d0e]/78 via-transparent to-transparent" />
               <span className="absolute top-4 right-4 inline-flex items-center gap-2 rounded-full bg-[#0c0d0e]/85 px-3 py-2 text-xs font-black text-[#e4ad42] shadow-[0_10px_28px_rgba(0,0,0,0.42)] backdrop-blur-sm">
                 <FaExpandAlt aria-hidden="true" />
                 Expand

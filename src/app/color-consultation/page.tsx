@@ -155,7 +155,7 @@ export default function ColorConsultationPage() {
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#241c14]/60 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#241c14]/60 via-transparent to-transparent" />
                 <div className="absolute right-0 bottom-0 left-0 p-6 text-white">
                   <p className="text-sm font-semibold tracking-[0.18em] text-[#f5e4b0] uppercase">
                     Consultation In Action
@@ -248,7 +248,7 @@ export default function ColorConsultationPage() {
                     sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#241c14]/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-[#241c14]/70 via-transparent to-transparent" />
                   <div className="absolute right-0 bottom-0 left-0 p-5">
                     <p className="text-sm font-semibold tracking-[0.18em] text-[#f5e4b0] uppercase">
                       {style.palette}
