@@ -1,7 +1,10 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { requestLimits } from '~/lib/request-limits';
+import { requestLimits, visitorLimits } from '~/lib/request-limits';
 import { sendEstimateEmail } from '~/server/email';
+import { createRateLimit } from '~/server/rate-limit';
+
+const allows = createRateLimit(visitorLimits.estimate);
 
 const estimateRequestSchema = z.object({
   name: z.string().trim().min(2).max(requestLimits.name),
@@ -21,6 +24,16 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { ok: false, error: 'VALIDATION_ERROR' },
         { status: 400 }
+      );
+    }
+
+    if (!allows(request)) {
+      return NextResponse.json(
+        { ok: false, error: 'TOO_MANY_REQUESTS' },
+        {
+          status: 429,
+          headers: { 'Retry-After': `${visitorLimits.estimate.windowSeconds}` },
+        }
       );
     }
 

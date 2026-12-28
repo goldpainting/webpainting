@@ -7,8 +7,11 @@ import {
 } from '@google/genai';
 import { z } from 'zod';
 import { env } from '~/env';
-import { requestLimits } from '~/lib/request-limits';
+import { requestLimits, visitorLimits } from '~/lib/request-limits';
 import { sendServiceAppointmentEmail } from '~/server/email';
+import { createRateLimit } from '~/server/rate-limit';
+
+const allows = createRateLimit(visitorLimits.chat);
 
 // @google/genai 3.x defaults to the v1 API, which rejects function calling;
 // the appointment tool needs v1beta.
@@ -240,6 +243,16 @@ export async function POST(req: Request) {
 
     if (!parsed.success) {
       return Response.json({ error: 'VALIDATION_ERROR' }, { status: 400 });
+    }
+
+    if (!allows(req)) {
+      return Response.json(
+        { error: 'TOO_MANY_REQUESTS' },
+        {
+          status: 429,
+          headers: { 'Retry-After': `${visitorLimits.chat.windowSeconds}` },
+        }
+      );
     }
 
     const payload = parsed.data;

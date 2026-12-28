@@ -45,7 +45,7 @@ Marketing and lead-capture site for Gold Lion Painting Inc, house painters in Ma
 - `/api/estimate` and the chatbot's `createServiceAppointment` tool email the customer's name, phone and address to the company, and nothing else stores them: if the email fails, the lead is lost. Keep answering an error in that case, so the form tells the customer to call.
 - Everything a customer types is escaped before it goes into an email (`escapeHtml` in `src/server/email.ts`). A new field needs the same.
 - The chatbot offers two fixed windows (8-10 AM and 4-6 PM, New York time) and must never give a price. Those are business decisions, not defaults to improve.
-- The public API routes cap every text field with `src/lib/request-limits.ts`, and the forms use the same numbers. A new field needs both. Errors go to the server log; the visitor only gets a fixed code.
+- The public API routes cap every text field with `src/lib/request-limits.ts`, and the forms use the same numbers. A new field needs both. The same file sets how many requests one visitor can send (`src/server/rate-limit.ts`, counted in memory per server instance). Errors go to the server log; the visitor only gets a fixed code.
 
 ## Code
 

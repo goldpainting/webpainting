@@ -12,3 +12,12 @@ export const requestLimits = {
   // Also has to fit the assistant's own replies, which come back as history.
   chatMessage: 4000,
 } as const;
+
+/**
+ * How many requests one visitor can send. Far above what a customer needs, even
+ * for several people behind the same address.
+ */
+export const visitorLimits = {
+  estimate: { max: 5, windowSeconds: 600 },
+  chat: { max: 30, windowSeconds: 600 },
+} as const;
