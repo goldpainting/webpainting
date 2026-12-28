@@ -7,7 +7,7 @@
 const ignoredPath = /[\\/](\.agents|\.claude|\.continue|\.atl|doc|public)[\\/]/;
 const ignoredFile = /\.md$/;
 
-/** @param {string[]} files Absolute paths of the staged files. */
+/** @param {string[]} files - Absolute paths of the staged files. */
 const ultraciteFix = (files) => {
   const targets = files.filter(
     (file) => !ignoredPath.test(file) && !ignoredFile.test(file)
