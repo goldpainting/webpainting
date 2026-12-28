@@ -1,4 +1,5 @@
 import {
+  ApiError,
   FunctionCallingConfigMode,
   GoogleGenAI,
   type Content,
@@ -19,6 +20,8 @@ const allowsAppointment = createRateLimit(visitorLimits.appointment);
 const genAI = new GoogleGenAI({
   apiKey: env.GEMINI_API_KEY,
   apiVersion: 'v1beta',
+  // Gemini often fails for a moment, and the SDK does not retry by itself.
+  httpOptions: { retryOptions: { attempts: 3, initialDelay: 0.5 } },
 });
 const model = 'gemini-2.5-flash-lite';
 const maxHistoryMessages = 12;
@@ -314,6 +317,9 @@ export async function POST(req: Request) {
     return Response.json({ message: firstResponse.text ?? '' });
   } catch (error) {
     console.error('Chat API error:', error);
+    if (error instanceof ApiError && error.status === 429) {
+      return Response.json({ error: 'CHAT_QUOTA' }, { status: 503 });
+    }
     return Response.json({ error: 'CHAT_ERROR' }, { status: 500 });
   }
 }
