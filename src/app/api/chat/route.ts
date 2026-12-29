@@ -2,6 +2,7 @@ import {
   ApiError,
   FunctionCallingConfigMode,
   GoogleGenAI,
+  type Chat,
   type Content,
   type FunctionCall,
   type FunctionDeclaration,
@@ -21,9 +22,21 @@ const genAI = new GoogleGenAI({
   apiKey: env.GEMINI_API_KEY,
   apiVersion: 'v1beta',
   // Gemini often fails for a moment, and the SDK does not retry by itself.
-  httpOptions: { retryOptions: { attempts: 3, initialDelay: 0.5 } },
+  // A 429 is left out: waiting does not help, so another model is asked.
+  httpOptions: {
+    retryOptions: {
+      attempts: 3,
+      initialDelay: 0.5,
+      httpStatusCodes: [408, 500, 502, 503, 504, 529],
+    },
+  },
 });
-const model = 'gemini-2.5-flash-lite';
+// Each model has its own quota. The next one is asked when one runs out.
+const models = [
+  'gemini-2.5-flash-lite',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+];
 const maxHistoryMessages = 12;
 const serviceTimeWindows = ['8:00 AM - 10:00 AM', '4:00 PM - 6:00 PM'] as const;
 const serviceAppointmentToolName = 'createServiceAppointment';
@@ -251,6 +264,77 @@ async function executeServiceAppointment(
   };
 }
 
+function isQuotaError(error: unknown) {
+  return error instanceof ApiError && error.status === 429;
+}
+
+async function askFirstAvailableModel(
+  history: Content[],
+  message: string,
+  [model = '', ...otherModels] = models
+) {
+  const chat = genAI.chats.create({
+    model,
+    history,
+    config: {
+      systemInstruction: getSystemInstruction(),
+      temperature: 0.4,
+      maxOutputTokens: 350,
+      tools: [
+        {
+          functionDeclarations: [createServiceAppointmentDeclaration],
+        },
+      ],
+      toolConfig: {
+        functionCallingConfig: {
+          mode: FunctionCallingConfigMode.AUTO,
+        },
+      },
+    },
+  });
+
+  try {
+    return { chat, response: await chat.sendMessage({ message }) };
+  } catch (error) {
+    if (!isQuotaError(error) || otherModels.length === 0) {
+      throw error;
+    }
+    console.warn(`Chat API: ${model} reached its quota`);
+    return await askFirstAvailableModel(history, message, otherModels);
+  }
+}
+
+/**
+ * Tells the customer how the appointment went. The email is already sent or
+ * failed by now, so an error here would make them book the same visit twice.
+ */
+async function describeAppointment(
+  chat: Chat,
+  functionCall: FunctionCall,
+  toolResult: Awaited<ReturnType<typeof executeServiceAppointment>>
+) {
+  try {
+    const { text } = await chat.sendMessage({
+      message: [
+        {
+          functionResponse: {
+            id: functionCall.id,
+            name: functionCall.name,
+            response: toolResult,
+          },
+        },
+      ],
+    });
+    if (text) return text;
+  } catch (error) {
+    console.error('Chat API error after the appointment:', error);
+  }
+
+  return toolResult.ok
+    ? 'Your service appointment request was sent to our team. We will contact you to confirm the visit.'
+    : 'Sorry, we could not send your appointment request. Please call (941) 462-5894 so our team can help.';
+}
+
 export async function POST(req: Request) {
   try {
     const parsed = chatRequestSchema.safeParse(await req.json());
@@ -272,52 +356,23 @@ export async function POST(req: Request) {
     const payload = parsed.data;
     const history = toGenAIHistory(payload.messages.slice(0, -1));
     const latestMessage = payload.messages.at(-1)!;
-    const chat = genAI.chats.create({
-      model,
+    const { chat, response } = await askFirstAvailableModel(
       history,
-      config: {
-        systemInstruction: getSystemInstruction(),
-        temperature: 0.4,
-        maxOutputTokens: 350,
-        tools: [
-          {
-            functionDeclarations: [createServiceAppointmentDeclaration],
-          },
-        ],
-        toolConfig: {
-          functionCallingConfig: {
-            mode: FunctionCallingConfigMode.AUTO,
-          },
-        },
-      },
-    });
-
-    const firstResponse = await chat.sendMessage({
-      message: latestMessage.content,
-    });
-    const functionCall = firstResponse.functionCalls?.[0];
+      latestMessage.content
+    );
+    const functionCall = response.functionCalls?.[0];
 
     if (functionCall) {
       const toolResult = await executeServiceAppointment(req, functionCall);
-      const finalResponse = await chat.sendMessage({
-        message: [
-          {
-            functionResponse: {
-              id: functionCall.id,
-              name: functionCall.name,
-              response: toolResult,
-            },
-          },
-        ],
+      return Response.json({
+        message: await describeAppointment(chat, functionCall, toolResult),
       });
-
-      return Response.json({ message: finalResponse.text ?? '' });
     }
 
-    return Response.json({ message: firstResponse.text ?? '' });
+    return Response.json({ message: response.text ?? '' });
   } catch (error) {
     console.error('Chat API error:', error);
-    if (error instanceof ApiError && error.status === 429) {
+    if (isQuotaError(error)) {
       return Response.json({ error: 'CHAT_QUOTA' }, { status: 503 });
     }
     return Response.json({ error: 'CHAT_ERROR' }, { status: 500 });
