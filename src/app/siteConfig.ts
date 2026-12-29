@@ -4,7 +4,6 @@ export const googlePlaceId = 'ChIJ5yU-xi7mpU8RMXnmlQp3LeI';
 export const googleMapsHref = `https://www.google.com/maps/search/?api=1&query=Gold%20Lion%20Painting%20Inc&query_place_id=${googlePlaceId}`;
 export const googleDirectionsHref = `https://www.google.com/maps/dir/?api=1&destination=Gold%20Lion%20Painting%20Inc&destination_place_id=${googlePlaceId}`;
 export const googleReviewsHref = googleMapsHref;
-export const googleWriteReviewHref = `https://search.google.com/local/writereview?placeid=${googlePlaceId}`;
 export const googleRatingValue = '4.9';
 export const googleReviewCount = '136';
 export const bbbProfileHref =

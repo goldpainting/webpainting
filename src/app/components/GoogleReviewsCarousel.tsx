@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ReactGoogleReviews } from 'react-google-reviews';
 import {
   FaChevronLeft,
@@ -16,8 +16,8 @@ import {
 } from '~/components/ui/carousel';
 import {
   googleRatingValue,
+  googleReviewCount,
   googleReviewsHref,
-  googleWriteReviewHref,
 } from '../siteConfig';
 
 type GoogleReview = {
@@ -186,11 +186,9 @@ function ReviewCard({ review }: { review: GoogleReview }) {
 function PaginatedReviews({
   reviews,
   pageSize,
-  onLoadedReviewCountChange,
 }: {
   reviews: GoogleReview[];
   pageSize: number;
-  onLoadedReviewCountChange: (count: number) => void;
 }) {
   const [api, setApi] = useState<CarouselApi>();
   const [page, setPage] = useState(1);
@@ -199,10 +197,6 @@ function PaginatedReviews({
     () => chunkReviews(visibleReviews, pageSize),
     [pageSize, visibleReviews]
   );
-
-  useEffect(() => {
-    onLoadedReviewCountChange(visibleReviews.length);
-  }, [onLoadedReviewCountChange, visibleReviews.length]);
 
   useEffect(() => {
     if (!api) return;
@@ -346,22 +340,46 @@ function PaginatedReviews({
   );
 }
 
+function RatingSummary({
+  rating,
+  reviewCount,
+}: {
+  rating: number;
+  reviewCount: number;
+}) {
+  return (
+    <div className="w-full max-w-md rounded-2xl border border-white/15 bg-white/5 px-6 py-8">
+      <div
+        aria-hidden="true"
+        className="flex justify-center gap-1 text-2xl text-gold-rich"
+      >
+        {[1, 2, 3, 4, 5].map((star) => (
+          <FaStar key={star} />
+        ))}
+      </div>
+      <p className="mt-4 font-heading text-4xl font-black text-white sm:text-5xl">
+        {rating.toFixed(1)} / 5.0
+      </p>
+      <p className="mt-3 font-heading text-xl font-bold text-white sm:text-2xl">
+        {reviewCount} Google Reviews
+      </p>
+      <p className="mt-3 text-base font-medium text-balance text-gold-rich sm:text-lg">
+        Trusted by Homeowners Across Sarasota & Manatee County
+      </p>
+      <p className="mt-3 text-sm text-white/70">
+        Exceptional Quality. Proven Results.
+      </p>
+    </div>
+  );
+}
+
 export default function GoogleReviewsCarousel({
   areaName,
   pageSize = 3,
 }: GoogleReviewsCarouselProps) {
-  const [reviewCount, setReviewCount] = useState<number | null>(null);
-  const [liveRating, setLiveRating] = useState<number | null>(null);
-  // Google shows its rating with one decimal; the static value is the fallback
-  // until the live Google Business Profile summary loads.
-  const displayRating = (liveRating ?? Number(googleRatingValue)).toFixed(1);
-  const reviewCountLabel =
-    reviewCount === null
-      ? 'Loading reviews...'
-      : `${reviewCount} ${reviewCount === 1 ? 'review' : 'reviews'}`;
-  const handleLoadedReviewCountChange = useCallback((count: number) => {
-    setReviewCount((current) => current ?? count);
-  }, []);
+  // The typed values show until the live Google Business Profile summary loads.
+  const [reviewCount, setReviewCount] = useState(Number(googleReviewCount));
+  const [rating, setRating] = useState(Number(googleRatingValue));
 
   useEffect(() => {
     let ignore = false;
@@ -377,19 +395,23 @@ export default function GoogleReviewsCarousel({
         const data = (await response.json()) as FeaturableWidgetSummaryResponse;
         const summary = data.widget?.gbpLocationSummary;
         const count = summary?.reviewsCount ?? data.totalReviewCount ?? null;
-        const rating = summary?.rating;
+        const liveRating = summary?.rating;
 
         if (ignore) return;
 
-        if (typeof count === 'number') {
+        if (typeof count === 'number' && count > 0) {
           setReviewCount(count);
         }
 
-        if (typeof rating === 'number' && rating >= 1 && rating <= 5) {
-          setLiveRating(rating);
+        if (
+          typeof liveRating === 'number' &&
+          liveRating >= 1 &&
+          liveRating <= 5
+        ) {
+          setRating(liveRating);
         }
       } catch {
-        // Keep the loading/fallback state if the widget summary is unavailable.
+        // Keep the typed values if the widget summary is unavailable.
       }
     }
 
@@ -403,45 +425,23 @@ export default function GoogleReviewsCarousel({
   return (
     <section className="bg-[#0c0d0e] px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-center gap-8 text-center">
           <h2 className="font-heading text-2xl font-black text-white sm:text-3xl">
             {areaName
               ? `What our clients near ${areaName} say about us`
               : 'What our clients say about us'}
           </h2>
 
-          <div className="flex w-full flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 lg:w-auto">
-            <div className="text-left sm:text-right">
-              <p className="font-heading text-4xl font-black text-white sm:text-5xl">
-                {displayRating}
-              </p>
-              <div className="mt-1 flex flex-wrap items-center gap-2 sm:justify-end">
-                <span className="flex gap-0.5 text-[#f5aa00]">
-                  {[0, 1, 2, 3, 4].map((star) => (
-                    <FaStar key={star} aria-hidden="true" />
-                  ))}
-                </span>
-                <span className="text-[#9aa3b5]">|</span>
-                <a
-                  href={googleReviewsHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sm font-medium text-[#9aa3b5] transition hover:text-white"
-                >
-                  {reviewCountLabel}
-                </a>
-              </div>
-            </div>
+          <RatingSummary rating={rating} reviewCount={reviewCount} />
 
-            <a
-              href={googleWriteReviewHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex w-full justify-center rounded-lg bg-[#e4ad42] px-5 py-3 text-base font-black text-white transition hover:bg-[#caa345] sm:w-auto sm:px-7 sm:py-4 sm:text-lg"
-            >
-              Write a review
-            </a>
-          </div>
+          <a
+            href={googleReviewsHref}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex w-full max-w-md justify-center rounded-lg bg-gold-rich px-7 py-4 text-base font-black text-ink-rich transition hover:bg-white sm:w-auto sm:text-lg"
+          >
+            Read Our Google Reviews
+          </a>
         </div>
 
         <div className="relative mt-8">
@@ -458,7 +458,6 @@ export default function GoogleReviewsCarousel({
               <PaginatedReviews
                 reviews={reviews as GoogleReview[]}
                 pageSize={pageSize}
-                onLoadedReviewCountChange={handleLoadedReviewCountChange}
               />
             )}
           />
