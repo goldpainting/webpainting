@@ -13,6 +13,7 @@ import {
   FaStar,
 } from 'react-icons/fa';
 import { revealDirection } from '~/lib/utils';
+import { ColorPreviewSlider } from './components/ColorPreviewSlider';
 import EstimateRequestForm from './components/EstimateRequestForm';
 import FaqSchema from './components/FaqSchema';
 import GoogleReviewsCarousel from './components/GoogleReviewsCarousel';
@@ -681,6 +682,36 @@ export default function HomePage() {
             >
               <FaPaintRoller aria-hidden="true" />
               View Exterior Painting
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="color-preview"
+        className="bg-[#0c0d0e] px-4 py-16 sm:px-6 lg:px-8"
+      >
+        <div className="mx-auto max-w-5xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="font-display text-sm font-black tracking-[0.16em] text-[#e4ad42] uppercase">
+              Before & After
+            </p>
+            <h2 className="mt-2 font-heading text-3xl leading-tight font-black text-white sm:text-4xl">
+              See What a New Color Can Do
+            </h2>
+            <p className="mt-4 mb-8 text-lg leading-8 text-[#dddddd]">
+              Pick a color and drag the slider to compare the house before and
+              after.
+            </p>
+          </div>
+          <ColorPreviewSlider />
+          <div className="mt-8 text-center">
+            <Link
+              href="/contact-us"
+              className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#d90000] px-5 py-4 text-center font-bold text-white transition hover:bg-[#e4ad42] hover:text-[#0c0d0e] sm:w-auto sm:px-6"
+            >
+              <FaPaintRoller aria-hidden="true" />
+              Get a Free Estimate for Your Home
             </Link>
           </div>
         </div>
