@@ -16,7 +16,7 @@ Marketing and lead-capture site for Gold Lion Painting Inc, house painters in Ma
 
 ## Checks
 
-- Run `bash scripts/check.sh` before calling a change done. It runs lint (`ultracite check --type-aware`), types (`tsc --noEmit`) and `tests/acceptance/`, in about 15 seconds and without secrets. In cloud sessions a Stop hook runs it by itself.
+- Run `bash scripts/check.sh` before calling a change done. It runs lint (`ultracite check --type-aware`), types (`tsrs --noEmit`) and `tests/acceptance/`, in about 15 seconds and without secrets. In cloud sessions a Stop hook runs it by itself.
 - To see a change working, follow `.claude/skills/verify/SKILL.md`: it starts the site with a fake email server and a fake Gemini, so trying a form never emails the company.
 - `tests/security/` is not part of `check.sh`. After changing an API route or `src/server/email.ts`, run `node --import ./tests/acceptance/setup.ts --test "tests/security/**/*.test.ts"`.
 - When an acceptance test fails, the page or route is wrong until proven otherwise. Do not edit the test to make it pass: each one guards something that costs customers or search ranking.

@@ -1,5 +1,5 @@
 // lint-staged.config.mjs
-// Pre-commit: Ultracite (oxlint + oxfmt) fixes staged files, then TypeScript checks the project.
+// Pre-commit: Ultracite (oxlint + oxfmt) fixes staged files, then tsrs type-checks the project.
 
 // Folders the oxlint/oxfmt configs ignore. Ultracite exits with an error when
 // every file it is given is ignored, so a commit touching only these folders
@@ -22,7 +22,7 @@ const config = {
     ultraciteFix,
 
   // TypeScript type checking runs on the whole project, not only staged files
-  '*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}': () => 'tsc --noEmit',
+  '*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}': () => 'tsrs --noEmit',
 };
 
 export default config;

@@ -99,6 +99,11 @@ export default defineConfig({
   },
   overrides: [
     {
+      // Tiny remote reviewer avatars with an initials fallback: next/image adds nothing.
+      files: ['src/app/components/GoogleReviewsCarousel.tsx'],
+      rules: { 'nextjs/no-img-element': 'off' },
+    },
+    {
       // `node:test` tracks these promises itself. Any other promise a test
       // forgets to await is still an error.
       files: ['tests/**/*.test.ts'],
